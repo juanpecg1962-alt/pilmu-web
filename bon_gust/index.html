@@ -249,6 +249,11 @@
     .action-arrow {
       font-size: 1.05rem;
       opacity: 0.8;
+      transition: transform 0.2s ease;
+    }
+
+    .action-row-btn.expanded .action-arrow {
+      transform: rotate(90deg);
     }
 
     /* Letras GOOGLE con sus colores oficiales */
@@ -1086,7 +1091,7 @@
           </div>
           <div class="info-row">
             <span data-i18n="lblWhatsapp">WhatsApp de prueba</span>
-            <strong><a href="tel:+34665075934" style="color:var(--text-primary); text-decoration:none;">665 075 934</a></strong>
+            <strong><a href="https://wa.me/34665075934" target="_blank" rel="noopener" style="color:var(--text-primary); text-decoration:none;">665 075 934</a></strong>
           </div>
           <div class="info-row">
             <span>Instagram</span>
@@ -1268,9 +1273,7 @@
         reviewSubtitle: "Comparte tu valoración en Google o envíanos una sugerencia directa por WhatsApp.",
         reviewGoogleBtn: `⭐ Dejar Reseña en ${GOOGLE_COLORED}`,
         reviewSuggestionBtn: "💬 Enviar sugerencia por WhatsApp",
-        suggestionWaText: "Hola *Bon Gust*, os escribo desde vuestra carta digital para compartir una sugerencia:
-
-",
+        suggestionWaText: "Hola *Bon Gust*, os escribo desde vuestra carta digital para compartir una sugerencia:\n\n",
         infoEyebrow: "Información del local",
         infoTitle: "Ubicación y Contacto",
         lblAddress: "Dirección",
@@ -1328,9 +1331,7 @@
         reviewSubtitle: "Share your review on Google or send us a direct suggestion via WhatsApp.",
         reviewGoogleBtn: `⭐ Leave a Review on ${GOOGLE_COLORED}`,
         reviewSuggestionBtn: "💬 Send a suggestion on WhatsApp",
-        suggestionWaText: "Hello *Bon Gust*, I'm writing from your digital menu to share a suggestion:
-
-",
+        suggestionWaText: "Hello *Bon Gust*, I'm writing from your digital menu to share a suggestion:\n\n",
         infoEyebrow: "Venue information",
         infoTitle: "Location & Contact",
         lblAddress: "Address",
@@ -1483,14 +1484,24 @@
     }
 
     function toggleWifiDrawer() {
-      document.getElementById("wifiInlineDrawer").classList.toggle("open");
+      const drawer = document.getElementById("wifiInlineDrawer");
+      const btn = document.getElementById("wifiToggleBtn");
+      const isOpen = drawer.classList.toggle("open");
+      if (btn) btn.classList.toggle("expanded", isOpen);
     }
 
     function copyWifiPassword() {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(CONFIG.wifiPass).catch(() => {});
-      }
       const btn = document.getElementById("copyWifiBtn");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(CONFIG.wifiPass).catch(() => {});
+      } else {
+        const temp = document.createElement("textarea");
+        temp.value = CONFIG.wifiPass;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+      }
       btn.textContent = I18N[currentLang].wifiCopiedBtn;
       setTimeout(() => {
         btn.textContent = I18N[currentLang].wifiCopyBtn;
@@ -1755,8 +1766,7 @@
 
 *Modalidad:* ${modeLabel}${detailLine}
 
-${lines.join("
-")}${notesLine}
+${lines.join("\n")}${notesLine}
 
 *Total simulado:* ${formatEur(total)}`;
       window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
