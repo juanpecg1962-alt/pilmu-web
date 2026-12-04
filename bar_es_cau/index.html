@@ -1035,6 +1035,129 @@
       margin-top: 2px;
     }
 
+    /* Miniatura fotográfica opcional en platos de la carta */
+    .dish-thumb-btn {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      padding: 0;
+      border: 1px solid rgba(246, 220, 132, 0.42);
+      background: #14141a;
+      overflow: hidden;
+      flex-shrink: 0;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .dish-thumb-btn:hover {
+      border-color: var(--gold-light);
+      box-shadow: 0 6px 16px rgba(212, 175, 55, 0.24);
+      transform: scale(1.03);
+    }
+
+    .dish-thumb-btn:active {
+      transform: scale(0.96);
+    }
+
+    .dish-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dish-thumb-zoom {
+      position: absolute;
+      right: 3px;
+      bottom: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      background: rgba(12, 12, 16, 0.82);
+      border: 1px solid rgba(246, 220, 132, 0.45);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    /* Modal de ampliación de foto del plato */
+    .dish-modal-overlay {
+      align-items: center;
+      z-index: 75;
+    }
+
+    .dish-modal-card {
+      max-height: 90vh;
+      padding: 18px 18px 20px;
+    }
+
+    .dish-modal-media {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(246, 220, 132, 0.36);
+      background: #101015;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .dish-modal-media img {
+      width: 100%;
+      max-height: 52vh;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dish-modal-cat {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold-light);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .dish-modal-allergens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .dish-modal-al-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(246, 220, 132, 0.24);
+      border-radius: 999px;
+      padding: 3px 9px;
+    }
+
+    .dish-modal-al-chip svg {
+      width: 12px;
+      height: 12px;
+      color: var(--gold-light);
+    }
+
+    .dish-modal-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 13px;
+      border-top: 1px solid rgba(246, 220, 132, 0.22);
+      flex-wrap: wrap;
+    }
+
     .al-svg-badge {
       display: inline-flex;
       align-items: center;
@@ -1761,6 +1884,36 @@
     <span class="floating-order-pill" data-i18n="orderPillBtn">Ordenar</span>
   </div>
 
+  <!-- Modal de Foto Ampliada del Plato -->
+  <div class="overlay dish-modal-overlay" id="dishPhotoOverlay" onclick="if(event.target===this) closeDishModal()">
+    <div class="sheet dish-modal-card">
+      <span class="frame-corner tl"></span>
+      <span class="frame-corner tr"></span>
+      <span class="frame-corner bl"></span>
+      <span class="frame-corner br"></span>
+
+      <div class="sheet-top" style="margin-bottom:10px;">
+        <div>
+          <div class="dish-modal-cat" id="dishModalCat"></div>
+          <h2 class="serif" id="dishModalTitle" style="font-size:1.6rem; line-height:1.15; color:var(--gold-light);"></h2>
+        </div>
+        <button type="button" class="close-circle" onclick="closeDishModal()" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="dish-modal-media">
+        <img id="dishModalImg" src="" alt="" />
+      </div>
+
+      <p id="dishModalDesc" style="font-size:0.84rem; color:var(--text-secondary); display:none;"></p>
+      <div class="dish-modal-allergens" id="dishModalAllergens"></div>
+
+      <div class="dish-modal-actions">
+        <span style="font-size:0.78rem; color:var(--text-secondary);" data-i18n="modalAddHint">Añadir al pedido:</span>
+        <div class="price-pills" id="dishModalPrices"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal Resumen del Pedido con marco dorado, 3 modalidades con iconos SVG dorados y botón Ordenar por WhatsApp (00:11–00:12) -->
   <div class="overlay" id="cartOverlay" onclick="if(event.target===this) closeCartSheet()">
     <div class="sheet">
@@ -1919,6 +2072,8 @@
         deliveryPlaceholder: "Dirección completa de entrega (calle, número, piso...)",
         minOrderWarn: "El reparto a domicilio de Variados tiene un pedido mínimo de 15,00 € (pedidos hasta las 11:00 h).",
         notesPlaceholder: "Observaciones (ej. pan tostado, sin cebolla...)",
+        modalAddHint: "Añadir al pedido:",
+        zoomPhotoHint: "Ver foto en grande",
         estTotal: "Total estimado",
         sendWaOrder: "Ordenar por WhatsApp",
         sizes: {
@@ -1980,6 +2135,8 @@
         deliveryPlaceholder: "Full delivery address (street, number, floor...)",
         minOrderWarn: "Home delivery for Variados requires a €15.00 minimum order (orders until 11:00 AM).",
         notesPlaceholder: "Notes (e.g. toasted bread, no onion...)",
+        modalAddHint: "Add to order:",
+        zoomPhotoHint: "View larger photo",
         estTotal: "Estimated total",
         sendWaOrder: "Order via WhatsApp",
         sizes: {
@@ -2075,11 +2232,11 @@
           { id: "v3", nameEs: "Callos", nameEn: "Traditional Spanish Tripe Stew", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
           { id: "v4", nameEs: "Freixura", nameEn: "Mallorcan Lamb Offal Fry", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
           { id: "v5", nameEs: "Frito Matanzas", nameEn: "Traditional Mallorcan Pork Fry", allergens: [], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
-          { id: "v6", nameEs: "Hígado", nameEn: "Pan-Seared Liver with Garlic & Parsley", allergens: [], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
-          { id: "v7", nameEs: "Albóndigas", nameEn: "Homemade Meatballs in Sauce", allergens: ["gluten", "huevo"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
-          { id: "v8", nameEs: "Sepia en salsa", nameEn: "Cuttlefish in Rich Sauce", allergens: ["moluscos", "sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
+          { id: "v6", image: "variado-higado.jpg", nameEs: "Hígado", nameEn: "Pan-Seared Liver with Garlic & Parsley", allergens: [], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
+          { id: "v7", image: "variado-albondigas-higado.jpg", nameEs: "Albóndigas", nameEn: "Homemade Meatballs in Sauce", allergens: ["gluten", "huevo"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
+          { id: "v8", image: "frito-sepia.jpg", nameEs: "Sepia en salsa", nameEn: "Cuttlefish in Rich Sauce", allergens: ["moluscos", "sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
           { id: "v9", nameEs: "Costilla al horno", nameEn: "Slow-Roasted Pork Ribs", allergens: [], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
-          { id: "v10", nameEs: "Lomo en salsa con champiñones", nameEn: "Pork Loin in Mushroom Sauce", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
+          { id: "v10", image: "variado-ensaladilla.jpg", nameEs: "Lomo en salsa con champiñones", nameEn: "Pork Loin in Mushroom Sauce", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
           { id: "v11", nameEs: "Costilla con salsa", nameEn: "Pork Ribs in Savory Sauce", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 2.50 }, { label: "Grande", amount: 5.00 }] }
         ]
       },
@@ -2092,21 +2249,21 @@
         items: [
           { id: "p1", nameEs: "Pa amb Oli Jamón", nameEn: "Pa amb Oli · Cured Ham", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.00 }] },
           { id: "p2", nameEs: "Pa amb Oli Queso", nameEn: "Pa amb Oli · Cheese", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.00 }] },
-          { id: "p3", nameEs: "Pa amb Oli Atún", nameEn: "Pa amb Oli · Tuna", allergens: ["gluten", "pescado"], prices: [{ label: "Unidad", amount: 3.00 }] },
+          { id: "p3", image: "pa-amb-oli-atun.jpg", nameEs: "Pa amb Oli Atún", nameEn: "Pa amb Oli · Tuna", allergens: ["gluten", "pescado"], prices: [{ label: "Unidad", amount: 3.00 }] },
           { id: "p4", nameEs: "Pa amb Oli Sardinillas picantes", nameEn: "Pa amb Oli · Spicy Baby Sardines", allergens: ["gluten", "pescado"], prices: [{ label: "Unidad", amount: 3.00 }] },
-          { id: "p5", nameEs: "Pa amb Oli Anchoas", nameEn: "Pa amb Oli · Anchovies", allergens: ["gluten", "pescado"], prices: [{ label: "Unidad", amount: 3.00 }] },
+          { id: "p5", image: "bocadillo-anchoas.jpg", nameEs: "Pa amb Oli Anchoas", nameEn: "Pa amb Oli · Anchovies", allergens: ["gluten", "pescado"], prices: [{ label: "Unidad", amount: 3.00 }] },
           { id: "p6", nameEs: "Pa amb Oli Anchoas con queso", nameEn: "Pa amb Oli · Anchovies & Cheese", allergens: ["gluten", "pescado", "lacteos"], prices: [{ label: "Unidad", amount: 3.50 }] },
           { id: "p7", nameEs: "Pa amb Oli Pollo", nameEn: "Pa amb Oli · Grilled Chicken", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
           { id: "p8", nameEs: "Pa amb Oli Pollo queso", nameEn: "Pa amb Oli · Chicken & Cheese", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.50 }] },
           { id: "p9", nameEs: "Pa amb Oli Pollo queso bacon", nameEn: "Pa amb Oli · Chicken, Cheese & Bacon", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 4.00 }] },
           { id: "p10", nameEs: "Pa amb Oli Lomo", nameEn: "Pa amb Oli · Pork Loin", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "p11", nameEs: "Pa amb Oli Lomo queso", nameEn: "Pa amb Oli · Pork Loin & Cheese", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "p11", image: "pa-amb-oli-lomo-queso.jpg", nameEs: "Pa amb Oli Lomo queso", nameEn: "Pa amb Oli · Pork Loin & Cheese", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.50 }] },
           { id: "p12", nameEs: "Pa amb Oli Lomo queso bacon", nameEn: "Pa amb Oli · Pork Loin, Cheese & Bacon", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 4.00 }] },
           { id: "p13", nameEs: "Pa amb Oli Salchichas", nameEn: "Pa amb Oli · Sausages", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
           { id: "p14", nameEs: "Pa amb Oli Panceta", nameEn: "Pa amb Oli · Crispy Pork Belly", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
           { id: "p15", nameEs: "Pa amb Oli Camaiot", nameEn: "Pa amb Oli · Traditional Mallorcan Camaiot", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
           { id: "p16", nameEs: "Pa amb Oli Tortilla", nameEn: "Pa amb Oli · Spanish Omelette", allergens: ["gluten", "huevo"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "p17", nameEs: "Pa amb Oli Pinchos", nameEn: "Pa amb Oli · Marinated Pork Skewers", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] }
+          { id: "p17", image: "pa-amb-oli-pinchos.jpg", nameEs: "Pa amb Oli Pinchos", nameEn: "Pa amb Oli · Marinated Pork Skewers", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] }
         ]
       },
       {
@@ -2197,6 +2354,7 @@
     let excludedAllergens = [];
     let cart = [];
     let deliveryMode = "table";
+    let activeDishModal = null;
 
     function eur(n) {
       return n.toFixed(2).replace(".", ",") + " €";
@@ -2420,8 +2578,27 @@
             return info ? `<span class="al-svg-badge" title="${alName}">${info.svg}</span>` : "";
           }).join("");
 
+          const thumbHtml = it.image ? `
+            <button
+              type="button"
+              class="dish-thumb-btn"
+              onclick="openDishModal('${cat.id}', '${it.id}')"
+              aria-label="${t.zoomPhotoHint}: ${title.replace(/"/g, '&quot;')}"
+              title="${t.zoomPhotoHint}"
+            >
+              <img src="${it.image}" alt="${title.replace(/"/g, '&quot;')}" loading="lazy" onerror="this.src=makeFallbackArt('${title.replace(/'/g, '')}')" />
+              <span class="dish-thumb-zoom" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  <line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+                </svg>
+              </span>
+            </button>
+          ` : '';
+
           return `
             <div class="dish-row ${rowHasQty ? 'has-qty' : ''}">
+              ${thumbHtml}
               <div class="dish-meta">
                 <div class="dish-title-line">
                   <span class="dish-title">${title}</span>
@@ -2446,7 +2623,98 @@
       }).join("");
 
       container.innerHTML = markup || `<div class="detail-box" style="text-align:center; color:var(--text-secondary);">${t.emptyMenu}</div>`;
+      if (activeDishModal) {
+        renderDishModalContent();
+      }
     }
+
+    function openDishModal(catId, itemId) {
+      activeDishModal = { catId, itemId };
+      renderDishModalContent();
+      document.getElementById("dishPhotoOverlay").classList.add("open");
+    }
+
+    function closeDishModal() {
+      activeDishModal = null;
+      document.getElementById("dishPhotoOverlay").classList.remove("open");
+    }
+
+    function renderDishModalContent() {
+      if (!activeDishModal) return;
+      const t = I18N[currentLang];
+      const cat = MENU_CATEGORIES.find(c => c.id === activeDishModal.catId);
+      if (!cat) return;
+      const it = cat.items.find(i => i.id === activeDishModal.itemId);
+      if (!it || !it.image) return;
+
+      const title = currentLang === "es" ? it.nameEs : it.nameEn;
+      const desc = currentLang === "es" ? it.descEs : it.descEn;
+      const catTitle = currentLang === "es" ? cat.titleEs : cat.titleEn;
+
+      document.getElementById("dishModalCat").textContent = catTitle;
+      document.getElementById("dishModalTitle").textContent = title;
+
+      const imgEl = document.getElementById("dishModalImg");
+      imgEl.onerror = () => { imgEl.src = makeFallbackArt(title); };
+      imgEl.src = it.image;
+      imgEl.alt = title;
+
+      const descEl = document.getElementById("dishModalDesc");
+      if (desc) {
+        descEl.textContent = desc;
+        descEl.style.display = "block";
+      } else {
+        descEl.style.display = "none";
+      }
+
+      const alWrap = document.getElementById("dishModalAllergens");
+      const alChips = (it.allergens || []).map(alId => {
+        const info = ALLERGENS.find(a => a.id === alId);
+        if (!info) return "";
+        const alName = currentLang === "es" ? info.es : info.en;
+        return `<span class="dish-modal-al-chip">${info.svg}<span>${alName}</span></span>`;
+      }).join("");
+      alWrap.innerHTML = alChips;
+      alWrap.style.display = alChips ? "flex" : "none";
+
+      const btns = it.prices.map((p, idx) => {
+        const key = `${it.id}_${idx}`;
+        const qty = getCartQty(key);
+        const sizeLabel = t.sizes[p.label] || p.label;
+
+        if (qty > 0) {
+          return `
+            <div class="dish-stepper-box">
+              <div class="stepper-top-info">${p.label !== "Unidad" ? sizeLabel + " · " : ""}${eur(p.amount)}</div>
+              <div class="stepper-controls">
+                <button type="button" class="step-sq-btn" aria-label="Restar" onclick="stepQty('${key}', -1)">−</button>
+                <span class="step-qty-val">${qty}</span>
+                <button type="button" class="step-sq-btn" aria-label="Sumar" onclick="addDish('${cat.id}', '${it.id}', ${idx})">+</button>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <button
+            type="button"
+            class="add-price-pill"
+            onclick="addDish('${cat.id}', '${it.id}', ${idx})"
+          >
+            <span class="pill-size">${sizeLabel}</span>
+            <span class="pill-amount">${eur(p.amount)}</span>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("dishModalPrices").innerHTML = btns;
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && activeDishModal) {
+        closeDishModal();
+      }
+    });
 
     // Carrito y pedido por WhatsApp
     function addDish(catId, itemId, priceIdx) {
