@@ -4,36 +4,40 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
   <title>Bar Es Cau · Carta Digital y Pedidos</title>
-  <meta name="description" content="Variados tradicionales, pa amb oli con trampó, bocadillos recién hechos y hamburguesas en Ronda Felanitx, 65." />
+  <meta name="description" content="Variados tradicionales, pa amb oli, trampó, bocadillos recién hechos y hamburguesas en Ronda Felanitx, 65." />
 
-  <!-- Configuración de Aplicación (PWA / Pantalla Completa) -->
+  <!-- PWA / Pantalla Completa -->
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Bar Es Cau" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#141416" />
+  <meta name="theme-color" content="#070709" />
 
-  <!-- Iconos y Manifest propios de Bar Es Cau -->
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="manifest" href="manifest.webmanifest" />
   <style>
     :root {
-      --bg-canvas: #09090b;
-      --bg-surface: #131317;
-      --bg-elevated: #1b1b21;
-      --glass: rgba(19, 19, 23, 0.84);
+      --bg-canvas: #070709;
+      --bg-card: rgba(14, 14, 18, 0.92);
+      --bg-surface: #101015;
+      --bg-elevated: #17171f;
       --gold: #d4af37;
-      --gold-light: #e8cb6b;
-      --gold-soft: rgba(212, 175, 55, 0.13);
-      --gold-border: rgba(212, 175, 55, 0.32);
-      --terracotta: #c84b31;
+      --gold-light: #f6dc84;
+      --gold-mid: #dfb949;
+      --gold-deep: #8c6a14;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --gold-border: rgba(246, 220, 132, 0.34);
+      --gold-border-strong: rgba(246, 220, 132, 0.65);
+      --terracotta: #d45238;
       --whatsapp: #25d366;
-      --text-primary: #f6f3ec;
-      --text-secondary: #9e9a91;
+      --text-primary: #faf7f0;
+      --text-secondary: #a8a296;
       --border-subtle: rgba(255, 255, 255, 0.08);
-      --radius-lg: 22px;
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --radius-md: 15px;
     }
 
     * {
@@ -47,12 +51,19 @@
       scroll-behavior: smooth;
     }
 
+    /* Fondo negro carbón recorrido por líneas curvas onduladas muy finas en tono dorado tenue */
     body {
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
       background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.16) 0%, rgba(212, 175, 55, 0.03) 42%, transparent 72%),
+        radial-gradient(circle at 85% 85%, rgba(212, 175, 55, 0.07) 0%, transparent 55%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.095' stroke-width='1'%3E%3Cpath d='M-40 70 C 80 10, 170 150, 290 80 C 360 40, 410 75, 460 65'/%3E%3Cpath d='M-40 165 C 95 235, 195 95, 315 175 C 380 218, 420 185, 460 175'/%3E%3Cpath d='M-40 275 C 70 215, 185 335, 305 260 C 375 215, 415 265, 460 255'/%3E%3Cpath d='M-40 365 C 105 425, 210 295, 330 370 C 390 405, 425 375, 460 365'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 100% 100%, 100% 100%, 420px 420px;
+      background-attachment: fixed;
       color: var(--text-primary);
       line-height: 1.5;
-      padding-bottom: 96px;
+      padding-bottom: 112px;
       overflow-x: hidden;
     }
 
@@ -60,33 +71,60 @@
       font-family: Georgia, 'Times New Roman', serif;
     }
 
-    /* Gestión de vistas (Portada vs Carta dedicada) */
-    .view-screen {
-      display: none;
-      animation: fadeScreen 0.25s ease;
+    @keyframes interfaceEnter {
+      0% { opacity: 0; transform: translateY(14px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .view-screen.active {
-      display: block;
+    @keyframes goldPulseGlow {
+      0%, 100% {
+        box-shadow: 0 22px 60px rgba(0, 0, 0, 0.8), 0 0 32px rgba(212, 175, 55, 0.14), inset 0 1px 0 rgba(255, 244, 198, 0.2);
+      }
+      50% {
+        box-shadow: 0 24px 66px rgba(0, 0, 0, 0.84), 0 0 44px rgba(212, 175, 55, 0.24), inset 0 1px 0 rgba(255, 244, 198, 0.34);
+      }
     }
 
-    @keyframes fadeScreen {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes sheenSweep {
+      0%, 58% { left: -130%; }
+      100% { left: 170%; }
     }
 
-    /* Barra superior flotante de Portada */
+    /* Marco de lujo con borde dorado y esquinas ornamentadas (estilo vídeo Pilmu) */
+    .gold-frame-card {
+      position: relative;
+      background: linear-gradient(165deg, rgba(20, 20, 26, 0.94) 0%, rgba(10, 10, 14, 0.97) 100%);
+      border: 1px solid var(--gold-border-strong);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.78), 0 0 28px rgba(212, 175, 55, 0.12), inset 0 1px 0 rgba(255, 245, 204, 0.16);
+    }
+
+    .frame-corner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: var(--gold-light);
+      border-style: solid;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    .frame-corner.tl { top: 7px; left: 7px; border-width: 1.5px 0 0 1.5px; border-top-left-radius: 6px; }
+    .frame-corner.tr { top: 7px; right: 7px; border-width: 1.5px 1.5px 0 0; border-top-right-radius: 6px; }
+    .frame-corner.bl { bottom: 7px; left: 7px; border-width: 0 0 1.5px 1.5px; border-bottom-left-radius: 6px; }
+    .frame-corner.br { bottom: 7px; right: 7px; border-width: 0 1.5px 1.5px 0; border-bottom-right-radius: 6px; }
+
+    /* Barra superior flotante en portada */
     .navbar {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      z-index: 40;
+      z-index: 50;
       padding: 12px 16px;
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
-      background: linear-gradient(to bottom, rgba(9, 9, 11, 0.94), rgba(9, 9, 11, 0));
       pointer-events: none;
     }
 
@@ -94,68 +132,92 @@
       pointer-events: auto;
     }
 
-    .status-badge {
+    /* Selector de idioma estilo vídeo: dos cápsulas independientes con banderas circulares, flechas centrales ⇄ y halo dorado */
+    .lang-switcher-video {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: var(--glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border-subtle);
-      padding: 6px 13px;
+      gap: 7px;
+      background: rgba(10, 10, 14, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: 4px 6px;
       border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(246, 220, 132, 0.22);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
     }
 
-    .dot {
-      width: 8px;
-      height: 8px;
+    .lang-capsule {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(145deg, rgba(26, 26, 34, 0.95), rgba(14, 14, 19, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-secondary);
+      padding: 5px 10px 5px 6px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lang-capsule:hover {
+      border-color: rgba(246, 220, 132, 0.45);
+      color: var(--text-primary);
+    }
+
+    .lang-capsule.active {
+      border-color: var(--gold-light);
+      background: radial-gradient(circle at 30% 50%, rgba(246, 220, 132, 0.28), rgba(24, 21, 14, 0.96) 75%);
+      color: #ffffff;
+      box-shadow:
+        0 0 16px rgba(212, 175, 55, 0.52),
+        0 0 4px rgba(246, 220, 132, 0.65),
+        inset 0 1px 0 rgba(255, 248, 220, 0.35);
+    }
+
+    .flag-circle-svg {
+      width: 17px;
+      height: 17px;
       border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 10px #22c55e;
+      display: block;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22);
+    }
+
+    .lang-chevron {
+      font-size: 0.65rem;
+      opacity: 0.75;
+      line-height: 1;
+      margin-left: -1px;
+    }
+
+    .lang-swap-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      opacity: 0.88;
+      width: 16px;
+      height: 16px;
       flex-shrink: 0;
     }
 
-    .dot.closed {
-      background: var(--terracotta);
-      box-shadow: 0 0 10px var(--terracotta);
+    /* Vista Portada */
+    #coverView {
+      display: block;
     }
 
-    .lang-switch {
-      display: inline-flex;
-      background: var(--glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--gold-border);
-      border-radius: 999px;
-      padding: 3px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    #coverView.hidden {
+      display: none;
     }
 
-    .lang-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-secondary);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .lang-btn.active {
-      background: var(--gold);
-      color: #111113;
-    }
-
-    /* Portada Hero escenográfica */
+    /* Portada Hero */
     .hero {
       position: relative;
-      padding: 84px 18px 28px;
+      padding: 64px 14px 18px;
       overflow: hidden;
     }
 
@@ -165,16 +227,21 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: brightness(0.32) contrast(1.08);
-      transform: scale(1.03);
+      filter: brightness(0.22) contrast(1.16) saturate(1.08);
+      transform: scale(1.04);
     }
 
     .hero-gradient {
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 50% 24%, rgba(212, 175, 55, 0.16) 0%, transparent 52%),
-        linear-gradient(to bottom, rgba(9, 9, 11, 0.2) 0%, rgba(9, 9, 11, 0.76) 56%, var(--bg-canvas) 100%);
+        radial-gradient(circle at 50% 26%, rgba(212, 175, 55, 0.22), transparent 58%),
+        linear-gradient(
+          to bottom,
+          rgba(7, 7, 9, 0.32) 0%,
+          rgba(7, 7, 9, 0.84) 64%,
+          var(--bg-canvas) 100%
+        );
     }
 
     .hero-content {
@@ -184,133 +251,128 @@
       width: 100%;
       margin: 0 auto;
       text-align: center;
+      padding: 28px 20px 24px;
+      animation: interfaceEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both, goldPulseGlow 6s ease-in-out infinite;
     }
 
-    .avatar-ring {
-      width: 102px;
-      height: 102px;
+    .hero-content::before {
+      content: "";
+      display: block;
+      width: 46px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
       margin: 0 auto 14px;
-      border-radius: 50%;
-      padding: 3px;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold), rgba(212, 175, 55, 0.2));
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), 0 0 28px rgba(212, 175, 55, 0.18);
+      opacity: 0.8;
     }
 
-    .avatar-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: #141416;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .hero-title {
+      font-size: clamp(2.55rem, 6.6vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.03;
+      letter-spacing: -0.01em;
+      background: linear-gradient(180deg, #ffffff 25%, #f4dfa0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 18px rgba(212, 175, 55, 0.2));
+      margin-bottom: 10px;
     }
 
-    .avatar-inner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scale(1.06);
+    .hero-tagline {
+      max-width: 440px;
+      margin: 0 auto 16px;
+      color: #d8d2c5;
+      font-size: 0.9rem;
+      line-height: 1.52;
     }
 
     .location-chip {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       font-size: 0.72rem;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--gold-light);
       font-weight: 700;
       text-decoration: none;
-      background: rgba(212, 175, 55, 0.1);
-      border: 1px solid var(--gold-border);
-      padding: 5px 14px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(212, 175, 55, 0.06));
+      border: 1px solid var(--gold-border-strong);
+      padding: 7px 15px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: all 0.22s ease;
     }
 
-    .hero-title {
-      font-size: clamp(2.65rem, 7vw, 3.5rem);
-      font-weight: 700;
-      line-height: 1.02;
-      color: #ffffff;
-      letter-spacing: 0.01em;
+    .location-chip:hover {
+      background: rgba(212, 175, 55, 0.26);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.22);
     }
 
-    .hero-tagline {
-      max-width: 460px;
-      margin: 10px auto 24px;
-      color: #d4d0c7;
-      font-size: 0.92rem;
-    }
-
-    /* Botón Protagonista Dorado + 3 Accesos apilados en vertical */
+    /* Botonera principal apilada en vertical */
     .vertical-actions {
       display: flex;
       flex-direction: column;
       gap: 11px;
       width: 100%;
       margin: 0 auto;
-    }
-
-    .hero-cta-gold {
-      width: 100%;
-      background: linear-gradient(135deg, #ebd075 0%, #d4af37 55%, #b89225 100%);
-      color: #111113;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 18px;
-      padding: 16px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 1.02rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 14px 30px rgba(212, 175, 55, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-      transition: transform 0.16s ease, box-shadow 0.2s ease;
-    }
-
-    .hero-cta-gold:active {
-      transform: scale(0.985);
-    }
-
-    .cta-sub-pill {
-      font-size: 0.72rem;
-      font-weight: 700;
-      background: rgba(17, 17, 19, 0.14);
-      padding: 4px 10px;
-      border-radius: 999px;
-      letter-spacing: 0.03em;
+      text-align: left;
     }
 
     .action-row-btn {
+      position: relative;
+      overflow: hidden;
       width: 100%;
-      background: linear-gradient(180deg, rgba(26, 26, 32, 0.88), rgba(18, 18, 22, 0.92));
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border-subtle);
+      background: linear-gradient(145deg, rgba(28, 28, 36, 0.94), rgba(16, 16, 22, 0.98));
+      border: 1px solid rgba(246, 220, 132, 0.3);
       color: var(--text-primary);
-      border-radius: 16px;
-      padding: 14px 18px;
+      border-radius: 17px;
+      padding: 13px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       text-decoration: none;
+      font-family: inherit;
       font-size: 0.94rem;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
-      transition: transform 0.15s ease, border-color 0.2s ease;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
     }
 
     .action-row-btn:hover {
-      border-color: var(--gold-border);
+      border-color: var(--gold-light);
+      background: linear-gradient(145deg, rgba(38, 38, 49, 0.96), rgba(20, 20, 27, 0.98));
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.58), 0 0 20px rgba(212, 175, 55, 0.18);
+      transform: translateY(-1.5px);
     }
 
     .action-row-btn:active {
-      transform: scale(0.985);
+      transform: scale(0.982);
+    }
+
+    .action-row-btn.gold-cta {
+      background: linear-gradient(135deg, #faeaab 0%, #dfb949 48%, #b88e20 100%);
+      color: #0d0d10;
+      border: 1px solid rgba(255, 250, 222, 0.85);
+      font-weight: 800;
+      font-size: 0.97rem;
+      box-shadow: 0 14px 34px rgba(212, 175, 55, 0.42), 0 0 24px rgba(212, 175, 55, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    }
+
+    .action-row-btn.gold-cta::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: skewX(-24deg);
+      animation: sheenSweep 4.2s ease-in-out infinite;
+      pointer-events: none;
     }
 
     .action-left {
@@ -319,189 +381,316 @@
       gap: 12px;
     }
 
-    .action-icon-box {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: var(--gold-soft);
-      border: 1px solid rgba(212, 175, 55, 0.2);
+    .action-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.06));
+      border: 1px solid rgba(246, 220, 132, 0.42);
+      color: var(--gold-light);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .action-row-btn.gold-cta .action-icon {
+      background: rgba(13, 13, 16, 0.14);
+      border-color: rgba(13, 13, 16, 0.28);
+      color: #0d0d10;
     }
 
     .action-arrow {
-      font-size: 0.95rem;
-      color: var(--gold);
-      opacity: 0.85;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: transform 0.22s ease, background 0.22s ease;
+    }
+
+    .action-row-btn.gold-cta .action-arrow {
+      background: rgba(13, 13, 16, 0.15);
+      color: #0d0d10;
+    }
+
+    .action-row-btn.expanded .action-arrow {
+      transform: rotate(90deg);
+    }
+
+    /* Desplegable inline de Wi-Fi Clientes justo debajo del botón */
+    .wifi-inline-drawer {
+      display: none;
+      background: linear-gradient(160deg, #171720, #101015);
+      border: 1px solid var(--gold-border-strong);
+      border-radius: 18px;
+      padding: 15px 16px;
+      margin-top: -2px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 175, 55, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      animation: fadeSlideDown 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .wifi-inline-drawer.open {
+      display: block;
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-8px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .wifi-inline-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    @media (max-width: 420px) {
+      .wifi-inline-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .wifi-inline-field {
+      background: rgba(28, 28, 36, 0.95);
+      border: 1px solid rgba(246, 220, 132, 0.24);
+      border-radius: 12px;
+      padding: 9px 12px;
+    }
+
+    .wifi-inline-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+    }
+
+    .wifi-inline-val {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      word-break: break-all;
     }
 
     /* Contenedor principal */
     .main-wrap {
-      max-width: 720px;
+      max-width: 520px;
       margin: 0 auto;
-      padding: 0 16px;
+      padding: 0 14px;
     }
 
-    /* Galería fotográfica horizontal (clicable hacia la carta, sin botones encima) */
     .section-label-row {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      margin: 8px 0 12px;
+      align-items: center;
+      margin: 14px 2px 12px;
     }
 
     .section-heading {
-      font-size: 1.65rem;
+      font-size: 1.62rem;
       font-weight: 700;
-      color: var(--text-primary);
+      background: linear-gradient(180deg, #ffffff 30%, #ebd48c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .section-sub {
-      font-size: 0.78rem;
-      color: var(--gold);
-      font-weight: 500;
+      font-size: 0.74rem;
+      color: var(--gold-light);
+      font-weight: 700;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(246, 220, 132, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
-    .gallery-strip {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-      margin-bottom: 22px;
-    }
-
-    .gallery-strip::-webkit-scrollbar {
-      display: none;
+    /* Galería de especialidades en cuadrícula completa (sin desplazamiento lateral) */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+      margin-bottom: 20px;
     }
 
     .photo-card {
       position: relative;
-      flex: 0 0 215px;
+      width: 100%;
       height: 152px;
       border-radius: 18px;
       overflow: hidden;
-      scroll-snap-align: start;
-      border: 1px solid var(--border-subtle);
+      border: 1px solid rgba(246, 220, 132, 0.28);
       background: var(--bg-surface);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.1);
       cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.2s ease;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
     }
 
     .photo-card:hover {
-      border-color: var(--gold-border);
-    }
-
-    .photo-card:active {
-      transform: scale(0.97);
+      border-color: var(--gold-light);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.62), 0 0 20px rgba(212, 175, 55, 0.25);
+      transform: translateY(-2px);
     }
 
     .photo-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.4s ease;
+      transition: transform 0.45s ease;
     }
 
     .photo-card:hover img {
-      transform: scale(1.05);
+      transform: scale(1.07);
     }
 
     .photo-caption {
       position: absolute;
       inset: auto 0 0 0;
-      padding: 24px 12px 10px;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.88), transparent);
+      padding: 32px 12px 10px;
+      background: linear-gradient(to top, rgba(6, 6, 8, 0.96) 18%, rgba(6, 6, 8, 0.5) 68%, transparent);
       font-size: 0.81rem;
       font-weight: 600;
       color: #fff;
+      line-height: 1.25;
     }
 
-    /* Bloque de Reseñas con Filtro Inteligente */
+    /* Bloque de Valoraciones y Sugerencias (idéntico al vídeo: marco dorado + 2 tarjetas con G + 5 estrellas doradas y Sugerencias privadas) */
     .review-card {
-      background: linear-gradient(155deg, var(--bg-surface), #18181e);
-      border: 1px solid var(--gold-border);
-      border-radius: var(--radius-lg);
-      padding: 24px 18px;
-      margin-bottom: 18px;
+      padding: 24px 18px 22px;
+      margin: 10px 0 18px;
       text-align: center;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
     }
 
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.7rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold);
+    .review-card-title {
+      font-size: 1.72rem;
       font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 4px;
     }
 
-    .stars-row {
+    .review-card-sub {
+      color: var(--text-secondary);
+      font-size: 0.83rem;
+      max-width: 410px;
+      margin: 0 auto 16px;
+    }
+
+    .review-dual-stack {
       display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin: 14px 0;
+      flex-direction: column;
+      gap: 11px;
+      max-width: 420px;
+      margin: 0 auto;
     }
 
-    .star-btn {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      color: #5a574f;
-      width: 45px;
-      height: 45px;
-      border-radius: 14px;
-      font-size: 1.4rem;
+    .review-tile-btn {
+      width: 100%;
+      background: linear-gradient(155deg, rgba(25, 25, 32, 0.96), rgba(14, 14, 19, 0.98));
+      border: 1px solid var(--gold-border-strong);
+      border-radius: 17px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-family: inherit;
       cursor: pointer;
-      transition: all 0.18s ease;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 245, 204, 0.1);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .star-btn.lit {
-      color: var(--gold);
-      border-color: var(--gold);
-      background: var(--gold-soft);
-      transform: translateY(-2px);
+    .review-tile-btn:hover {
+      border-color: var(--gold-light);
+      transform: translateY(-1.5px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.62), 0 0 22px rgba(212, 175, 55, 0.22);
     }
 
-    .review-outcome {
-      display: none;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-subtle);
+    .review-tile-btn:active {
+      transform: scale(0.985);
     }
 
-    .review-outcome.visible {
-      display: block;
+    .google-badge-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
     }
 
-    /* Bloque de Horarios y Ubicación */
+    .suggestion-badge-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(246, 220, 132, 0.4);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .review-tile-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .review-tile-title {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .stars-row-gold {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      margin-top: 4px;
+      color: var(--gold-light);
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      text-shadow: 0 0 10px rgba(212, 175, 55, 0.45);
+    }
+
+    .review-tile-hint {
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Horarios y Contacto */
     .details-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      grid-template-columns: 1fr;
+      gap: 14px;
       margin-bottom: 18px;
-    }
-
-    @media (max-width: 620px) {
-      .details-grid {
-        grid-template-columns: 1fr;
-      }
     }
 
     .detail-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
+      background: linear-gradient(155deg, rgba(21, 21, 28, 0.92), rgba(12, 12, 16, 0.96));
+      border: 1px solid rgba(246, 220, 132, 0.24);
       border-radius: var(--radius-lg);
       padding: 18px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
 
     .detail-box h3 {
       font-size: 1.45rem;
-      color: var(--gold);
+      color: var(--gold-light);
       margin-bottom: 10px;
     }
 
@@ -510,7 +699,7 @@
       justify-content: space-between;
       font-size: 0.85rem;
       padding: 7px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       gap: 10px;
     }
 
@@ -518,190 +707,305 @@
       border-bottom: none;
     }
 
-    /* =======================================================
-       VISTA DEDICADA DE LA CARTA (COMPACTA Y ESTILIZADA)
-       ======================================================= */
+    /* VISTA DEDICADA DE LA CARTA DIGITAL */
+    #menuView {
+      display: none;
+      min-height: 100vh;
+      background: transparent;
+      padding-top: 68px;
+      animation: interfaceEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    #menuView.active {
+      display: block;
+    }
+
     .menu-sticky-header {
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 42;
-      background: rgba(9, 9, 11, 0.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 11px 16px;
+      left: 0;
+      right: 0;
+      z-index: 55;
+      background: rgba(7, 7, 9, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(246, 220, 132, 0.28);
+      padding: 10px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
     }
 
     .back-home-btn {
-      background: var(--bg-elevated);
-      border: 1px solid var(--gold-border);
-      color: var(--gold-light);
+      background: linear-gradient(145deg, #22222c, #16161d);
+      border: 1px solid rgba(246, 220, 132, 0.32);
+      color: var(--text-primary);
       padding: 7px 13px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-family: inherit;
+      font-size: 0.81rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      transition: all 0.2s ease;
     }
 
-    .back-home-btn:active {
-      transform: scale(0.96);
+    .back-home-btn:hover {
+      border-color: var(--gold-light);
     }
 
-    .menu-header-right {
+    /* Panel de Filtro de Alérgenos con círculos dorados iluminados (estilo vídeo) */
+    .allergen-panel-card {
+      background: linear-gradient(160deg, rgba(20, 20, 26, 0.95), rgba(11, 11, 15, 0.98));
+      border: 1px solid rgba(246, 220, 132, 0.32);
+      border-radius: 20px;
+      padding: 13px 14px;
+      margin: 10px 0 14px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .allergen-panel-head {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 7px;
-    }
-
-    .allergen-toggle-btn {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
+      width: 100%;
+      background: transparent;
+      border: none;
       color: var(--text-primary);
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+      padding: 2px 0;
     }
 
-    .allergen-toggle-btn.has-filter {
-      border-color: var(--gold);
-      background: var(--gold-soft);
-      color: var(--gold);
-    }
-
-    .menu-view-body {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 14px 14px 20px;
-    }
-
-    .editorial-notice {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(200, 75, 49, 0.07));
-      border: 1px solid var(--gold-border);
-      border-radius: 16px;
-      padding: 11px 14px;
-      margin-bottom: 14px;
+    .allergen-head-left {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 9px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--gold-light);
     }
 
-    .notice-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--gold-soft);
-      color: var(--gold);
+    .allergen-head-chevron {
+      font-size: 0.95rem;
+      color: var(--gold-light);
+      transition: transform 0.22s ease;
+    }
+
+    .allergen-panel-card.collapsed .allergen-head-chevron {
+      transform: rotate(180deg);
+    }
+
+    .allergen-panel-body {
+      margin-top: 12px;
+    }
+
+    .allergen-panel-card.collapsed .allergen-panel-body {
+      display: none;
+    }
+
+    .allergen-circles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px 8px;
+    }
+
+    .al-circle-item {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 4px 2px;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .al-circle-item:active {
+      transform: scale(0.95);
+    }
+
+    .al-circle-ring {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1.4px solid rgba(246, 220, 132, 0.38);
+      background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.04), rgba(12, 12, 16, 0.95));
+      color: #f4eedf;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.05rem;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .al-circle-item:hover .al-circle-ring {
+      border-color: var(--gold-light);
+    }
+
+    /* Estado activo con halo radial dorado brillante (idéntico al vídeo 00:05) */
+    .al-circle-item.excluded {
+      color: var(--gold-light);
+    }
+
+    .al-circle-item.excluded .al-circle-ring {
+      border-color: var(--gold-light);
+      background: radial-gradient(circle, rgba(246, 220, 132, 0.34) 0%, rgba(212, 175, 55, 0.14) 58%, rgba(14, 14, 18, 0.96) 100%);
+      color: #ffffff;
+      box-shadow:
+        0 0 20px rgba(212, 175, 55, 0.62),
+        0 0 6px rgba(246, 220, 132, 0.75),
+        inset 0 0 10px rgba(246, 220, 132, 0.3);
+    }
+
+    .al-circle-item.excluded .al-circle-ring::after {
+      content: "";
+      position: absolute;
+      width: 38px;
+      height: 1.5px;
+      background: var(--gold-light);
+      transform: rotate(-38deg);
+      box-shadow: 0 0 6px rgba(212, 175, 55, 0.8);
+    }
+
+    .al-circle-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    /* Etiquetas activas con borde dorado y botón × para quitar filtro */
+    .active-allergen-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(246, 220, 132, 0.16);
+    }
+
+    .active-allergen-tags:empty {
+      display: none;
+    }
+
+    .active-al-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid var(--gold-light);
+      color: var(--gold-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.24);
+    }
+
+    .active-al-pill span.x-close {
+      font-size: 0.85rem;
+      line-height: 1;
+      opacity: 0.9;
+    }
+
+    .editorial-notice {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(212, 82, 56, 0.09));
+      border: 1px solid var(--gold-border-strong);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin: 10px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+    }
+
+    .notice-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(212, 175, 55, 0.18);
+      border: 1px solid rgba(246, 220, 132, 0.42);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
 
     .notice-body {
-      font-size: 0.8rem;
+      font-size: 0.81rem;
+      color: #eae6de;
       line-height: 1.4;
-      color: #e4e0d8;
     }
 
     .notice-body strong {
-      color: var(--gold);
+      color: var(--gold-light);
     }
 
-    .allergen-drawer {
-      display: none;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 15px;
-      padding: 12px;
-      margin-bottom: 14px;
-    }
-
-    .allergen-drawer.open {
-      display: block;
-    }
-
-    .allergen-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .al-filter-chip {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .al-filter-chip.excluded {
-      background: rgba(200, 75, 49, 0.22);
-      border-color: var(--terracotta);
-      color: #ffb8a8;
-    }
-
-    /* Tarjetas de Carta Compactas */
+    /* Secciones de Carta por orden (tarjetas individuales con borde dorado sutil) */
     .menu-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 14px 14px 10px;
-      margin-bottom: 13px;
+      background: linear-gradient(160deg, rgba(19, 19, 25, 0.94) 0%, rgba(11, 11, 15, 0.97) 100%);
+      border: 1px solid rgba(246, 220, 132, 0.26);
+      border-radius: 20px;
+      padding: 15px 13px;
+      margin-bottom: 16px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
 
     .menu-card-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
-      padding-bottom: 7px;
-      margin-bottom: 4px;
+      border-bottom: 1px solid rgba(246, 220, 132, 0.24);
+      padding-bottom: 9px;
+      margin-bottom: 8px;
       gap: 8px;
       flex-wrap: wrap;
     }
 
     .menu-card-title {
-      font-size: 1.48rem;
-      color: var(--gold);
+      font-size: 1.62rem;
+      color: var(--gold-light);
       font-weight: 700;
-      line-height: 1.15;
     }
 
     .menu-card-note {
-      font-size: 0.73rem;
+      font-size: 0.74rem;
       color: var(--text-secondary);
     }
 
-    /* Fila compacta de plato */
     .dish-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 7px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+      background: rgba(25, 25, 33, 0.68);
+      border: 1px solid rgba(246, 220, 132, 0.16);
+      border-radius: 14px;
+      padding: 10px 11px;
+      margin-bottom: 8px;
       gap: 10px;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
     .dish-row:last-child {
-      border-bottom: none;
-      padding-bottom: 2px;
+      margin-bottom: 0;
+    }
+
+    .dish-row.has-qty {
+      border-color: rgba(246, 220, 132, 0.48);
+      background: linear-gradient(145deg, rgba(32, 30, 24, 0.86), rgba(18, 18, 24, 0.94));
     }
 
     .dish-meta {
@@ -713,93 +1017,285 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 6px;
     }
 
     .dish-title {
-      font-size: 0.91rem;
+      font-size: 0.93rem;
       font-weight: 600;
       color: var(--text-primary);
-      line-height: 1.28;
-    }
-
-    .inline-allergens {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      font-size: 0.72rem;
-      opacity: 0.85;
     }
 
     .dish-sub {
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       color: var(--text-secondary);
-      line-height: 1.25;
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
+    /* Miniatura fotográfica opcional en platos de la carta */
+    .dish-thumb-btn {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      padding: 0;
+      border: 1px solid rgba(246, 220, 132, 0.42);
+      background: #14141a;
+      overflow: hidden;
+      flex-shrink: 0;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .dish-thumb-btn:hover {
+      border-color: var(--gold-light);
+      box-shadow: 0 6px 16px rgba(212, 175, 55, 0.24);
+      transform: scale(1.03);
+    }
+
+    .dish-thumb-btn:active {
+      transform: scale(0.96);
+    }
+
+    .dish-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dish-thumb-zoom {
+      position: absolute;
+      right: 3px;
+      bottom: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      background: rgba(12, 12, 16, 0.82);
+      border: 1px solid rgba(246, 220, 132, 0.45);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    /* Modal de ampliación de foto del plato */
+    .dish-modal-overlay {
+      align-items: center;
+      z-index: 75;
+    }
+
+    .dish-modal-card {
+      max-height: 90vh;
+      padding: 18px 18px 20px;
+    }
+
+    .dish-modal-media {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(246, 220, 132, 0.36);
+      background: #101015;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .dish-modal-media img {
+      width: 100%;
+      max-height: 52vh;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dish-modal-cat {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold-light);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .dish-modal-allergens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .dish-modal-al-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(246, 220, 132, 0.24);
+      border-radius: 999px;
+      padding: 3px 9px;
+    }
+
+    .dish-modal-al-chip svg {
+      width: 12px;
+      height: 12px;
+      color: var(--gold-light);
+    }
+
+    .dish-modal-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 13px;
+      border-top: 1px solid rgba(246, 220, 132, 0.22);
+      flex-wrap: wrap;
+    }
+
+    .al-svg-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid rgba(246, 220, 132, 0.35);
+      background: rgba(212, 175, 55, 0.08);
+      color: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    .al-svg-badge svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    /* Controles de precio y botones cuadrados [ - ] qty [ + ] perfilados en oro */
     .price-pills {
       display: flex;
-      gap: 5px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
     .add-price-pill {
-      background: var(--bg-elevated);
-      border: 1px solid var(--gold-border);
+      background: linear-gradient(155deg, #22222b, #16161d);
+      border: 1px solid var(--gold-border-strong);
       color: var(--text-primary);
-      border-radius: 10px;
-      padding: 4px 9px;
+      border-radius: 12px;
+      padding: 5px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-width: 60px;
+      min-width: 66px;
       cursor: pointer;
-      transition: all 0.14s ease;
+      font-family: inherit;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: all 0.16s ease;
     }
 
     .add-price-pill:hover {
-      background: var(--gold-soft);
-      border-color: var(--gold);
+      background: linear-gradient(155deg, rgba(212, 175, 55, 0.25), rgba(212, 175, 55, 0.12));
+      border-color: var(--gold-light);
+      transform: translateY(-1px);
     }
 
     .add-price-pill:active {
-      transform: scale(0.94);
+      transform: scale(0.95);
     }
 
     .pill-size {
       font-size: 0.58rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--gold);
+      letter-spacing: 0.05em;
+      color: var(--gold-light);
       font-weight: 700;
-      line-height: 1.1;
     }
 
     .pill-amount {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      line-height: 1.2;
     }
 
-    /* Barra flotante del carrito */
+    .dish-stepper-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 84px;
+    }
+
+    .stepper-top-info {
+      font-size: 0.63rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 3px;
+      white-space: nowrap;
+    }
+
+    .stepper-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Botones cuadrados perfilados en oro como en el vídeo (00:07–00:09) */
+    .step-sq-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1.2px solid var(--gold-light);
+      background: rgba(20, 20, 26, 0.95);
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 245, 204, 0.12);
+      transition: all 0.15s ease;
+    }
+
+    .step-sq-btn:hover {
+      background: rgba(212, 175, 55, 0.24);
+      color: #ffffff;
+    }
+
+    .step-sq-btn:active {
+      transform: scale(0.92);
+    }
+
+    .step-qty-val {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #ffffff;
+      min-width: 16px;
+      text-align: center;
+    }
+
+    /* Barra flotante inferior de pedido (estilo vídeo 00:08–00:10: "2 productos | 26,50 €" + botón "Ordenar") */
     .floating-cart {
       position: fixed;
       bottom: 14px;
       left: 50%;
       transform: translateX(-50%) translateY(150%);
-      width: calc(100% - 26px);
-      max-width: 692px;
-      background: linear-gradient(135deg, #25d366, #1db954);
-      color: #06210f;
-      border-radius: 16px;
-      padding: 13px 16px;
+      width: calc(100% - 28px);
+      max-width: 492px;
+      background: linear-gradient(155deg, rgba(24, 24, 31, 0.96), rgba(12, 12, 16, 0.98));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: var(--text-primary);
+      border: 1px solid var(--gold-light);
+      border-radius: 18px;
+      padding: 9px 10px 9px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-weight: 700;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6);
-      z-index: 45;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.78), 0 0 24px rgba(212, 175, 55, 0.28);
+      z-index: 56;
       cursor: pointer;
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -808,26 +1304,45 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    .cart-pill-count {
-      background: #06210f;
-      color: #fff;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      margin-right: 7px;
+    .floating-cart-summary {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.92rem;
+      font-weight: 700;
     }
 
-    /* Modales (Wi-Fi y Carrito) */
+    .floating-cart-sep {
+      color: var(--gold-border-strong);
+    }
+
+    .floating-cart-price {
+      color: var(--gold-light);
+      font-weight: 800;
+    }
+
+    .floating-order-pill {
+      background: linear-gradient(135deg, #faeaab 0%, #dfb949 55%, #b88e20 100%);
+      color: #0d0d10;
+      padding: 9px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+    }
+
+    /* Modal Resumen del Pedido (estilo vídeo 00:11–00:12 con marco dorado y 3 modalidades con iconos SVG dorados) */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.8);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      z-index: 60;
+      background: rgba(0, 0, 0, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 65;
       display: none;
       align-items: flex-end;
       justify-content: center;
+      padding: 10px;
     }
 
     .overlay.open {
@@ -835,16 +1350,16 @@
     }
 
     .sheet {
-      background: var(--bg-surface);
-      border-top: 1px solid var(--gold-border);
-      border-top-left-radius: 26px;
-      border-top-right-radius: 26px;
+      position: relative;
+      background: linear-gradient(165deg, #171720 0%, #0d0d12 100%);
+      border: 1px solid var(--gold-light);
+      border-radius: 26px;
       width: 100%;
-      max-width: 540px;
-      padding: 22px 18px 28px;
-      max-height: 90vh;
+      max-width: 500px;
+      padding: 22px 18px 24px;
+      max-height: 92vh;
       overflow-y: auto;
-      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 -12px 54px rgba(0, 0, 0, 0.84), 0 0 32px rgba(212, 175, 55, 0.22);
     }
 
     .sheet-top {
@@ -858,61 +1373,124 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1px solid var(--border-subtle);
+      border: 1px solid rgba(246, 220, 132, 0.36);
       background: var(--bg-elevated);
       color: var(--text-primary);
       cursor: pointer;
       font-size: 1rem;
     }
 
-    /* Tarjeta Wi-Fi (sin QR, copia en un toque) */
-    .wifi-card-box {
-      background: var(--bg-elevated);
-      border: 1px solid var(--gold-border);
-      border-radius: 20px;
-      padding: 18px;
-    }
-
-    .wifi-cred-row {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 11px 14px;
-      margin-bottom: 10px;
+    /* 3 modalidades apiladas con icono lineal SVG dorado (idéntico a 00:11 del vídeo) */
+    .mode-stack-video {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .mode-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      flex-direction: column;
+      gap: 9px;
       margin-bottom: 12px;
     }
 
-    .mode-btn {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      padding: 9px;
-      border-radius: 12px;
-      font-size: 0.84rem;
+    .mode-row-card {
+      width: 100%;
+      background: linear-gradient(145deg, rgba(25, 25, 33, 0.95), rgba(15, 15, 20, 0.98));
+      border: 1px solid rgba(246, 220, 132, 0.28);
+      color: var(--text-primary);
+      padding: 11px 14px;
+      border-radius: 15px;
+      font-family: inherit;
+      font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
     }
 
-    .mode-btn.selected {
-      border-color: var(--gold);
-      background: var(--gold-soft);
-      color: var(--gold);
+    .mode-row-card:hover {
+      border-color: var(--gold-light);
+    }
+
+    .mode-row-card.selected {
+      border-color: var(--gold-light);
+      background: linear-gradient(145deg, rgba(44, 39, 24, 0.96), rgba(20, 19, 16, 0.98));
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.2), inset 0 1px 0 rgba(255, 245, 204, 0.16);
+    }
+
+    .mode-row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mode-svg-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(246, 220, 132, 0.35);
+      color: var(--gold-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mode-status-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    .mode-row-card.selected .mode-status-badge {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #0d0d10;
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+    }
+
+    .location-subpanel {
+      background: rgba(25, 25, 33, 0.92);
+      border: 1px solid rgba(246, 220, 132, 0.24);
+      border-radius: 14px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+    }
+
+    .quick-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+
+    .quick-chip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .quick-chip.active {
+      border-color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.2);
+      color: var(--gold-light);
     }
 
     .cart-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 0;
+      padding: 9px 0;
       border-bottom: 1px solid var(--border-subtle);
       gap: 10px;
     }
@@ -923,168 +1501,268 @@
       gap: 8px;
     }
 
-    .qty-circle {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-elevated);
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
     .notes-input {
       width: 100%;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      border: 1px solid rgba(246, 220, 132, 0.24);
       color: var(--text-primary);
-      padding: 11px 13px;
-      border-radius: 13px;
-      font-size: 0.88rem;
-      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.86rem;
       outline: none;
     }
 
     .notes-input:focus {
-      border-color: var(--gold);
+      border-color: var(--gold-light);
     }
 
     .alert-min {
       display: none;
-      background: rgba(200, 75, 49, 0.18);
+      background: rgba(212, 82, 56, 0.2);
       border: 1px solid var(--terracotta);
-      color: #ffb6a6;
+      color: #ffbeb0;
       padding: 9px 12px;
       border-radius: 12px;
-      font-size: 0.8rem;
-      margin-bottom: 10px;
+      font-size: 0.79rem;
+      margin-bottom: 12px;
     }
 
     .cta-full {
       width: 100%;
-      padding: 13px;
-      border-radius: 14px;
+      padding: 13px 16px;
+      border-radius: 15px;
       border: none;
+      font-family: inherit;
       font-weight: 700;
       font-size: 0.94rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 9px;
       text-decoration: none;
+      transition: transform 0.16s ease, filter 0.2s ease, box-shadow 0.2s ease;
     }
 
+    .cta-full:active {
+      transform: scale(0.985);
+    }
+
+    /* Botón verde satinado Ordenar por WhatsApp con icono oficial blanco (00:11 del vídeo) */
     .cta-whatsapp {
-      background: var(--whatsapp);
-      color: #06210f;
+      background: linear-gradient(135deg, #2be470 0%, #1da851 100%);
+      color: #ffffff;
+      font-weight: 800;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
     .cta-gold {
-      background: var(--gold);
-      color: #121214;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #0d0d10;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(212, 175, 55, 0.3);
     }
+
+    .google-word {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+    }
+
+    .google-word .g-b { color: #5b9dff; }
+    .google-word .g-r { color: #ff5b4d; }
+    .google-word .g-y { color: #fbbc05; }
+    .google-word .g-g { color: #3ddc68; }
 
     .footer-sign {
       text-align: center;
       color: var(--text-secondary);
-      font-size: 0.76rem;
-      margin: 18px 0 8px;
+      font-size: 0.75rem;
+      margin: 22px 0 10px;
     }
   </style>
 </head>
 <body>
 
-  <!-- =========================================================
-       PANTALLA 1: PORTADA BOUTIQUE
-       ========================================================= -->
-  <div id="homeView" class="view-screen active">
+  <!-- ================= VISTA 1: PORTADA PRINCIPAL ================= -->
+  <div id="coverView">
+    <!-- Barra superior flotante con selector ES ⇄ EN (banderas circulares + flechas + halo dorado) -->
     <nav class="navbar">
-      <div class="status-badge">
-        <span class="dot" id="liveDot"></span>
-        <span id="liveStatusText">Comprobando horario...</span>
-      </div>
+      <div class="lang-switcher-video" role="group" aria-label="Selector de idioma">
+        <button type="button" class="lang-capsule active" data-lang-btn="es" onclick="setLang('es')">
+          <svg class="flag-circle-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <clipPath id="clipEsCover"><circle cx="12" cy="12" r="12"/></clipPath>
+            <g clip-path="url(#clipEsCover)">
+              <rect width="24" height="24" fill="#AA151B"/>
+              <rect y="6" width="24" height="12" fill="#F1BF00"/>
+            </g>
+          </svg>
+          <span>ES</span>
+          <span class="lang-chevron">⌄</span>
+        </button>
 
-      <div class="lang-switch" role="group" aria-label="Selector de idioma">
-        <button type="button" class="lang-btn active" data-lang-btn="es" onclick="setLang('es')">ES</button>
-        <button type="button" class="lang-btn" data-lang-btn="en" onclick="setLang('en')">EN</button>
+        <span class="lang-swap-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 10l-4-4 4-4"/><path d="M3 6h18"/>
+            <path d="M17 14l4 4-4 4"/><path d="M21 18H3"/>
+          </svg>
+        </span>
+
+        <button type="button" class="lang-capsule" data-lang-btn="en" onclick="setLang('en')">
+          <svg class="flag-circle-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <clipPath id="clipEnCover"><circle cx="12" cy="12" r="12"/></clipPath>
+            <g clip-path="url(#clipEnCover)">
+              <rect width="24" height="24" fill="#012169"/>
+              <path d="M0,0 L24,24 M24,0 L0,24" stroke="#FFFFFF" stroke-width="4.5"/>
+              <path d="M0,0 L24,24 M24,0 L0,24" stroke="#C8102E" stroke-width="2.4"/>
+              <path d="M12,0 V24 M0,12 H24" stroke="#FFFFFF" stroke-width="7"/>
+              <path d="M12,0 V24 M0,12 H24" stroke="#C8102E" stroke-width="4.2"/>
+            </g>
+          </svg>
+          <span>EN</span>
+          <span class="lang-chevron">⌄</span>
+        </button>
       </div>
     </nav>
 
+    <!-- Portada Hero con marco dorado y esquinas ornamentadas -->
     <header class="hero">
-      <img class="hero-bg" id="heroBgImg" alt="Ambiente Bar Es Cau" />
+      <img class="hero-bg" id="heroBgImg" alt="Variados Bar Es Cau" />
       <div class="hero-gradient"></div>
 
-      <div class="hero-content">
-        <div class="avatar-ring">
-          <div class="avatar-inner">
-            <img src="logo-1024.png" alt="Logo Bar Es Cau" onerror="this.onerror=null; this.src='icon-192.png';" />
-          </div>
-        </div>
+      <div class="hero-content gold-frame-card">
+        <span class="frame-corner tl"></span>
+        <span class="frame-corner tr"></span>
+        <span class="frame-corner bl"></span>
+        <span class="frame-corner br"></span>
 
-        <a class="location-chip" href="https://maps.google.com/?q=Ronda+Felanitx+65" target="_blank" rel="noopener">
-          📍 <span data-i18n="heroMap">Ronda Felanitx, 65 · Cómo llegar</span>
-        </a>
         <h1 class="hero-title serif">Bar Es Cau</h1>
         <p class="hero-tagline" data-i18n="heroBio">
           Variados tradicionales, pa amb oli, trampó, bocadillos recién hechos y hamburguesas. Para disfrutar aquí, recoger o a domicilio.
         </p>
+        <a class="location-chip" href="https://maps.google.com/?q=Bar+Es+Cau+Ronda+Felanitx+65" target="_blank" rel="noopener">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span data-i18n="heroMap">Ronda Felanitx, 65 · Cómo llegar</span>
+        </a>
 
-        <!-- Botón Protagonista Dorado + 3 Accesos apilados en vertical -->
+        <!-- Orden vertical obligatorio de los 4 botones principales -->
         <div class="vertical-actions">
-          <button type="button" class="hero-cta-gold" onclick="openMenuView()">
+          <!-- 1. Ver Carta Digital y Pedir -->
+          <button type="button" class="action-row-btn gold-cta" onclick="openMenuView()">
             <span class="action-left">
-              <span style="font-size:1.25rem;">📖</span>
+              <span class="action-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              </span>
               <span data-i18n="btnOpenMenu">Ver Carta Digital y Pedir</span>
-            </span>
-            <span class="cta-sub-pill" data-i18n="btnOpenMenuTag">Carta →</span>
-          </button>
-
-          <button type="button" class="action-row-btn" onclick="openWifiModal()">
-            <span class="action-left">
-              <span class="action-icon-box">📶</span>
-              <span data-i18n="btnWifi">Wi-Fi Clientes</span>
             </span>
             <span class="action-arrow">→</span>
           </button>
 
+          <!-- 2. Dejar Reseña en GOOGLE -->
+          <a class="action-row-btn" href="#seccion-resenas">
+            <span class="action-left">
+              <span class="action-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </span>
+              <span data-i18n="btnReviews">Dejar Reseña en <span class="google-word"><span class="g-b">G</span><span class="g-r">O</span><span class="g-y">O</span><span class="g-b">G</span><span class="g-g">L</span><span class="g-r">E</span></span></span>
+            </span>
+            <span class="action-arrow">↓</span>
+          </a>
+
+          <!-- 3. Wi-Fi Clientes (con desplegable justo debajo en su sitio) -->
+          <button type="button" class="action-row-btn" id="wifiToggleBtn" onclick="toggleWifiDrawer()">
+            <span class="action-left">
+              <span class="action-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+              </span>
+              <span data-i18n="btnWifi">Wi-Fi Clientes</span>
+            </span>
+            <span class="action-arrow">›</span>
+          </button>
+
+          <div class="wifi-inline-drawer" id="wifiInlineDrawer">
+            <div class="wifi-inline-grid">
+              <div class="wifi-inline-field">
+                <div class="wifi-inline-label" data-i18n="wifiNetLabel">Red Wi-Fi</div>
+                <div class="wifi-inline-val" id="wifiSsidDisplay">Bar_Es_Cau_Clientes</div>
+              </div>
+              <div class="wifi-inline-field">
+                <div class="wifi-inline-label" data-i18n="wifiPassLabel">Contraseña</div>
+                <div class="wifi-inline-val" id="wifiPassDisplay" style="color:var(--gold-light);">escau2026</div>
+              </div>
+            </div>
+            <button type="button" class="cta-full cta-gold" id="copyWifiBtn" onclick="copyWifiPassword()" data-i18n="wifiCopyBtn">
+              Copiar contraseña
+            </button>
+          </div>
+
+          <!-- 4. Síguenos en Instagram -->
           <a class="action-row-btn" href="https://www.instagram.com/bar_es_cau/" target="_blank" rel="noopener">
             <span class="action-left">
-              <span class="action-icon-box">📸</span>
+              <span class="action-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              </span>
               <span data-i18n="btnInstagram">Síguenos en Instagram</span>
             </span>
             <span class="action-arrow">↗</span>
-          </a>
-
-          <a class="action-row-btn" href="#seccion-resenas">
-            <span class="action-left">
-              <span class="action-icon-box">⭐</span>
-              <span data-i18n="btnReviews">Dejar una reseña</span>
-            </span>
-            <span class="action-arrow">↓</span>
           </a>
         </div>
       </div>
     </header>
 
     <main class="main-wrap">
-      <!-- Galería Visual de Especialidades (limpia y clicable hacia la Carta Digital) -->
+      <!-- Galería de especialidades en cuadrícula completa (clic abre la Carta Digital) -->
       <div class="section-label-row">
         <h2 class="section-heading serif" data-i18n="galleryTitle">Nuestras Especialidades</h2>
-        <span class="section-sub" data-i18n="gallerySwipe">Desliza para ver →</span>
+        <span class="section-sub" data-i18n="gallerySwipe">Toca para ver la carta →</span>
       </div>
-      <div class="gallery-strip" id="galleryStrip"></div>
+      <div class="gallery-grid" id="galleryStrip"></div>
 
-      <!-- Sección de Reseñas con Filtro Inteligente -->
-      <section class="review-card" id="seccion-resenas">
-        <span class="eyebrow" data-i18n="reviewEyebrow">Tu opinión nos ayuda</span>
-        <h2 class="serif" style="font-size:1.85rem; margin-top:4px;" data-i18n="reviewTitle">¿Has disfrutado en Bar Es Cau?</h2>
-        <p style="color:var(--text-secondary); font-size:0.85rem; max-width:430px; margin:6px auto 0;" data-i18n="reviewSubtitle">Déjanos tu valoración en Google o envíanos una sugerencia directa por WhatsApp.</p>
-        <div aria-hidden="true" style="color:var(--gold); font-size:1.9rem; letter-spacing:6px; margin:12px 0 14px;">★★★★★</div>
-        <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
-          <a href="https://search.google.com/local/writereview?placeid=ChIJaZ1rPglJlhIRVXGWaEU8epY" target="_blank" rel="noopener" class="cta-full cta-gold" style="max-width:320px;" data-i18n="reviewGoogleBtn">⭐ Dejar reseña en Google</a>
-          <a href="#" id="suggestBtn" target="_blank" rel="noopener" class="cta-full cta-whatsapp" style="max-width:320px;" data-i18n="reviewSuggestBtn">💬 Enviar sugerencia por WhatsApp</a>
+      <!-- Bloque de Valoraciones y Sugerencias (idéntico al vídeo 00:14) -->
+      <section class="review-card gold-frame-card" id="seccion-resenas">
+        <span class="frame-corner tl"></span>
+        <span class="frame-corner tr"></span>
+        <span class="frame-corner bl"></span>
+        <span class="frame-corner br"></span>
+
+        <h2 class="review-card-title serif" data-i18n="reviewTitle">Valoraciones y Sugerencias</h2>
+        <p class="review-card-sub" data-i18n="reviewSubtitle">
+          Déjanos tu valoración en Google o envíanos una sugerencia directa por WhatsApp.
+        </p>
+
+        <div class="review-dual-stack">
+          <!-- Tarjeta 1: Reseñas en Google con logo G + 5 estrellas doradas -->
+          <a id="googleReviewLink" href="https://search.google.com/local/writereview?placeid=ChIJaZ1rPglJlhIRVXGWaEU8epY" target="_blank" rel="noopener" class="review-tile-btn">
+            <div class="google-badge-circle" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 48 48">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+              </svg>
+            </div>
+            <div class="review-tile-info">
+              <div class="review-tile-title" data-i18n="reviewGoogleCardTitle">Reseñas en Google</div>
+              <div class="stars-row-gold" aria-label="5 estrellas">★★★★★</div>
+            </div>
+          </a>
+
+          <!-- Tarjeta 2: Sugerencias privadas por WhatsApp -->
+          <button type="button" class="review-tile-btn" onclick="openSuggestionWhatsapp()">
+            <div class="suggestion-badge-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                <line x1="8.5" y1="10.5" x2="15.5" y2="10.5"/>
+                <line x1="8.5" y1="14" x2="13" y2="14"/>
+              </svg>
+            </div>
+            <div class="review-tile-info">
+              <div class="review-tile-title" data-i18n="reviewSuggestionCardTitle">Sugerencias privadas</div>
+              <div class="review-tile-hint" data-i18n="reviewSuggestionCardHint">Envíanos un mensaje directo por WhatsApp</div>
+            </div>
+          </button>
         </div>
       </section>
 
@@ -1101,135 +1779,209 @@
           <h3 class="serif" data-i18n="contactTitle">Contacto y Local</h3>
           <div class="detail-line"><span data-i18n="lblAddress">Dirección</span><strong>Ronda Felanitx, 65</strong></div>
           <div class="detail-line"><span data-i18n="lblMobile">WhatsApp / Móvil</span><strong><a href="tel:+34665075934" style="color:var(--text-primary); text-decoration:none;">665 075 934</a></strong></div>
-          <div class="detail-line"><span>Instagram</span><strong><a href="https://www.instagram.com/bar_es_cau/" target="_blank" rel="noopener" style="color:var(--gold); text-decoration:none;">@bar_es_cau</a></strong></div>
+          <div class="detail-line"><span>Instagram</span><strong><a href="https://www.instagram.com/bar_es_cau/" target="_blank" rel="noopener" style="color:var(--gold-light); text-decoration:none;">@bar_es_cau</a></strong></div>
         </div>
       </section>
 
-      <p class="footer-sign" data-i18n="footerHomeSign">
-        Bar Es Cau · Ronda Felanitx, 65
+      <p class="footer-sign" data-i18n="footerSign">
+        Bar Es Cau · Ronda Felanitx, 65 · Carta digital interactiva.
       </p>
     </main>
   </div>
 
-  <!-- =========================================================
-       PANTALLA 2: CARTA DIGITAL DEDICADA Y COMPACTA
-       ========================================================= -->
-  <div id="menuView" class="view-screen">
+  <!-- ================= VISTA 2: CARTA DIGITAL DEDICADA ================= -->
+  <div id="menuView">
     <div class="menu-sticky-header">
       <button type="button" class="back-home-btn" onclick="closeMenuView()">
-        ← <span data-i18n="backHome">Volver</span>
+        <span>←</span>
+        <span data-i18n="backHome">Volver</span>
       </button>
 
-      <div class="menu-header-right">
-        <button type="button" class="allergen-toggle-btn" id="allergenToggleBtn" onclick="toggleAllergenDrawer()">
-          🌾 Alérgenos
+      <!-- Mismo selector ES ⇄ EN con banderas circulares y halo dorado -->
+      <div class="lang-switcher-video" role="group" aria-label="Selector de idioma">
+        <button type="button" class="lang-capsule active" data-lang-btn="es" onclick="setLang('es')">
+          <svg class="flag-circle-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <clipPath id="clipEsMenu"><circle cx="12" cy="12" r="12"/></clipPath>
+            <g clip-path="url(#clipEsMenu)">
+              <rect width="24" height="24" fill="#AA151B"/>
+              <rect y="6" width="24" height="12" fill="#F1BF00"/>
+            </g>
+          </svg>
+          <span>ES</span>
+          <span class="lang-chevron">⌄</span>
         </button>
 
-        <div class="lang-switch" role="group" aria-label="Selector de idioma">
-          <button type="button" class="lang-btn active" data-lang-btn="es" onclick="setLang('es')">ES</button>
-          <button type="button" class="lang-btn" data-lang-btn="en" onclick="setLang('en')">EN</button>
-        </div>
+        <span class="lang-swap-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 10l-4-4 4-4"/><path d="M3 6h18"/>
+            <path d="M17 14l4 4-4 4"/><path d="M21 18H3"/>
+          </svg>
+        </span>
+
+        <button type="button" class="lang-capsule" data-lang-btn="en" onclick="setLang('en')">
+          <svg class="flag-circle-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <clipPath id="clipEnMenu"><circle cx="12" cy="12" r="12"/></clipPath>
+            <g clip-path="url(#clipEnMenu)">
+              <rect width="24" height="24" fill="#012169"/>
+              <path d="M0,0 L24,24 M24,0 L0,24" stroke="#FFFFFF" stroke-width="4.5"/>
+              <path d="M0,0 L24,24 M24,0 L0,24" stroke="#C8102E" stroke-width="2.4"/>
+              <path d="M12,0 V24 M0,12 H24" stroke="#FFFFFF" stroke-width="7"/>
+              <path d="M12,0 V24 M0,12 H24" stroke="#C8102E" stroke-width="4.2"/>
+            </g>
+          </svg>
+          <span>EN</span>
+          <span class="lang-chevron">⌄</span>
+        </button>
       </div>
     </div>
 
-    <div class="menu-view-body">
-      <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px;">
-        <h1 class="serif" style="font-size:2rem; color:#fff;" data-i18n="menuMainTitle">Nuestra Carta</h1>
-        <span style="font-size:0.74rem; color:var(--text-secondary);" data-i18n="tapToOrderHint">Toca un precio para pedir</span>
+    <div class="main-wrap">
+      <!-- Panel de Alérgenos con círculos dorados iluminados y etiquetas activas con × (estilo vídeo 00:05–00:06) -->
+      <div class="allergen-panel-card collapsed" id="allergenPanelCard">
+        <button type="button" class="allergen-panel-head" onclick="toggleAllergenPanel()">
+          <span class="allergen-head-left">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="7" r="4"/>
+              <path d="M5.5 21a6.5 6.5 0 0 1 13 0"/>
+            </svg>
+            <span id="allergenPanelTitle">Alérgenos</span>
+          </span>
+          <span class="allergen-head-chevron">⌃</span>
+        </button>
+
+        <div class="allergen-panel-body">
+          <div class="allergen-circles-grid" id="allergenCirclesGrid"></div>
+          <div class="active-allergen-tags" id="activeAllergenTags"></div>
+        </div>
       </div>
 
       <!-- Aviso editorial Variados -->
       <div class="editorial-notice">
-        <div class="notice-icon">🥘</div>
+        <div class="notice-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h18"/><path d="M5 12a7 7 0 0 0 14 0"/><path d="M9 6c0-1 .5-2 1.5-2S12 5 12 6"/><path d="M14 6c0-1 .5-2 1.5-2S17 5 17 6"/>
+          </svg>
+        </div>
         <div class="notice-body" id="variadosNoticeBox"></div>
       </div>
 
-      <!-- Filtro desplegable de Alérgenos -->
-      <div class="allergen-drawer" id="allergenDrawer">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <span style="font-size:0.77rem; color:var(--text-secondary);" data-i18n="allergenHelp">
-            Toca los alérgenos que deseas evitar en la carta:
-          </span>
-          <button type="button" style="background:var(--bg-elevated); border:1px solid var(--border-subtle); color:var(--text-secondary); padding:3px 9px; border-radius:8px; font-size:0.72rem; cursor:pointer;" onclick="clearAllergenFilters()" data-i18n="clearBtn">
-            Limpiar
-          </button>
-        </div>
-        <div class="allergen-pills" id="allergenFilterPills"></div>
-      </div>
-
-      <!-- Listado compacto de la Carta por orden -->
+      <!-- Listado continuo de la Carta por orden (sin buscador ni pestañas) -->
       <div id="menuSections"></div>
-
-      <p class="footer-sign" data-i18n="footerSign">
-        Bar Es Cau · Toca cualquier precio de la carta para preparar tu pedido por WhatsApp.
-      </p>
     </div>
   </div>
 
-  <!-- Barra flotante de pedido (visible en cualquier pantalla si hay productos) -->
+  <!-- Barra flotante inferior: "2 productos | 26,50 €" + botón "Ordenar" (estilo vídeo 00:08–00:10) -->
   <div class="floating-cart" id="floatingCart" onclick="openCartSheet()">
-    <div>
-      <span class="cart-pill-count" id="cartCount">0</span>
-      <span data-i18n="viewOrderBtn">Ver pedido WhatsApp</span>
+    <div class="floating-cart-summary">
+      <span id="cartCountLabel">0 productos</span>
+      <span class="floating-cart-sep">|</span>
+      <span class="floating-cart-price" id="cartTotal">0,00 €</span>
     </div>
-    <span style="font-size:1.05rem;" id="cartTotal">0,00 €</span>
+    <span class="floating-order-pill" data-i18n="orderPillBtn">Ordenar</span>
   </div>
 
-  <!-- Modal Wi-Fi (sin QR, copia en un toque) -->
-  <div class="overlay" id="wifiOverlay" onclick="if(event.target===this) closeWifiModal()">
-    <div class="sheet">
-      <div class="sheet-top">
-        <h2 class="serif" style="font-size:1.65rem; color:var(--gold);" data-i18n="wifiModalTitle">Wi-Fi Clientes</h2>
-        <button type="button" class="close-circle" onclick="closeWifiModal()">✕</button>
+  <!-- Modal de Foto Ampliada del Plato -->
+  <div class="overlay dish-modal-overlay" id="dishPhotoOverlay" onclick="if(event.target===this) closeDishModal()">
+    <div class="sheet dish-modal-card">
+      <span class="frame-corner tl"></span>
+      <span class="frame-corner tr"></span>
+      <span class="frame-corner bl"></span>
+      <span class="frame-corner br"></span>
+
+      <div class="sheet-top" style="margin-bottom:10px;">
+        <div>
+          <div class="dish-modal-cat" id="dishModalCat"></div>
+          <h2 class="serif" id="dishModalTitle" style="font-size:1.6rem; line-height:1.15; color:var(--gold-light);"></h2>
+        </div>
+        <button type="button" class="close-circle" onclick="closeDishModal()" aria-label="Cerrar">✕</button>
       </div>
 
-      <div class="wifi-card-box">
-        <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:14px;" data-i18n="wifiModalSub">
-          Conéctate gratis seleccionando nuestra red en los ajustes Wi-Fi de tu móvil:
-        </p>
+      <div class="dish-modal-media">
+        <img id="dishModalImg" src="" alt="" />
+      </div>
 
-        <div class="wifi-cred-row">
-          <div>
-            <div style="font-size:0.71rem; color:var(--text-secondary);" data-i18n="wifiNetLabel">Nombre de la red</div>
-            <strong id="wifiSsidDisplay" style="font-size:0.98rem;">Bar_Es_Cau_Clientes</strong>
-          </div>
-          <span style="font-size:1.15rem;">📶</span>
-        </div>
+      <p id="dishModalDesc" style="font-size:0.84rem; color:var(--text-secondary); display:none;"></p>
+      <div class="dish-modal-allergens" id="dishModalAllergens"></div>
 
-        <div class="wifi-cred-row" style="margin-bottom:16px;">
-          <div>
-            <div style="font-size:0.71rem; color:var(--text-secondary);" data-i18n="wifiPassLabel">Contraseña</div>
-            <strong id="wifiPassDisplay" style="font-size:1.02rem; letter-spacing:0.04em; color:var(--gold);">escau2026</strong>
-          </div>
-          <span style="font-size:1.05rem;">🔑</span>
-        </div>
-
-        <button type="button" class="cta-full cta-gold" id="copyWifiBtn" onclick="copyWifiPassword()" data-i18n="wifiCopyBtn">
-          📋 Copiar contraseña
-        </button>
+      <div class="dish-modal-actions">
+        <span style="font-size:0.78rem; color:var(--text-secondary);" data-i18n="modalAddHint">Añadir al pedido:</span>
+        <div class="price-pills" id="dishModalPrices"></div>
       </div>
     </div>
   </div>
 
-  <!-- Modal Carrito WhatsApp -->
+  <!-- Modal Resumen del Pedido con marco dorado, 3 modalidades con iconos SVG dorados y botón Ordenar por WhatsApp (00:11–00:12) -->
   <div class="overlay" id="cartOverlay" onclick="if(event.target===this) closeCartSheet()">
     <div class="sheet">
+      <span class="frame-corner tl"></span>
+      <span class="frame-corner tr"></span>
+      <span class="frame-corner bl"></span>
+      <span class="frame-corner br"></span>
+
       <div class="sheet-top">
-        <h2 class="serif" style="font-size:1.65rem; color:var(--gold);" data-i18n="cartTitle">Tu Pedido</h2>
+        <h2 class="serif" style="font-size:1.72rem; color:var(--gold-light);" data-i18n="cartTitle">Resumen del Pedido</h2>
         <button type="button" class="close-circle" onclick="closeCartSheet()">✕</button>
       </div>
 
-      <div class="mode-switch">
-        <button type="button" class="mode-btn selected" id="btnModePickup" onclick="setDeliveryMode('pickup')" data-i18n="modePickup">
-          🛍️ Recoger en el bar
+      <!-- 3 modalidades apiladas con iconos lineales SVG dorados -->
+      <div class="mode-stack-video">
+        <!-- En mesa -->
+        <button type="button" class="mode-row-card selected" id="btnModeTable" onclick="setDeliveryMode('table')">
+          <span class="mode-row-left">
+            <span class="mode-svg-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 11h16"/><path d="M12 11v8"/><path d="M8 19h8"/>
+                <path d="M3 7v12"/><path d="M3 13h3v6"/>
+                <path d="M21 7v12"/><path d="M21 13h-3v6"/>
+              </svg>
+            </span>
+            <span data-i18n="modeTable">En mesa</span>
+          </span>
+          <span class="mode-status-badge" id="badgeModeTable">✓</span>
         </button>
-        <button type="button" class="mode-btn" id="btnModeDelivery" onclick="setDeliveryMode('delivery')" data-i18n="modeDelivery">
-          🛵 A domicilio
+
+        <!-- Para llevar -->
+        <button type="button" class="mode-row-card" id="btnModePickup" onclick="setDeliveryMode('pickup')">
+          <span class="mode-row-left">
+            <span class="mode-svg-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l2-5h14l2 5"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/>
+                <path d="M5 11v9h14v-9"/><path d="M10 20v-5h4v5"/>
+              </svg>
+            </span>
+            <span data-i18n="modePickup">Para llevar</span>
+          </span>
+          <span class="mode-status-badge" id="badgeModePickup">›</span>
+        </button>
+
+        <!-- A domicilio -->
+        <button type="button" class="mode-row-card" id="btnModeDelivery" onclick="setDeliveryMode('delivery')">
+          <span class="mode-row-left">
+            <span class="mode-svg-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/>
+                <path d="M9 17h6l2-7h-4l-2 4H7"/><path d="M15 7h3l2 3"/>
+              </svg>
+            </span>
+            <span data-i18n="modeDelivery">A domicilio</span>
+          </span>
+          <span class="mode-status-badge" id="badgeModeDelivery">›</span>
         </button>
       </div>
 
+      <!-- Subpanel dinámico según modalidad (chips rápidos de mesa / hora / zona + campo de texto) -->
+      <div class="location-subpanel">
+        <div class="quick-chips-row" id="quickLocationChips"></div>
+        <input
+          type="text"
+          id="locationDetailInput"
+          class="notes-input"
+          placeholder="Número de mesa o ubicación (ej. Mesa 4, Terraza...)"
+        />
+      </div>
+
       <div class="alert-min" id="minOrderAlert" data-i18n="minOrderWarn">
-        ⚠️ El reparto a domicilio de Variados tiene un pedido mínimo de 15,00 € (pedidos hasta las 11:00 h).
+        El reparto a domicilio de Variados tiene un pedido mínimo de 15,00 € (pedidos hasta las 11:00 h).
       </div>
 
       <div id="cartLinesContainer"></div>
@@ -1238,84 +1990,89 @@
         type="text"
         id="orderExtraNotes"
         class="notes-input"
-        placeholder="Dirección de entrega o nota (ej. pan tostado, hora de recogida...)"
+        style="margin-top:12px;"
+        placeholder="Observaciones (ej. pan tostado, sin cebolla...)"
       />
 
-      <div style="display:flex; justify-content:space-between; align-items:center; margin:12px 0 14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin:14px 0 14px;">
         <span style="color:var(--text-secondary);" data-i18n="estTotal">Total estimado</span>
-        <strong class="serif" style="font-size:1.8rem; color:var(--gold);" id="sheetTotal">0,00 €</strong>
+        <strong class="serif" style="font-size:1.85rem; color:var(--gold-light);" id="sheetTotal">0,00 €</strong>
       </div>
 
-      <button type="button" class="cta-full cta-whatsapp" onclick="checkoutWhatsapp()" data-i18n="sendWaOrder">
-        📲 Enviar Pedido por WhatsApp
+      <button type="button" class="cta-full cta-whatsapp" onclick="checkoutWhatsapp()">
+        <svg width="21" height="21" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+          <path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.54 1.74 6.52L3 29l6.67-1.75A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.7c-2.02 0-4-.54-5.73-1.57l-.41-.24-3.96 1.04 1.06-3.86-.27-.43A10.66 10.66 0 0 1 5.3 16C5.3 10.1 10.1 5.3 16 5.3S26.7 10.1 26.7 16 21.9 26.7 16 26.7zm5.85-7.98c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.26-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.15-.15.32-.38.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.21 0-.56.08-.86.4-.3.32-1.13 1.1-1.13 2.69s1.16 3.12 1.32 3.34c.16.21 2.28 3.48 5.53 4.88.77.33 1.38.53 1.85.68.78.25 1.48.21 2.04.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.3-.21-.62-.37z"/>
+        </svg>
+        <span data-i18n="sendWaOrder">Ordenar por WhatsApp</span>
       </button>
     </div>
   </div>
 
   <script>
-    // Configuración principal del establecimiento
     const CONFIG = {
       name: "Bar Es Cau",
       whatsapp: "34665075934",
+      placeId: "ChIJaZ1rPglJlhIRVXGWaEU8epY",
       wifiSsid: "Bar_Es_Cau_Clientes",
       wifiPass: "escau2026",
-      heroImage: "esp-variado.jpg"
+      heroImage: "variado-ensaladilla.jpg"
     };
 
-    // Diccionario Español / Inglés
     const I18N = {
       es: {
-        openUntil: "Abierto · Hasta las {h} h",
-        closedOpens: "Cerrado · Abre {w}",
-        reviewSuggestBtn: "💬 Enviar sugerencia por WhatsApp",
-        closedWord: "Cerrado",
         heroMap: "Ronda Felanitx, 65 · Cómo llegar",
         heroBio: "Variados tradicionales, pa amb oli, trampó, bocadillos recién hechos y hamburguesas. Para disfrutar aquí, recoger o a domicilio.",
         btnOpenMenu: "Ver Carta Digital y Pedir",
-        btnOpenMenuTag: "Carta →",
         btnWifi: "Wi-Fi Clientes",
+        wifiNetLabel: "Red Wi-Fi",
+        wifiPassLabel: "Contraseña",
+        wifiCopyBtn: "Copiar contraseña",
+        wifiCopiedBtn: "✓ ¡Contraseña copiada!",
         btnInstagram: "Síguenos en Instagram",
-        btnReviews: "Dejar una reseña",
-        backHome: "Volver",
-        tapToOrderHint: "Toca un precio para pedir",
+        btnReviews: 'Dejar Reseña en <span class="google-word"><span class="g-b">G</span><span class="g-r">O</span><span class="g-y">O</span><span class="g-b">G</span><span class="g-g">L</span><span class="g-r">E</span></span>',
         galleryTitle: "Nuestras Especialidades",
-        gallerySwipe: "Desliza para ver →",
-        variadosNoticeHtml: "<strong>Variados a domicilio (Jueves a Domingo):</strong> recogida de pedidos hasta las <strong>11:00 h</strong> y reparto hasta las <strong>14:30 h</strong>. Pedido mínimo <strong>15,00 €</strong>.",
-        menuMainTitle: "Nuestra Carta",
-        allergenBtn: "🌾 Alérgenos",
-        allergenBtnActive: "🌾 Alérgenos ({n})",
-        allergenHelp: "Toca los alérgenos que deseas evitar en la carta:",
-        clearBtn: "Limpiar",
-        avoidPrefix: "🚫 Sin ",
-        emptyMenu: "No hay platos disponibles con los filtros de alérgenos seleccionados.",
-        reviewEyebrow: "Tu opinión nos ayuda",
-        reviewTitle: "¿Has disfrutado en Bar Es Cau?",
+        gallerySwipe: "Toca para ver la carta →",
+        reviewTitle: "Valoraciones y Sugerencias",
         reviewSubtitle: "Déjanos tu valoración en Google o envíanos una sugerencia directa por WhatsApp.",
-        reviewGoogleBtn: "⭐ Dejar reseña en Google",
+        reviewGoogleCardTitle: "Reseñas en Google",
+        reviewSuggestionCardTitle: "Sugerencias privadas",
+        reviewSuggestionCardHint: "Envíanos un mensaje directo por WhatsApp",
+        suggestionWaText: "Hola *Bar Es Cau*, os escribo desde vuestra carta digital para compartir una sugerencia:\n\n",
         hoursTitle: "Horario",
         daysMonFri: "Lunes a Sábado",
         daysSat: "Sábados",
         daysSun: "Domingos",
+        closedWord: "Cerrado",
         daysDelivery: "Llevar y Domicilio",
         contactTitle: "Contacto y Local",
         lblAddress: "Dirección",
         lblMobile: "WhatsApp / Móvil",
-        footerHomeSign: "Bar Es Cau · Ronda Felanitx, 65",
-        footerSign: "Bar Es Cau · Toca cualquier precio de la carta para preparar tu pedido por WhatsApp.",
-        viewOrderBtn: "Ver pedido WhatsApp",
-        wifiModalTitle: "Wi-Fi Clientes",
-        wifiModalSub: "Conéctate gratis seleccionando nuestra red en los ajustes Wi-Fi de tu móvil:",
-        wifiNetLabel: "Nombre de la red",
-        wifiPassLabel: "Contraseña",
-        wifiCopyBtn: "📋 Copiar contraseña",
-        wifiCopiedBtn: "✓ ¡Contraseña copiada!",
-        cartTitle: "Tu Pedido",
-        modePickup: "🛍️ Recoger en el bar",
-        modeDelivery: "🛵 A domicilio",
-        minOrderWarn: "⚠️ El reparto a domicilio de Variados tiene un pedido mínimo de 15,00 € (pedidos hasta las 11:00 h).",
-        notesPlaceholder: "Dirección de entrega o nota (ej. pan tostado, hora de recogida...)",
+        footerSign: "Bar Es Cau · Ronda Felanitx, 65 · Carta digital interactiva.",
+        backHome: "Volver",
+        variadosNoticeHtml: "<strong>Variados a domicilio (Jueves a Domingo):</strong> recogida de pedidos hasta las <strong>11:00 h</strong> y reparto hasta las <strong>14:30 h</strong>. Pedido mínimo <strong>15,00 €</strong>.",
+        allergenPanelTitle: "Alérgenos",
+        allergenPanelTitleActive: "Alérgenos ({n} activos)",
+        avoidPrefix: "Sin ",
+        emptyMenu: "No hay platos disponibles con los filtros de alérgenos seleccionados.",
+        productSingular: "1 producto",
+        productPlural: "{n} productos",
+        orderPillBtn: "Ordenar",
+        cartTitle: "Resumen del Pedido",
+        modeTable: "En mesa",
+        modePickup: "Para llevar",
+        modeDelivery: "A domicilio",
+        tableChips: ["Mesa 1", "Mesa 2", "Mesa 3", "Mesa 4", "Mesa 5", "Terraza", "Barra"],
+        pickupChips: ["En 10 min", "En 15 min", "En 30 min", "A las 11:00"],
+        deliveryChips: ["Centro Manacor", "Ronda Felanitx", "Zona Na Camel·la"],
+        tablePlaceholder: "Número de mesa o ubicación (ej. Mesa 4, Terraza...)",
+        pickupPlaceholder: "Hora aproximada de recogida (ej. A las 10:30...)",
+        deliveryPlaceholder: "Dirección completa de entrega (calle, número, piso...)",
+        minOrderWarn: "El reparto a domicilio de Variados tiene un pedido mínimo de 15,00 € (pedidos hasta las 11:00 h).",
+        notesPlaceholder: "Observaciones (ej. pan tostado, sin cebolla...)",
+        modalAddHint: "Añadir al pedido:",
+        zoomPhotoHint: "Ver foto en grande",
         estTotal: "Total estimado",
-        sendWaOrder: "📲 Enviar Pedido por WhatsApp",
+        sendWaOrder: "Ordenar por WhatsApp",
         sizes: {
           "Mediano": "Mediano",
           "Grande": "Grande",
@@ -1327,57 +2084,59 @@
         }
       },
       en: {
-        openUntil: "Open · Until {h}",
-        closedOpens: "Closed · Opens {w}",
-        reviewSuggestBtn: "💬 Send a suggestion on WhatsApp",
-        closedWord: "Closed",
         heroMap: "Ronda Felanitx, 65 · Directions",
         heroBio: "Traditional Mallorcan tapas (variados), pa amb oli, trampó, freshly made sandwiches & burgers. Dine-in, takeaway or delivery.",
         btnOpenMenu: "View Digital Menu & Order",
-        btnOpenMenuTag: "Menu →",
         btnWifi: "Guest Wi-Fi",
+        wifiNetLabel: "Wi-Fi Network",
+        wifiPassLabel: "Password",
+        wifiCopyBtn: "Copy password",
+        wifiCopiedBtn: "✓ Password copied!",
         btnInstagram: "Follow us on Instagram",
-        btnReviews: "Leave a review",
-        backHome: "Back",
-        tapToOrderHint: "Tap any price to order",
+        btnReviews: 'Leave a Review on <span class="google-word"><span class="g-b">G</span><span class="g-r">O</span><span class="g-y">O</span><span class="g-b">G</span><span class="g-g">L</span><span class="g-r">E</span></span>',
         galleryTitle: "Our Specialties",
-        gallerySwipe: "Swipe to explore →",
-        variadosNoticeHtml: "<strong>Home delivery for Variados (Thu–Sun):</strong> orders taken until <strong>11:00 AM</strong>, delivered until <strong>2:30 PM</strong>. Minimum order <strong>€15.00</strong>.",
-        menuMainTitle: "Our Menu",
-        allergenBtn: "🌾 Allergens",
-        allergenBtnActive: "🌾 Allergens ({n})",
-        allergenHelp: "Tap the allergens you want to avoid on the menu:",
-        clearBtn: "Clear",
-        avoidPrefix: "🚫 No ",
-        emptyMenu: "No dishes match the selected allergen filters.",
-        reviewEyebrow: "Your opinion helps us",
-        reviewTitle: "Did you enjoy Bar Es Cau?",
-        reviewSubtitle: "Leave us a Google rating or send us a suggestion directly on WhatsApp.",
-        reviewGoogleBtn: "⭐ Leave a Google review",
+        gallerySwipe: "Tap to view menu →",
+        reviewTitle: "Reviews & Suggestions",
+        reviewSubtitle: "Leave us a review on Google or send a direct suggestion via WhatsApp.",
+        reviewGoogleCardTitle: "Google Reviews",
+        reviewSuggestionCardTitle: "Private suggestions",
+        reviewSuggestionCardHint: "Send us a direct message via WhatsApp",
+        suggestionWaText: "Hello *Bar Es Cau*, I'm writing from your digital menu to share a suggestion:\n\n",
         hoursTitle: "Opening Hours",
         daysMonFri: "Monday to Saturday",
         daysSat: "Saturdays",
         daysSun: "Sundays",
+        closedWord: "Closed",
         daysDelivery: "Takeaway & Delivery",
         contactTitle: "Contact & Location",
         lblAddress: "Address",
         lblMobile: "WhatsApp / Mobile",
-        footerHomeSign: "Bar Es Cau · Ronda Felanitx, 65",
-        footerSign: "Bar Es Cau · Tap any price on the menu to build your WhatsApp order.",
-        viewOrderBtn: "View WhatsApp order",
-        wifiModalTitle: "Guest Wi-Fi",
-        wifiModalSub: "Connect for free by selecting our network in your phone's Wi-Fi settings:",
-        wifiNetLabel: "Network name",
-        wifiPassLabel: "Password",
-        wifiCopyBtn: "📋 Copy password",
-        wifiCopiedBtn: "✓ Password copied!",
-        cartTitle: "Your Order",
-        modePickup: "🛍️ Pick up at the bar",
-        modeDelivery: "🛵 Home delivery",
-        minOrderWarn: "⚠️ Home delivery for Variados requires a €15.00 minimum order (orders until 11:00 AM).",
-        notesPlaceholder: "Delivery address or note (e.g. toasted bread, pickup time...)",
+        footerSign: "Bar Es Cau · Ronda Felanitx, 65 · Interactive digital menu.",
+        backHome: "Back",
+        variadosNoticeHtml: "<strong>Home delivery for Variados (Thu–Sun):</strong> orders taken until <strong>11:00 AM</strong>, delivered until <strong>2:30 PM</strong>. Minimum order <strong>€15.00</strong>.",
+        allergenPanelTitle: "Allergens",
+        allergenPanelTitleActive: "Allergens ({n} active)",
+        avoidPrefix: "No ",
+        emptyMenu: "No dishes match the selected allergen filters.",
+        productSingular: "1 item",
+        productPlural: "{n} items",
+        orderPillBtn: "Order",
+        cartTitle: "Order Summary",
+        modeTable: "At the table",
+        modePickup: "Takeaway",
+        modeDelivery: "Delivery",
+        tableChips: ["Table 1", "Table 2", "Table 3", "Table 4", "Table 5", "Terrace", "Bar"],
+        pickupChips: ["In 10 min", "In 15 min", "In 30 min", "At 11:00"],
+        deliveryChips: ["Manacor Center", "Ronda Felanitx", "Na Camel·la Area"],
+        tablePlaceholder: "Table number or spot (e.g. Table 4, Terrace...)",
+        pickupPlaceholder: "Approximate pickup time (e.g. At 10:30...)",
+        deliveryPlaceholder: "Full delivery address (street, number, floor...)",
+        minOrderWarn: "Home delivery for Variados requires a €15.00 minimum order (orders until 11:00 AM).",
+        notesPlaceholder: "Notes (e.g. toasted bread, no onion...)",
+        modalAddHint: "Add to order:",
+        zoomPhotoHint: "View larger photo",
         estTotal: "Estimated total",
-        sendWaOrder: "📲 Send Order via WhatsApp",
+        sendWaOrder: "Order via WhatsApp",
         sizes: {
           "Mediano": "Medium",
           "Grande": "Large",
@@ -1390,13 +2149,44 @@
       }
     };
 
+    /* Iconos vectoriales SVG minimalistas de trazo fino en color oro/marfil (idénticos al vídeo) */
     const ALLERGENS = [
-      { id: "gluten", es: "Gluten", en: "Gluten", icon: "🌾" },
-      { id: "lacteos", es: "Lácteos", en: "Dairy", icon: "🥛" },
-      { id: "huevo", es: "Huevo", en: "Egg", icon: "🥚" },
-      { id: "pescado", es: "Pescado", en: "Fish", icon: "🐟" },
-      { id: "moluscos", es: "Moluscos", en: "Molluscs", icon: "🦑" },
-      { id: "sulfitos", es: "Sulfitos", en: "Sulphites", icon: "🍷" }
+      {
+        id: "gluten",
+        es: "Gluten",
+        en: "Gluten",
+        svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V5"/><path d="M12 7c-2.5 0-4-1.5-4-3.5 2 0 4 1.2 4 3.5z"/><path d="M12 7c2.5 0 4-1.5 4-3.5-2 0-4 1.2-4 3.5z"/><path d="M12 11.5c-2.5 0-4-1.5-4-3.5 2 0 4 1.2 4 3.5z"/><path d="M12 11.5c2.5 0 4-1.5 4-3.5-2 0-4 1.2-4 3.5z"/><path d="M12 16c-2.5 0-4-1.5-4-3.5 2 0 4 1.2 4 3.5z"/><path d="M12 16c2.5 0 4-1.5 4-3.5-2 0-4 1.2-4 3.5z"/></svg>`
+      },
+      {
+        id: "lacteos",
+        es: "Lácteos",
+        en: "Dairy",
+        svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v3l-2.5 3.5A2 2 0 0 0 7 10.7V19a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-8.3a2 2 0 0 0-.5-1.2L14 6V3"/><path d="M7 14h10"/></svg>`
+      },
+      {
+        id: "huevo",
+        es: "Huevo",
+        en: "Egg",
+        svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3C8.2 3 5.5 9.2 5.5 14a6.5 6.5 0 0 0 13 0c0-4.8-2.7-11-6.5-11z"/></svg>`
+      },
+      {
+        id: "pescado",
+        es: "Pescado",
+        en: "Fish",
+        svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12c3.5-4.5 9.5-4.5 13.5 0-4 4.5-10 4.5-13.5 0z"/><path d="M6.5 12L3 9v6l3.5-3z"/><circle cx="15.5" cy="11.5" r="0.8" fill="currentColor"/></svg>`
+      },
+      {
+        id: "moluscos",
+        es: "Moluscos",
+        en: "Molluscs",
+        svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a5 5 0 0 0-5 5c0 2 1 3.5 2 4.5V19"/><path d="M12 4a5 5 0 0 1 5 5c0 2-1 3.5-2 4.5V19"/><path d="M7 15c-1.5 1-2 2.5-1.5 4"/><path d="M17 15c1.5 1 2 2.5 1.5 4"/><path d="M12 13v7"/></svg>`
+      },
+      {
+        id: "sulfitos",
+        es: "Sulfitos",
+        en: "Sulphites",
+        svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l1 6a5 5 0 0 1-10 0l1-6z"/><path d="M12 14v7"/><path d="M8 21h8"/><path d="M7.3 8h9.4"/></svg>`
+      }
     ];
 
     function makeFallbackArt(title) {
@@ -1410,21 +2200,21 @@
         <rect width="600" height="400" fill="url(#g)"/>
         <circle cx="300" cy="180" r="84" fill="none" stroke="#d4af37" stroke-width="2" stroke-opacity="0.45"/>
         <circle cx="300" cy="180" r="62" fill="#d4af37" fill-opacity="0.12"/>
-        <text x="300" y="188" text-anchor="middle" fill="#d4af37" font-family="Georgia, serif" font-size="26" font-weight="bold">${title}</text>
+        <text x="300" y="188" text-anchor="middle" fill="#d4af37" font-family="Georgia, serif" font-size="24" font-weight="bold">${title}</text>
         <text x="300" y="325" text-anchor="middle" fill="#a39f96" font-family="sans-serif" font-size="14" letter-spacing="3">BAR ES CAU</text>
       </svg>`;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
-    // Galería exclusiva de productos (sin terraza ni botones encima)
     const GALLERY_ITEMS = [
-      { es: "Variado completito", en: "Mixed tapas plate", url: "esp-variado.jpg" },
-      { es: "Frito de sepia", en: "Fried cuttlefish", url: "esp-sepia.jpg" },
-      { es: "Hígado", en: "Liver stew", url: "esp-higado.jpg" },
-      { es: "Pa amb oli de pinchos con trampó", en: "Pa amb oli with pork skewers & trampó", url: "esp-pinchos.jpg" },
-      { es: "Pa amb oli con trampó y atún", en: "Pa amb oli with trampó & tuna", url: "esp-atun.jpg" },
-      { es: "Pa amb oli de lomo con queso", en: "Pa amb oli with loin & cheese", url: "esp-lomo-queso.jpg" },
-      { es: "Bocadillo de anchoas", en: "Anchovy sandwich", url: "esp-anchoas.jpg" }
+      { es: "Variado Completo con Ensaladilla", en: "Complete Variado with Russian Salad", url: "variado-ensaladilla.jpg" },
+      { es: "Pa amb Oli de Lomo, Queso y Trampó", en: "Pa amb Oli with Pork Loin, Cheese & Trampó", url: "pa-amb-oli-lomo-queso.jpg" },
+      { es: "Frito de Sepia Mallorquín", en: "Mallorcan Cuttlefish Frito", url: "frito-sepia.jpg" },
+      { es: "Variado de Albóndigas e Hígado", en: "Meatballs & Liver Variado", url: "variado-albondigas-higado.jpg" },
+      { es: "Pa amb Oli de Pinchos con Trampó", en: "Pa amb Oli with Marinated Skewers & Trampó", url: "pa-amb-oli-pinchos.jpg" },
+      { es: "Bocadillo de Anchoas y Tomate", en: "Anchovy & Tomato Sandwich", url: "bocadillo-anchoas.jpg" },
+      { es: "Pa amb Oli de Atún y Trampó", en: "Tuna & Trampó Pa amb Oli", url: "pa-amb-oli-atun.jpg" },
+      { es: "Hígado en Salsa Casero", en: "Homemade Liver in Sauce", url: "variado-higado.jpg" }
     ];
 
     const MENU_CATEGORIES = [
@@ -1440,38 +2230,38 @@
           { id: "v3", nameEs: "Callos", nameEn: "Traditional Spanish Tripe Stew", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
           { id: "v4", nameEs: "Freixura", nameEn: "Mallorcan Lamb Offal Fry", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
           { id: "v5", nameEs: "Frito Matanzas", nameEn: "Traditional Mallorcan Pork Fry", allergens: [], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
-          { id: "v6", nameEs: "Hígado", nameEn: "Pan-Seared Liver with Garlic & Parsley", allergens: [], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
-          { id: "v7", nameEs: "Albóndigas", nameEn: "Homemade Meatballs in Sauce", allergens: ["gluten", "huevo"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
-          { id: "v8", nameEs: "Sepia en salsa", nameEn: "Cuttlefish in Rich Sauce", allergens: ["moluscos", "sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
+          { id: "v6", image: "variado-higado.jpg", nameEs: "Hígado", nameEn: "Pan-Seared Liver with Garlic & Parsley", allergens: [], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
+          { id: "v7", image: "variado-albondigas-higado.jpg", nameEs: "Albóndigas", nameEn: "Homemade Meatballs in Sauce", allergens: ["gluten", "huevo"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
+          { id: "v8", image: "frito-sepia.jpg", nameEs: "Sepia en salsa", nameEn: "Cuttlefish in Rich Sauce", allergens: ["moluscos", "sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
           { id: "v9", nameEs: "Costilla al horno", nameEn: "Slow-Roasted Pork Ribs", allergens: [], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
-          { id: "v10", nameEs: "Lomo en salsa con champiñones", nameEn: "Pork Loin in Mushroom Sauce", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
+          { id: "v10", image: "variado-ensaladilla.jpg", nameEs: "Lomo en salsa con champiñones", nameEn: "Pork Loin in Mushroom Sauce", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
           { id: "v11", nameEs: "Costilla con salsa", nameEn: "Pork Ribs in Savory Sauce", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 2.50 }, { label: "Grande", amount: 5.00 }] }
         ]
       },
       {
         id: "paamboli",
         titleEs: "Pa amb Oli",
-        titleEn: "Traditional Mallorcan Pa amb Oli",
-        noteEs: "Pan payés con tomate y aceite de oliva",
-        noteEn: "Rustic bread rubbed with tomato & olive oil",
+        titleEn: "Mallorcan Bread with Olive Oil & Tomato (Pa amb Oli)",
+        noteEs: "17 especialidades tradicionales",
+        noteEn: "17 traditional varieties",
         items: [
-          { id: "p1", nameEs: "Jamón", nameEn: "Cured Ham", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.00 }] },
-          { id: "p2", nameEs: "Queso", nameEn: "Cheese", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.00 }] },
-          { id: "p3", nameEs: "Atún", nameEn: "Tuna", allergens: ["gluten", "pescado"], prices: [{ label: "Unidad", amount: 3.00 }] },
-          { id: "p4", nameEs: "Sardinillas picantes", nameEn: "Spicy Small Sardines", allergens: ["gluten", "pescado"], prices: [{ label: "Unidad", amount: 3.00 }] },
-          { id: "p5", nameEs: "Anchoas", nameEn: "Anchovies", allergens: ["gluten", "pescado"], prices: [{ label: "Unidad", amount: 3.00 }] },
-          { id: "p6", nameEs: "Anchoas con queso", nameEn: "Anchovies with Cheese", allergens: ["gluten", "pescado", "lacteos"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "p7", nameEs: "Pollo", nameEn: "Grilled Chicken", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "p8", nameEs: "Pollo queso", nameEn: "Chicken & Cheese", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "p9", nameEs: "Pollo queso bacon", nameEn: "Chicken, Cheese & Bacon", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 4.00 }] },
-          { id: "p10", nameEs: "Lomo", nameEn: "Grilled Pork Loin", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "p11", nameEs: "Lomo queso", nameEn: "Pork Loin & Cheese", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "p12", nameEs: "Lomo queso bacon", nameEn: "Pork Loin, Cheese & Bacon", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 4.00 }] },
-          { id: "p13", nameEs: "Salchichas", nameEn: "Sausages", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "p14", nameEs: "Panceta", nameEn: "Crispy Pork Belly", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "p15", nameEs: "Camaiot", nameEn: "Camaiot (Traditional Mallorcan Cold Cut)", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "p16", nameEs: "Tortilla", nameEn: "Spanish Omelette", allergens: ["gluten", "huevo"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "p17", nameEs: "Pinchos", nameEn: "Marinated Pork Skewers", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] }
+          { id: "p1", nameEs: "Pa amb Oli Jamón", nameEn: "Pa amb Oli · Cured Ham", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.00 }] },
+          { id: "p2", nameEs: "Pa amb Oli Queso", nameEn: "Pa amb Oli · Cheese", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.00 }] },
+          { id: "p3", image: "pa-amb-oli-atun.jpg", nameEs: "Pa amb Oli Atún", nameEn: "Pa amb Oli · Tuna", allergens: ["gluten", "pescado"], prices: [{ label: "Unidad", amount: 3.00 }] },
+          { id: "p4", nameEs: "Pa amb Oli Sardinillas picantes", nameEn: "Pa amb Oli · Spicy Baby Sardines", allergens: ["gluten", "pescado"], prices: [{ label: "Unidad", amount: 3.00 }] },
+          { id: "p5", image: "bocadillo-anchoas.jpg", nameEs: "Pa amb Oli Anchoas", nameEn: "Pa amb Oli · Anchovies", allergens: ["gluten", "pescado"], prices: [{ label: "Unidad", amount: 3.00 }] },
+          { id: "p6", nameEs: "Pa amb Oli Anchoas con queso", nameEn: "Pa amb Oli · Anchovies & Cheese", allergens: ["gluten", "pescado", "lacteos"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "p7", nameEs: "Pa amb Oli Pollo", nameEn: "Pa amb Oli · Grilled Chicken", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "p8", nameEs: "Pa amb Oli Pollo queso", nameEn: "Pa amb Oli · Chicken & Cheese", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "p9", nameEs: "Pa amb Oli Pollo queso bacon", nameEn: "Pa amb Oli · Chicken, Cheese & Bacon", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 4.00 }] },
+          { id: "p10", nameEs: "Pa amb Oli Lomo", nameEn: "Pa amb Oli · Pork Loin", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "p11", image: "pa-amb-oli-lomo-queso.jpg", nameEs: "Pa amb Oli Lomo queso", nameEn: "Pa amb Oli · Pork Loin & Cheese", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "p12", nameEs: "Pa amb Oli Lomo queso bacon", nameEn: "Pa amb Oli · Pork Loin, Cheese & Bacon", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 4.00 }] },
+          { id: "p13", nameEs: "Pa amb Oli Salchichas", nameEn: "Pa amb Oli · Sausages", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "p14", nameEs: "Pa amb Oli Panceta", nameEn: "Pa amb Oli · Crispy Pork Belly", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "p15", nameEs: "Pa amb Oli Camaiot", nameEn: "Pa amb Oli · Traditional Mallorcan Camaiot", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "p16", nameEs: "Pa amb Oli Tortilla", nameEn: "Pa amb Oli · Spanish Omelette", allergens: ["gluten", "huevo"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "p17", image: "pa-amb-oli-pinchos.jpg", nameEs: "Pa amb Oli Pinchos", nameEn: "Pa amb Oli · Marinated Pork Skewers", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] }
         ]
       },
       {
@@ -1499,7 +2289,7 @@
         id: "hamburguesas",
         titleEs: "Hamburguesas",
         titleEn: "Burgers",
-        noteEs: "En el local o para llevar",
+        noteEs: "Terraza o para llevar",
         noteEn: "Dine-in or takeaway",
         items: [
           { id: "h1", nameEs: "Hamburguesa", nameEn: "Classic Burger", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 2.50 }] },
@@ -1561,39 +2351,35 @@
     let currentLang = "es";
     let excludedAllergens = [];
     let cart = [];
-    let deliveryMode = "pickup";
-    let isMenuOpen = false;
+    let deliveryMode = "table";
+    let activeDishModal = null;
 
     function eur(n) {
       return n.toFixed(2).replace(".", ",") + " €";
     }
 
-    // Navegación entre Portada y Carta dedicada (con soporte botón Atrás del móvil)
-    function openMenuView(fromPopState = false) {
-      isMenuOpen = true;
-      document.getElementById("homeView").classList.remove("active");
+    // Navegación Portada <-> Carta Digital con soporte botón Atrás
+    function openMenuView(pushHistory = true) {
+      document.getElementById("coverView").classList.add("hidden");
       document.getElementById("menuView").classList.add("active");
-      window.scrollTo({ top: 0, behavior: "instant" });
-      if (!fromPopState && window.history && window.history.pushState) {
+      window.scrollTo(0, 0);
+      if (pushHistory && window.history && window.history.pushState) {
         window.history.pushState({ view: "menu" }, "", "#carta");
       }
     }
 
     function closeMenuView(fromPopState = false) {
-      isMenuOpen = false;
       document.getElementById("menuView").classList.remove("active");
-      document.getElementById("homeView").classList.add("active");
-      window.scrollTo({ top: 0, behavior: "instant" });
-      if (!fromPopState && window.location.hash === "#carta" && window.history && window.history.back) {
+      document.getElementById("coverView").classList.remove("hidden");
+      window.scrollTo(0, 0);
+      if (!fromPopState && window.location.hash === "#carta" && window.history) {
         window.history.back();
       }
     }
 
     window.addEventListener("popstate", () => {
-      if (isMenuOpen && window.location.hash !== "#carta") {
+      if (document.getElementById("menuView").classList.contains("active")) {
         closeMenuView(true);
-      } else if (!isMenuOpen && window.location.hash === "#carta") {
-        openMenuView(true);
       }
     });
 
@@ -1601,6 +2387,7 @@
     function setLang(lang) {
       currentLang = lang;
       document.documentElement.lang = lang;
+
       document.querySelectorAll("[data-lang-btn]").forEach(btn => {
         btn.classList.toggle("active", btn.getAttribute("data-lang-btn") === lang);
       });
@@ -1608,280 +2395,38 @@
       const t = I18N[lang];
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
-        if (t[key]) el.textContent = t[key];
+        if (t[key]) {
+          if (t[key].includes("<")) {
+            el.innerHTML = t[key];
+          } else {
+            el.textContent = t[key];
+          }
+        }
       });
+
+      const reviewLinkEl = document.getElementById("googleReviewLink");
+      if (reviewLinkEl && CONFIG.placeId) {
+        reviewLinkEl.href = "https://search.google.com/local/writereview?placeid=" + encodeURIComponent(CONFIG.placeId);
+      }
 
       document.getElementById("variadosNoticeBox").innerHTML = t.variadosNoticeHtml;
       document.getElementById("orderExtraNotes").placeholder = t.notesPlaceholder;
 
-      refreshOpenClock();
       renderGallery();
-      renderAllergenFilterPills();
+      renderAllergenPanel();
       renderMenu();
+      renderLocationSubpanel();
       syncCartUI();
     }
 
-    // Horario en tiempo real
-    function refreshOpenClock() {
-      const p = {};
-      new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Madrid", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
-        .formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
-      const day = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday);
-      const mins = parseInt(p.hour, 10) * 60 + parseInt(p.minute, 10);
-      // Horario según Google Maps: lunes a sábado 05:00–14:30, domingo cerrado
-      const H = [null, [300, 870], [300, 870], [300, 870], [300, 870], [300, 870], [300, 870]];
-      const hm = m => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
-      const t = I18N[currentLang], es = currentLang === "es";
-      const names = es ? ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"] : ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-      const dot = document.getElementById("liveDot"), txt = document.getElementById("liveStatusText");
-      const h = H[day];
-      if (h && mins >= h[0] && mins < h[1]) {
-        dot.classList.remove("closed");
-        txt.textContent = t.openUntil.replace("{h}", hm(h[1]));
-        return;
-      }
-      dot.classList.add("closed");
-      let w;
-      if (h && mins < h[0]) w = es ? "hoy" : "today";
-      else for (let i = 1; i < 8; i++) { const n = (day + i) % 7; if (H[n]) { w = i === 1 ? (es ? "mañana" : "tomorrow") : (es ? "el " : "on ") + names[n]; break; } }
-      txt.textContent = t.closedOpens.replace("{w}", w + (es ? " a las " : " at ") + hm(300));
-    }
-
-    // Galería deslizante de productos (al hacer clic lleva a la Carta Digital, sin botones encima)
-    function renderGallery() {
-      const strip = document.getElementById("galleryStrip");
-      strip.innerHTML = GALLERY_ITEMS.map(g => {
-        const title = currentLang === "es" ? g.es : g.en;
-        return `
-          <div class="photo-card" role="button" tabindex="0" onclick="openMenuView()" onkeydown="if(event.key==='Enter'||event.key===' ') openMenuView()">
-            <img src="${g.url}" alt="${title}" onerror="this.src=makeFallbackArt('${title}')" />
-            <div class="photo-caption">${title}</div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    // Filtro de Alérgenos
-    function toggleAllergenDrawer() {
-      document.getElementById("allergenDrawer").classList.toggle("open");
-    }
-
-    function renderAllergenFilterPills() {
-      const t = I18N[currentLang];
-      const container = document.getElementById("allergenFilterPills");
-      container.innerHTML = ALLERGENS.map(a => {
-        const isEx = excludedAllergens.includes(a.id);
-        const label = currentLang === "es" ? a.es : a.en;
-        return `
-          <button type="button" class="al-filter-chip ${isEx ? 'excluded' : ''}" onclick="toggleExcludeAllergen('${a.id}')">
-            ${isEx ? t.avoidPrefix : a.icon + ' '}${label}
-          </button>
-        `;
-      }).join("");
-
-      const btn = document.getElementById("allergenToggleBtn");
-      btn.classList.toggle("has-filter", excludedAllergens.length > 0);
-      btn.textContent = excludedAllergens.length > 0
-        ? t.allergenBtnActive.replace("{n}", excludedAllergens.length)
-        : t.allergenBtn;
-    }
-
-    function toggleExcludeAllergen(alId) {
-      if (excludedAllergens.includes(alId)) {
-        excludedAllergens = excludedAllergens.filter(x => x !== alId);
-      } else {
-        excludedAllergens.push(alId);
-      }
-      renderAllergenFilterPills();
-      renderMenu();
-    }
-
-    function clearAllergenFilters() {
-      excludedAllergens = [];
-      renderAllergenFilterPills();
-      renderMenu();
-    }
-
-    // Carta compacta continua por orden
-    function renderMenu() {
-      const container = document.getElementById("menuSections");
-      const t = I18N[currentLang];
-
-      const markup = MENU_CATEGORIES.map(cat => {
-        const items = cat.items.filter(it => {
-          const itemAllergens = it.allergens || [];
-          return !excludedAllergens.some(ex => itemAllergens.includes(ex));
-        });
-        if (!items.length) return "";
-
-        const rows = items.map(it => {
-          const title = currentLang === "es" ? it.nameEs : it.nameEn;
-          const desc = currentLang === "es" ? it.descEs : it.descEn;
-
-          const btns = it.prices.map((p, idx) => `
-            <button
-              type="button"
-              class="add-price-pill"
-              onclick="addDish('${cat.id}', '${it.id}', ${idx})"
-            >
-              <span class="pill-size">${t.sizes[p.label] || p.label}</span>
-              <span class="pill-amount">${eur(p.amount)}</span>
-            </button>
-          `).join("");
-
-          const alIcons = (it.allergens || []).map(alId => {
-            const info = ALLERGENS.find(a => a.id === alId);
-            const alName = info ? (currentLang === "es" ? info.es : info.en) : "";
-            return info ? `<span title="${alName}">${info.icon}</span>` : "";
-          }).join("");
-
-          return `
-            <div class="dish-row">
-              <div class="dish-meta">
-                <div class="dish-title-line">
-                  <span class="dish-title">${title}</span>
-                  ${alIcons ? `<span class="inline-allergens">${alIcons}</span>` : ''}
-                </div>
-                ${desc ? `<div class="dish-sub">${desc}</div>` : ''}
-              </div>
-              <div class="price-pills">${btns}</div>
-            </div>
-          `;
-        }).join("");
-
-        return `
-          <section class="menu-card">
-            <div class="menu-card-header">
-              <h2 class="menu-card-title serif">${currentLang === "es" ? cat.titleEs : cat.titleEn}</h2>
-              <span class="menu-card-note">${currentLang === "es" ? cat.noteEs : cat.noteEn}</span>
-            </div>
-            ${rows}
-          </section>
-        `;
-      }).join("");
-
-      container.innerHTML = markup || `<div class="detail-box" style="text-align:center; color:var(--text-secondary);">${t.emptyMenu}</div>`;
-    }
-
-    // Carrito y pedido por WhatsApp (mantiene nombres en español claros para la barra)
-    function addDish(catId, itemId, priceIdx) {
-      const cat = MENU_CATEGORIES.find(c => c.id === catId);
-      const item = cat.items.find(i => i.id === itemId);
-      const p = item.prices[priceIdx];
-      const key = `${itemId}_${priceIdx}`;
-      const found = cart.find(c => c.key === key);
-
-      const fullNameEs = catId === "paamboli" ? `Pa amb Oli de ${item.nameEs}` : item.nameEs;
-      const fullNameEn = catId === "paamboli" ? `Pa amb Oli: ${item.nameEn}` : item.nameEn;
-
-      if (found) {
-        found.qty += 1;
-      } else {
-        cart.push({
-          key,
-          catId,
-          nameEs: fullNameEs,
-          nameEn: fullNameEn,
-          sizeEs: p.label,
-          price: p.amount,
-          qty: 1
-        });
-      }
-      syncCartUI();
-    }
-
-    function stepQty(key, delta) {
-      const idx = cart.findIndex(c => c.key === key);
-      if (idx === -1) return;
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) cart.splice(idx, 1);
-      syncCartUI();
-      if (!cart.length) closeCartSheet();
-    }
-
-    function syncCartUI() {
-      const t = I18N[currentLang];
-      const count = cart.reduce((s, c) => s + c.qty, 0);
-      const sum = cart.reduce((s, c) => s + c.qty * c.price, 0);
-
-      document.getElementById("cartCount").textContent = count;
-      document.getElementById("cartTotal").textContent = eur(sum);
-      document.getElementById("sheetTotal").textContent = eur(sum);
-
-      document.getElementById("floatingCart").classList.toggle("visible", count > 0);
-
-      document.getElementById("cartLinesContainer").innerHTML = cart.map(c => {
-        const displayTitle = currentLang === "es" ? c.nameEs : c.nameEn;
-        const displaySize = t.sizes[c.sizeEs] || c.sizeEs;
-        return `
-          <div class="cart-row">
-            <div>
-              <strong>${displayTitle}</strong>
-              <div style="font-size:0.76rem; color:var(--text-secondary);">${displaySize} · ${eur(c.price)}</div>
-            </div>
-            <div class="qty-box">
-              <button type="button" class="qty-circle" onclick="stepQty('${c.key}', -1)">-</button>
-              <span style="min-width:18px; text-align:center; font-weight:700;">${c.qty}</span>
-              <button type="button" class="qty-circle" onclick="stepQty('${c.key}', 1)">+</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      const hasVariados = cart.some(c => c.catId === "variados");
-      document.getElementById("minOrderAlert").style.display =
-        (deliveryMode === "delivery" && hasVariados && sum < 15) ? "block" : "none";
-    }
-
-    function setDeliveryMode(mode) {
-      deliveryMode = mode;
-      document.getElementById("btnModePickup").classList.toggle("selected", mode === "pickup");
-      document.getElementById("btnModeDelivery").classList.toggle("selected", mode === "delivery");
-      syncCartUI();
-    }
-
-    function openCartSheet() {
-      syncCartUI();
-      document.getElementById("cartOverlay").classList.add("open");
-    }
-
-    function closeCartSheet() {
-      document.getElementById("cartOverlay").classList.remove("open");
-    }
-
-    function checkoutWhatsapp() {
-      if (!cart.length) return;
-      const sum = cart.reduce((s, c) => s + c.qty * c.price, 0);
-      const notes = document.getElementById("orderExtraNotes").value.trim();
-
-      let text = `Hola *${CONFIG.name}*, me gustaría hacer este pedido:
-
-`;
-      cart.forEach(c => {
-        const tag = c.sizeEs !== "Unidad" ? ` (${c.sizeEs})` : "";
-        text += `• ${c.qty}x ${c.nameEs}${tag} — ${eur(c.qty * c.price)}
-`;
-      });
-      text += `
-*Total estimado:* ${eur(sum)}`;
-      text += `
-*Entrega:* ${deliveryMode === "delivery" ? "Reparto a domicilio" : "Recoger en el local"}`;
-      if (notes) text += `
-*Notas / Dirección:* ${notes}`;
-
-      window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-    }
-
-    // Modal Wi-Fi (sin QR, copia en un toque)
-    function openWifiModal() {
+    // Wi-Fi Clientes desplegable en su sitio
+    function toggleWifiDrawer() {
+      const drawer = document.getElementById("wifiInlineDrawer");
+      const btn = document.getElementById("wifiToggleBtn");
+      const isOpen = drawer.classList.toggle("open");
+      btn.classList.toggle("expanded", isOpen);
       document.getElementById("wifiSsidDisplay").textContent = CONFIG.wifiSsid;
       document.getElementById("wifiPassDisplay").textContent = CONFIG.wifiPass;
-      document.getElementById("copyWifiBtn").textContent = I18N[currentLang].wifiCopyBtn;
-      document.getElementById("wifiOverlay").classList.add("open");
-    }
-
-    function closeWifiModal() {
-      document.getElementById("wifiOverlay").classList.remove("open");
     }
 
     function copyWifiPassword() {
@@ -1902,16 +2447,435 @@
       }, 2200);
     }
 
-    // Escudo inteligente de reseñas
-        // Inicialización
+    // Galería limpia (tocar foto abre la Carta Digital)
+    function renderGallery() {
+      const strip = document.getElementById("galleryStrip");
+      strip.innerHTML = GALLERY_ITEMS.map(g => {
+        const title = currentLang === "es" ? g.es : g.en;
+        return `
+          <div class="photo-card" onclick="openMenuView()">
+            <img src="${g.url}" alt="${title}" onerror="this.src=makeFallbackArt('${title.replace(/'/g, '')}')" />
+            <div class="photo-caption">${title}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Sugerencias directas por WhatsApp
+    function openSuggestionWhatsapp() {
+      const msg = I18N[currentLang].suggestionWaText;
+      window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    }
+
+    // Panel de Alérgenos (círculos dorados iluminados + etiquetas con ×)
+    function toggleAllergenPanel() {
+      document.getElementById("allergenPanelCard").classList.toggle("collapsed");
+    }
+
+    function renderAllergenPanel() {
+      const t = I18N[currentLang];
+      const titleEl = document.getElementById("allergenPanelTitle");
+      titleEl.textContent = excludedAllergens.length > 0
+        ? t.allergenPanelTitleActive.replace("{n}", excludedAllergens.length)
+        : t.allergenPanelTitle;
+
+      const grid = document.getElementById("allergenCirclesGrid");
+      grid.innerHTML = ALLERGENS.map(a => {
+        const isEx = excludedAllergens.includes(a.id);
+        const label = currentLang === "es" ? a.es : a.en;
+        return `
+          <button type="button" class="al-circle-item ${isEx ? 'excluded' : ''}" onclick="toggleExcludeAllergen('${a.id}')">
+            <span class="al-circle-ring">${a.svg}</span>
+            <span class="al-circle-label">${isEx ? t.avoidPrefix + label : label}</span>
+          </button>
+        `;
+      }).join("");
+
+      const tagsContainer = document.getElementById("activeAllergenTags");
+      tagsContainer.innerHTML = excludedAllergens.map(alId => {
+        const info = ALLERGENS.find(a => a.id === alId);
+        if (!info) return "";
+        const label = currentLang === "es" ? info.es : info.en;
+        return `
+          <button type="button" class="active-al-pill" onclick="toggleExcludeAllergen('${alId}')">
+            <span>${t.avoidPrefix}${label}</span>
+            <span class="x-close">×</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function toggleExcludeAllergen(alId) {
+      if (excludedAllergens.includes(alId)) {
+        excludedAllergens = excludedAllergens.filter(x => x !== alId);
+      } else {
+        excludedAllergens.push(alId);
+      }
+      if (excludedAllergens.length > 0) {
+        document.getElementById("allergenPanelCard").classList.remove("collapsed");
+      }
+      renderAllergenPanel();
+      renderMenu();
+    }
+
+    function getCartQty(key) {
+      const found = cart.find(c => c.key === key);
+      return found ? found.qty : 0;
+    }
+
+    // Carta continua por orden con botones cuadrados perfilados en oro [ - ] qty [ + ]
+    function renderMenu() {
+      const container = document.getElementById("menuSections");
+      const t = I18N[currentLang];
+
+      const markup = MENU_CATEGORIES.map(cat => {
+        const items = cat.items.filter(it => {
+          const itemAllergens = it.allergens || [];
+          return !excludedAllergens.some(ex => itemAllergens.includes(ex));
+        });
+        if (!items.length) return "";
+
+        const rows = items.map(it => {
+          const title = currentLang === "es" ? it.nameEs : it.nameEn;
+          const desc = currentLang === "es" ? it.descEs : it.descEn;
+          const rowHasQty = it.prices.some((_, idx) => getCartQty(`${it.id}_${idx}`) > 0);
+
+          const btns = it.prices.map((p, idx) => {
+            const key = `${it.id}_${idx}`;
+            const qty = getCartQty(key);
+            const sizeLabel = t.sizes[p.label] || p.label;
+
+            if (qty > 0) {
+              return `
+                <div class="dish-stepper-box">
+                  <div class="stepper-top-info">${p.label !== "Unidad" ? sizeLabel + " · " : ""}${eur(p.amount)}</div>
+                  <div class="stepper-controls">
+                    <button type="button" class="step-sq-btn" aria-label="Restar" onclick="stepQty('${key}', -1)">−</button>
+                    <span class="step-qty-val">${qty}</span>
+                    <button type="button" class="step-sq-btn" aria-label="Sumar" onclick="addDish('${cat.id}', '${it.id}', ${idx})">+</button>
+                  </div>
+                </div>
+              `;
+            }
+
+            return `
+              <button
+                type="button"
+                class="add-price-pill"
+                onclick="addDish('${cat.id}', '${it.id}', ${idx})"
+              >
+                <span class="pill-size">${sizeLabel}</span>
+                <span class="pill-amount">${eur(p.amount)}</span>
+              </button>
+            `;
+          }).join("");
+
+          const alIcons = (it.allergens || []).map(alId => {
+            const info = ALLERGENS.find(a => a.id === alId);
+            const alName = info ? (currentLang === "es" ? info.es : info.en) : "";
+            return info ? `<span class="al-svg-badge" title="${alName}">${info.svg}</span>` : "";
+          }).join("");
+
+          const thumbHtml = it.image ? `
+            <button
+              type="button"
+              class="dish-thumb-btn"
+              onclick="openDishModal('${cat.id}', '${it.id}')"
+              aria-label="${t.zoomPhotoHint}: ${title.replace(/"/g, '&quot;')}"
+              title="${t.zoomPhotoHint}"
+            >
+              <img src="${it.image}" alt="${title.replace(/"/g, '&quot;')}" loading="lazy" onerror="this.src=makeFallbackArt('${title.replace(/'/g, '')}')" />
+              <span class="dish-thumb-zoom" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  <line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+                </svg>
+              </span>
+            </button>
+          ` : '';
+
+          return `
+            <div class="dish-row ${rowHasQty ? 'has-qty' : ''}">
+              ${thumbHtml}
+              <div class="dish-meta">
+                <div class="dish-title-line">
+                  <span class="dish-title">${title}</span>
+                  ${alIcons}
+                </div>
+                ${desc ? `<div class="dish-sub">${desc}</div>` : ''}
+              </div>
+              <div class="price-pills">${btns}</div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <section class="menu-card">
+            <div class="menu-card-header">
+              <h3 class="menu-card-title serif">${currentLang === "es" ? cat.titleEs : cat.titleEn}</h3>
+              <span class="menu-card-note">${currentLang === "es" ? cat.noteEs : cat.noteEn}</span>
+            </div>
+            ${rows}
+          </section>
+        `;
+      }).join("");
+
+      container.innerHTML = markup || `<div class="detail-box" style="text-align:center; color:var(--text-secondary);">${t.emptyMenu}</div>`;
+      if (activeDishModal) {
+        renderDishModalContent();
+      }
+    }
+
+    function openDishModal(catId, itemId) {
+      activeDishModal = { catId, itemId };
+      renderDishModalContent();
+      document.getElementById("dishPhotoOverlay").classList.add("open");
+    }
+
+    function closeDishModal() {
+      activeDishModal = null;
+      document.getElementById("dishPhotoOverlay").classList.remove("open");
+    }
+
+    function renderDishModalContent() {
+      if (!activeDishModal) return;
+      const t = I18N[currentLang];
+      const cat = MENU_CATEGORIES.find(c => c.id === activeDishModal.catId);
+      if (!cat) return;
+      const it = cat.items.find(i => i.id === activeDishModal.itemId);
+      if (!it || !it.image) return;
+
+      const title = currentLang === "es" ? it.nameEs : it.nameEn;
+      const desc = currentLang === "es" ? it.descEs : it.descEn;
+      const catTitle = currentLang === "es" ? cat.titleEs : cat.titleEn;
+
+      document.getElementById("dishModalCat").textContent = catTitle;
+      document.getElementById("dishModalTitle").textContent = title;
+
+      const imgEl = document.getElementById("dishModalImg");
+      imgEl.onerror = () => { imgEl.src = makeFallbackArt(title); };
+      imgEl.src = it.image;
+      imgEl.alt = title;
+
+      const descEl = document.getElementById("dishModalDesc");
+      if (desc) {
+        descEl.textContent = desc;
+        descEl.style.display = "block";
+      } else {
+        descEl.style.display = "none";
+      }
+
+      const alWrap = document.getElementById("dishModalAllergens");
+      const alChips = (it.allergens || []).map(alId => {
+        const info = ALLERGENS.find(a => a.id === alId);
+        if (!info) return "";
+        const alName = currentLang === "es" ? info.es : info.en;
+        return `<span class="dish-modal-al-chip">${info.svg}<span>${alName}</span></span>`;
+      }).join("");
+      alWrap.innerHTML = alChips;
+      alWrap.style.display = alChips ? "flex" : "none";
+
+      const btns = it.prices.map((p, idx) => {
+        const key = `${it.id}_${idx}`;
+        const qty = getCartQty(key);
+        const sizeLabel = t.sizes[p.label] || p.label;
+
+        if (qty > 0) {
+          return `
+            <div class="dish-stepper-box">
+              <div class="stepper-top-info">${p.label !== "Unidad" ? sizeLabel + " · " : ""}${eur(p.amount)}</div>
+              <div class="stepper-controls">
+                <button type="button" class="step-sq-btn" aria-label="Restar" onclick="stepQty('${key}', -1)">−</button>
+                <span class="step-qty-val">${qty}</span>
+                <button type="button" class="step-sq-btn" aria-label="Sumar" onclick="addDish('${cat.id}', '${it.id}', ${idx})">+</button>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <button
+            type="button"
+            class="add-price-pill"
+            onclick="addDish('${cat.id}', '${it.id}', ${idx})"
+          >
+            <span class="pill-size">${sizeLabel}</span>
+            <span class="pill-amount">${eur(p.amount)}</span>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("dishModalPrices").innerHTML = btns;
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && activeDishModal) {
+        closeDishModal();
+      }
+    });
+
+    // Carrito y pedido por WhatsApp
+    function addDish(catId, itemId, priceIdx) {
+      const cat = MENU_CATEGORIES.find(c => c.id === catId);
+      const item = cat.items.find(i => i.id === itemId);
+      const p = item.prices[priceIdx];
+      const key = `${itemId}_${priceIdx}`;
+      const found = cart.find(c => c.key === key);
+      if (found) {
+        found.qty += 1;
+      } else {
+        cart.push({
+          key,
+          catId,
+          nameEs: item.nameEs,
+          nameEn: item.nameEn,
+          sizeEs: p.label,
+          price: p.amount,
+          qty: 1
+        });
+      }
+      renderMenu();
+      syncCartUI();
+    }
+
+    function stepQty(key, delta) {
+      const idx = cart.findIndex(c => c.key === key);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderMenu();
+      syncCartUI();
+      if (!cart.length) closeCartSheet();
+    }
+
+    function syncCartUI() {
+      const t = I18N[currentLang];
+      const count = cart.reduce((s, c) => s + c.qty, 0);
+      const sum = cart.reduce((s, c) => s + c.qty * c.price, 0);
+
+      document.getElementById("cartCountLabel").textContent =
+        count === 1 ? t.productSingular : t.productPlural.replace("{n}", count);
+      document.getElementById("cartTotal").textContent = eur(sum);
+      document.getElementById("sheetTotal").textContent = eur(sum);
+
+      document.getElementById("floatingCart").classList.toggle("visible", count > 0);
+
+      document.getElementById("cartLinesContainer").innerHTML = cart.map(c => {
+        const displayTitle = currentLang === "es" ? c.nameEs : c.nameEn;
+        const displaySize = t.sizes[c.sizeEs] || c.sizeEs;
+        return `
+          <div class="cart-row">
+            <div>
+              <strong>${displayTitle}</strong>
+              <div style="font-size:0.76rem; color:var(--text-secondary);">${displaySize} · ${eur(c.price)}</div>
+            </div>
+            <div class="qty-box">
+              <button type="button" class="step-sq-btn" onclick="stepQty('${c.key}', -1)">−</button>
+              <span style="min-width:18px; text-align:center; font-weight:800;">${c.qty}</span>
+              <button type="button" class="step-sq-btn" onclick="stepQty('${c.key}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const hasVariados = cart.some(c => c.catId === "variados");
+      document.getElementById("minOrderAlert").style.display =
+        (deliveryMode === "delivery" && hasVariados && sum < 15) ? "block" : "none";
+    }
+
+    function setDeliveryMode(mode) {
+      deliveryMode = mode;
+      const modes = [
+        { id: "table", btn: "btnModeTable", badge: "badgeModeTable" },
+        { id: "pickup", btn: "btnModePickup", badge: "badgeModePickup" },
+        { id: "delivery", btn: "btnModeDelivery", badge: "badgeModeDelivery" }
+      ];
+      modes.forEach(m => {
+        const active = m.id === mode;
+        document.getElementById(m.btn).classList.toggle("selected", active);
+        document.getElementById(m.badge).textContent = active ? "✓" : "›";
+      });
+      document.getElementById("locationDetailInput").value = "";
+      renderLocationSubpanel();
+      syncCartUI();
+    }
+
+    function renderLocationSubpanel() {
+      const t = I18N[currentLang];
+      const chipsWrap = document.getElementById("quickLocationChips");
+      const input = document.getElementById("locationDetailInput");
+      let chips = [];
+
+      if (deliveryMode === "table") {
+        chips = t.tableChips;
+        input.placeholder = t.tablePlaceholder;
+      } else if (deliveryMode === "pickup") {
+        chips = t.pickupChips;
+        input.placeholder = t.pickupPlaceholder;
+      } else {
+        chips = t.deliveryChips;
+        input.placeholder = t.deliveryPlaceholder;
+      }
+
+      const currentVal = input.value.trim();
+      chipsWrap.innerHTML = chips.map(label => `
+        <button
+          type="button"
+          class="quick-chip ${currentVal === label ? 'active' : ''}"
+          onclick="selectQuickLocation('${label.replace(/'/g, "\\'")}')"
+        >${label}</button>
+      `).join("");
+    }
+
+    function selectQuickLocation(val) {
+      const input = document.getElementById("locationDetailInput");
+      input.value = val;
+      renderLocationSubpanel();
+    }
+
+    function openCartSheet() {
+      renderLocationSubpanel();
+      syncCartUI();
+      document.getElementById("cartOverlay").classList.add("open");
+    }
+
+    function closeCartSheet() {
+      document.getElementById("cartOverlay").classList.remove("open");
+    }
+
+    function checkoutWhatsapp() {
+      if (!cart.length) return;
+      const sum = cart.reduce((s, c) => s + c.qty * c.price, 0);
+      const locDetail = document.getElementById("locationDetailInput").value.trim();
+      const notes = document.getElementById("orderExtraNotes").value.trim();
+
+      let modeLabel = "En mesa (local)";
+      if (deliveryMode === "pickup") modeLabel = "Para llevar / recoger en barra";
+      if (deliveryMode === "delivery") modeLabel = "Reparto a domicilio";
+
+      let text = `Hola *${CONFIG.name}*, me gustaría hacer este pedido:\n\n`;
+      cart.forEach(c => {
+        const tag = c.sizeEs !== "Unidad" ? ` (${c.sizeEs})` : "";
+        text += `• ${c.qty}x ${c.nameEs}${tag} — ${eur(c.qty * c.price)}\n`;
+      });
+      text += `\n*Total estimado:* ${eur(sum)}`;
+      text += `\n*Modalidad:* ${modeLabel}`;
+      if (locDetail) {
+        const detailTitle = deliveryMode === "table" ? "Mesa / Ubicación" : (deliveryMode === "pickup" ? "Recogida" : "Dirección");
+        text += `\n*${detailTitle}:* ${locDetail}`;
+      }
+      if (notes) text += `\n*Observaciones:* ${notes}`;
+
+      window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    }
+
+    // Inicialización
     const heroImg = document.getElementById("heroBgImg");
     heroImg.onerror = () => { heroImg.src = makeFallbackArt(CONFIG.name); };
     heroImg.src = CONFIG.heroImage;
 
-    document.getElementById("suggestBtn").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hola Bar Es Cau, os escribo desde vuestra web: ")}`;
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(() => {});
     setLang("es");
-    setInterval(refreshOpenClock, 60000);
   </script>
 </body>
 </html>

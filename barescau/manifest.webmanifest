@@ -2,13 +2,13 @@
   "id": "./",
   "name": "Bar Es Cau",
   "short_name": "Es Cau",
-  "description": "Carta, pedidos y reseñas de Bar Es Cau (Manacor)",
+  "description": "Carta digital, variados tradicionales, pa amb oli y pedidos por WhatsApp en Bar Es Cau.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#09090b",
-  "theme_color": "#0d0d0f",
+  "background_color": "#060608",
+  "theme_color": "#d4af37",
   "icons": [
     {
       "src": "icon-192.png",
@@ -21,12 +21,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
     }
   ]
 }
