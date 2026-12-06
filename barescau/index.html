@@ -1582,6 +1582,19 @@
       font-size: 0.75rem;
       margin: 22px 0 10px;
     }
+  
+    /* Carta: nombre y alérgenos arriba; foto y botones de pedido debajo */
+    .dish-row { display: grid; grid-template-columns: 1fr; grid-template-areas: "meta" "prices"; gap: 10px; align-items: center; }
+    .dish-row.has-photo { grid-template-columns: auto 1fr; grid-template-areas: "meta meta" "thumb prices"; column-gap: 12px; }
+    .dish-row.one-price:not(.has-photo) { grid-template-columns: 1fr auto; grid-template-areas: "meta prices"; column-gap: 10px; }
+    .dish-row .dish-meta { grid-area: meta; }
+    .dish-row .dish-thumb-btn { grid-area: thumb; }
+    .dish-row .price-pills { grid-area: prices; width: 100%; gap: 8px; justify-content: flex-end; }
+    .dish-row .price-pills > * { flex: 1 1 0; min-width: 0; max-width: 170px; }
+    .dish-row .add-price-pill { width: 100%; }
+    .dish-row .dish-stepper-box { min-width: 0; }
+    .dish-row.one-price:not(.has-photo) .price-pills { width: auto; }
+    .dish-row.one-price:not(.has-photo) .price-pills > * { flex: 0 0 auto; min-width: 96px; }
   </style>
 </head>
 <body>
@@ -2595,7 +2608,7 @@
           ` : '';
 
           return `
-            <div class="dish-row ${rowHasQty ? 'has-qty' : ''}">
+            <div class="dish-row ${rowHasQty ? 'has-qty' : ''} ${thumbHtml ? 'has-photo' : ''} ${it.prices.length === 1 ? 'one-price' : ''}">
               ${thumbHtml}
               <div class="dish-meta">
                 <div class="dish-title-line">
