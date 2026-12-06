@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d140f">
+<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Pilmu crea webs personalizadas para bares, restaurantes y cafeterías. Carta digital, página de reseñas, Wi-Fi e Instagram, con pedidos por WhatsApp opcionales.">
 <title>Pilmu — Tu negocio, más digital, más cercano</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +13,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
 header{height:82px;position:sticky;top:0;z-index:20;background:#0b110deF;border-bottom:1px solid #ffffff15;backdrop-filter:blur(16px)}nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:25px}.brand{font:800 30px Manrope;letter-spacing:-2px}.brand span{color:var(--sage)}.navlinks{display:flex;gap:28px;font-size:13px;font-weight:600;color:#c5cec2}.navlinks a:hover{color:var(--sage)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 21px;background:var(--sage);color:#152017;font-weight:800;font-size:13px;border-radius:4px;transition:.2s}.btn:hover{background:#d3e6b9;transform:translateY(-2px)}.btn.ghost{background:transparent;color:var(--text);border:1px solid #879482}.btn.ghost:hover{border-color:var(--sage);color:var(--sage)}.btn.small{padding:10px 15px;font-size:12px}
-.hero{background:#101a13;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}.hero-grid{display:grid;grid-template-columns:.94fr 1.06fr;gap:30px;align-items:center;min-height:570px;padding:58px 0}.eyebrow{display:flex;align-items:center;gap:12px;color:var(--sage);font-size:10px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase}.eyebrow:before{content:"";width:27px;height:1px;background:var(--gold)}
+.hero{background:#101a13;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}.hero-grid{display:grid;grid-template-columns:.94fr 1.06fr;gap:30px;align-items:center;min-height:570px;padding:24px 0 58px}.eyebrow{display:flex;align-items:center;gap:12px;color:var(--sage);font-size:10px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase}.eyebrow:before{content:"";width:27px;height:1px;background:var(--gold)}
 h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.8px}h1,h2{font-family:"Playfair Display",serif}h1{font-size:clamp(43px,5.1vw,68px);font-weight:600;margin:21px 0}h1 em{font-style:italic;color:var(--sage)}.lead{font-size:17px;color:#c0c9bd;max-width:530px;line-height:1.8}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.micro{font-size:11px;color:#94a292;margin-top:17px}
 .hero-visual{position:relative;min-height:460px;display:flex;align-items:center}.hero-visual img{width:100%;height:440px;object-fit:cover;object-position:center;border:1px solid #6b795f;box-shadow:0 28px 75px #0009}.visual-caption{position:absolute;bottom:15px;right:15px;background:#0d140fe8;border:1px solid #53634e;padding:8px 12px;color:#dce7d1;font-size:9px;letter-spacing:1.4px}
 .benefits{background:linear-gradient(100deg,#111b14,#18251a);border-bottom:1px solid var(--line);border-top:1px solid #ffffff10}.benefit-grid{display:grid;grid-template-columns:repeat(5,1fr);padding:24px 0}.benefit{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 12px;border-right:1px solid #51604f}.benefit:last-child{border:0}.benefit svg{width:38px;height:38px;margin-bottom:8px}.benefit strong{font:700 15px "Playfair Display",serif}.benefit small{font-size:10px;color:#b1bdb0;line-height:1.4;margin-top:4px}.optional-label{color:var(--sage);font-size:8px;letter-spacing:1px;border:1px solid #8da777;padding:3px 7px;border-radius:99px;margin-top:5px}
@@ -219,7 +220,7 @@ details p { max-width: 650px; margin-top: 12px; }
 
 @media (max-width: 650px) {
   section { padding: 38px 0; }
-  .hero-grid { padding: 25px 0 20px; gap: 15px; }
+  .hero-grid { padding: 4px 0 18px; gap: 12px; }
   h1 { font-size: clamp(37px, 10vw, 46px); }
   .lead { font-size: 14px; line-height: 1.65; }
   .hero-visual img { width: 100%; }
@@ -234,10 +235,111 @@ details p { max-width: 650px; margin-top: 12px; }
   .footer { align-items: center; }
 }
 
+
+/* Corrección definitiva: ninguna fotografía con forma circular o esquinas redondeadas */
+.step-visual, .step-compact .step-visual {
+  width: min(100%, 340px) !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  border-radius: 0 !important;
+  clip-path: none !important;
+  overflow: visible !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+.step-visual img, .step-compact .step-visual img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+  border-radius: 0 !important;
+  clip-path: none !important;
+}
+.cutlery-icon svg{display:block;width:34px;height:34px;margin:auto}
+.benefit .cutlery-icon svg{width:38px;height:38px}
+
+.nav-actions{display:flex;align-items:center;gap:12px}
+.language-switch{display:flex;align-items:center;border:1px solid #53634e;border-radius:4px;padding:2px;gap:2px}
+.lang-btn{border:0;background:transparent;color:#c5cec2;font:700 10px Manrope;padding:6px 8px;cursor:pointer;border-radius:2px}
+.lang-btn.active{background:var(--sage);color:#152017}
+@media(max-width:650px){.nav-actions{gap:7px}.lang-btn{padding:6px 6px}.nav-actions>.btn{font-size:10px;padding:9px 9px}}
+
+/* FIX DEFINITIVO: fotografías rectangulares en los tres pasos */
+section .steps article.step > .step-visual,
+section .steps article.step > .step-visual img {
+  border-radius: 0 !important;
+  clip-path: none !important;
+  -webkit-clip-path: none !important;
+  mask: none !important;
+  -webkit-mask: none !important;
+}
+section .steps article.step > .step-visual {
+  display: block !important;
+  width: min(100%, 340px) !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  overflow: visible !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  margin: 0 auto 15px !important;
+}
+section .steps article.step > .step-visual img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+@media (max-width: 650px) {
+  section .steps article.step > .step-visual {
+    width: min(100%, 340px) !important;
+  }
+}
+
+
+/* PASOS 2 Y 3 RECREADOS DESDE CERO: fotografías rectangulares */
+.steps .step-rebuilt{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.steps .step-rebuilt .step-visual{
+  width:100% !important;
+  max-width:100% !important;
+  height:auto !important;
+  aspect-ratio:auto !important;
+  margin:0 auto 17px !important;
+  padding:0 !important;
+  overflow:visible !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  background:transparent !important;
+  clip-path:none !important;
+  mask:none !important;
+}
+.steps .step-rebuilt .step-visual img{
+  display:block !important;
+  width:100% !important;
+  height:auto !important;
+  aspect-ratio:auto !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  border:0 !important;
+  border-radius:0 !important;
+  clip-path:none !important;
+  mask:none !important;
+}
+.steps .step-rebuilt .step-num,
+.steps .step-rebuilt h3,
+.steps .step-rebuilt p{width:100%;text-align:center}
+@media(max-width:650px){
+  .steps .step-rebuilt{grid-column:1/-1;width:100%}
+  .steps .step-rebuilt .step-visual{width:100% !important;max-width:500px !important}
+}
+
 </style>
 </head>
 <body>
-<header><div class="wrap"><nav><a class="brand" href="#inicio">pilmu<span>.</span></a><div class="navlinks"><a href="#como-funciona">Cómo funciona</a><a href="#servicios">Servicios</a><a href="#carta">Carta digital</a><a href="#contacto">Contacto</a></div><a class="btn small" href="https://wa.me/34665075934?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Pilmu." target="_blank" rel="noopener">Solicita información <span>↗</span></a></nav></div></header>
+<header><div class="wrap"><nav><a class="brand" href="#inicio">pilmu<span>.</span></a><div class="navlinks"><a href="#como-funciona" data-nav="how">Cómo funciona</a><a href="#servicios" data-nav="services">Servicios</a><a href="#carta" data-nav="menu">Carta digital</a><a href="#contacto" data-nav="contact">Contacto</a></div><div class="nav-actions"><div class="language-switch" role="group" aria-label="Language selector"><button type="button" class="lang-btn active" data-lang="es" aria-pressed="true">ES</button><button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button></div><a class="btn small" href="https://wa.me/34665075934?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Pilmu." target="_blank" rel="noopener">Solicita información <span>↗</span></a></div></nav></div></header>
 <main>
 <section class="hero" id="inicio"><div class="wrap hero-grid">
 <div><div class="eyebrow">Soluciones digitales para hostelería</div><h1>Tu negocio,<br>más digital,<br><em>más cercano.</em></h1>
@@ -246,7 +348,7 @@ details p { max-width: 650px; margin-top: 12px; }
 <div class="hero-visual"><img src="assets/hero-placa-movil.webp" alt="Placa NFC Pilmu y móvil mostrando una web de restaurante en un ambiente gastronómico elegante"><div class="visual-caption">PLACA NFC + QR · WEB PERSONALIZADA</div></div>
 </div></section>
 <div class="benefits"><div class="wrap benefit-grid">
-<div class="benefit"><svg viewBox="0 0 48 48" fill="none" stroke="#b9d995" stroke-width="3"><path d="M9 5v13M16 5v13M9 12h7M12.5 18v25M30 5c-5 8-5 16 0 20v18"/></svg><strong>Carta digital</strong><small>Platos con fotografías y precios</small></div>
+<div class="benefit"><span class="cutlery-icon"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#b9d995" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5v12M16 5v12M10 11h6M13 17v26M30 5v38M30 5c7 5 9 12 9 19h-9"/></svg></span><strong>Carta digital</strong><small>Platos con fotografías y precios</small></div>
 <div class="benefit"><svg viewBox="0 0 48 48"><path fill="#4285F4" d="M44 24c0-1.3-.1-2.6-.4-3.9H24v7.7h11.3a9.5 9.5 0 0 1-4.2 6.2v5.1h6.8C41.9 35.4 44 30.2 44 24z"/><path fill="#34A853" d="M24 44c5.5 0 10.2-1.8 13.9-4.9l-6.8-5.1c-1.9 1.3-4.2 2-7.1 2-5.4 0-10-3.7-11.6-8.6H5.3v5.4A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.4 27.4a12 12 0 0 1 0-6.8v-5.4H5.3a20 20 0 0 0 0 17.6z"/><path fill="#EA4335" d="M24 12c3 0 5.8 1.1 7.9 3.2l5.9-5.9C34.2 6.1 29.5 4 24 4A20 20 0 0 0 5.3 15.2l7.1 5.4C14 15.7 18.6 12 24 12z"/></svg><strong>Página de reseñas</strong><small>Opiniones de tus clientes</small></div>
 <div class="benefit"><svg viewBox="0 0 48 48" fill="none" stroke="#b9d995" stroke-width="4" stroke-linecap="round"><path d="M5 17Q24 0 43 17M12 24q12-11 24 0M19 31q5-5 10 0M24 39h.1"/></svg><strong>Wi-Fi</strong><small>Acceso sencillo para clientes</small></div>
 <div class="benefit"><svg viewBox="0 0 48 48"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ffdc80"/><stop offset=".45" stop-color="#f56040"/><stop offset=".75" stop-color="#c13584"/><stop offset="1" stop-color="#5851db"/></linearGradient></defs><rect x="5" y="5" width="38" height="38" rx="11" fill="none" stroke="url(#ig)" stroke-width="4"/><circle cx="24" cy="24" r="9" fill="none" stroke="url(#ig)" stroke-width="4"/><circle cx="35" cy="13" r="2.5" fill="#f56040"/></svg><strong>Instagram</strong><small>Conecta con tus seguidores</small></div>
@@ -254,7 +356,7 @@ details p { max-width: 650px; margin-top: 12px; }
 </div></div>
 <section class="services" id="servicios"><div class="wrap"><div class="section-head"><div class="eyebrow">Todo conectado</div><h2>Los servicios esenciales de tu negocio,<br>en una sola web.</h2><p>Una web personalizada para que tus clientes encuentren lo que necesitan durante su visita.</p></div>
 <div class="service-grid">
-<article class="service"><div class="service-icon">▤</div><h3>Carta digital</h3><p>Productos, descripciones, precios y fotografías en una carta visual y fácil de consultar.</p></article>
+<article class="service"><div class="service-icon cutlery-icon"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#b9d995" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5v12M16 5v12M10 11h6M13 17v26M30 5v38M30 5c7 5 9 12 9 19h-9"/></svg></div><h3>Carta digital</h3><p>Productos, descripciones, precios y fotografías en una carta visual y fácil de consultar.</p></article>
 <article class="service"><div class="service-icon"><svg viewBox="0 0 48 48"><path fill="#4285F4" d="M44 24c0-1.3-.1-2.6-.4-3.9H24v7.7h11.3a9.5 9.5 0 0 1-4.2 6.2v5.1h6.8C41.9 35.4 44 30.2 44 24z"/><path fill="#34A853" d="M24 44c5.5 0 10.2-1.8 13.9-4.9l-6.8-5.1c-1.9 1.3-4.2 2-7.1 2-5.4 0-10-3.7-11.6-8.6H5.3v5.4A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.4 27.4a12 12 0 0 1 0-6.8v-5.4H5.3a20 20 0 0 0 0 17.6z"/><path fill="#EA4335" d="M24 12c3 0 5.8 1.1 7.9 3.2l5.9-5.9C34.2 6.1 29.5 4 24 4A20 20 0 0 0 5.3 15.2l7.1 5.4C14 15.7 18.6 12 24 12z"/></svg></div><h3>Página de reseñas</h3><p>Acceso directo a la página de opiniones del establecimiento para facilitar que tus clientes compartan su experiencia.</p></article>
 <article class="service"><div class="service-icon"><svg viewBox="0 0 48 48" fill="none" stroke="#b9d995" stroke-width="4" stroke-linecap="round"><path d="M5 17Q24 0 43 17M12 24q12-11 24 0M19 31q5-5 10 0M24 39h.1"/></svg></div><h3>Acceso al Wi-Fi</h3><p>Comparte de forma sencilla la información de la red Wi-Fi para clientes.</p></article>
 <article class="service"><div class="service-icon"><svg viewBox="0 0 48 48"><defs><linearGradient id="ig2" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ffdc80"/><stop offset=".45" stop-color="#f56040"/><stop offset=".75" stop-color="#c13584"/><stop offset="1" stop-color="#5851db"/></linearGradient></defs><rect x="5" y="5" width="38" height="38" rx="11" fill="none" stroke="url(#ig2)" stroke-width="4"/><circle cx="24" cy="24" r="9" fill="none" stroke="url(#ig2)" stroke-width="4"/><circle cx="35" cy="13" r="2.5" fill="#f56040"/></svg></div><h3>Instagram</h3><p>Enlace a tu perfil para que tus clientes puedan conocerlo y seguirte.</p></article>
@@ -265,8 +367,8 @@ details p { max-width: 650px; margin-top: 12px; }
 <div class="how-heading"><div class="eyebrow">Sencillo para todos</div><h2>Cómo funciona Pilmu.</h2><p>Una placa en cada mesa abre la puerta a la web personalizada de tu establecimiento. Desde allí, tus clientes encuentran todos tus servicios.</p></div>
 <div class="steps">
 <article class="step"><div class="step-visual"><img src="assets/hero-placa-movil.webp" alt="Placa Pilmu con tecnología NFC y código QR integrado"></div><span class="step-num">PASO 1</span><h3>Accede a la web</h3><p>Acerca tu móvil a la placa NFC o escanea el QR.</p></article>
-<article class="step"><div class="step-visual"><img src="assets/movil-portada-servicios.webp" alt="Móvil mostrando la portada de la web personalizada con carta, reseñas, Wi-Fi, Instagram y pedidos por WhatsApp opcionales"></div><span class="step-num">PASO 2</span><h3>Accede a todos los servicios</h3><p>Deja tu reseña, conéctate al Wi-Fi, sigue nuestro Instagram o realiza un pedido por WhatsApp.</p></article>
-<article class="step"><div class="step-visual"><img src="assets/movil-carta.webp" alt="Móvil mostrando la carta digital con categorías y fotografías de platos"></div><span class="step-num">PASO 3</span><h3>Consulta la carta</h3><p>Descubre todos nuestros platos con fotografías y precios siempre actualizados.</p></article>
+<article class="step step-rebuilt"><div class="step-visual"><img src="assets/pilmu-paso2-portada-nueva.webp" alt="Móvil mostrando la portada de Pilmu con acceso a carta digital, reseñas, Wi-Fi, Instagram y WhatsApp"></div><span class="step-num">PASO 2</span><h3>Accede a todos los servicios</h3><p>Deja tu reseña, conéctate al Wi-Fi, sigue nuestro Instagram o realiza un pedido por WhatsApp.</p></article>
+<article class="step step-rebuilt"><div class="step-visual"><img src="assets/pilmu-paso3-carta-nueva.webp" alt="Móvil mostrando una carta digital con fotografías de platos y categorías"></div><span class="step-num">PASO 3</span><h3>Consulta la carta</h3><p>Descubre todos nuestros platos con fotografías y precios siempre actualizados.</p></article>
 </div></div></section>
 <section class="menu-section" id="carta"><div class="wrap"><div class="menu-intro"><div><div class="eyebrow">Carta digital</div><h2>Una carta que entra por los ojos.</h2></div><p>Presenta tus platos con fotografías atractivas, descripciones y precios. Una carta organizada y cómoda de consultar desde cualquier móvil.</p></div>
 <div class="food-grid">
@@ -286,4 +388,37 @@ details p { max-width: 650px; margin-top: 12px; }
 <section class="cta" id="contacto"><div class="wrap cta-inner"><div><div class="eyebrow">Pilmu para hostelería</div><h2>Una placa en cada mesa.<br>Todo tu negocio al alcance de tus clientes.</h2><p>Una web personalizada para bares, restaurantes y cafeterías.</p></div><a class="btn" href="#servicios">Descubre las funcionalidades <span>→</span></a></div></section>
 </main><footer><div class="wrap footer"><a class="brand" href="#inicio">pilmu<span>.</span></a><small>Soluciones digitales para bares, restaurantes y cafeterías.</small><small>© <span id="year"></span> Pilmu</small></div></footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+
+<script>
+(function(){
+  const translations = {"header .brand": ["pilmu.", "pilmu."], "[data-nav=\"how\"]": ["Cómo funciona", "How it works"], "[data-nav=\"services\"]": ["Servicios", "Services"], "[data-nav=\"menu\"]": ["Carta digital", "Digital menu"], "[data-nav=\"contact\"]": ["Contacto", "Contact"], "header .btn.small": ["Solicita información <span>↗</span>", "Request information <span>↗</span>"], ".hero .eyebrow": ["Soluciones digitales para hostelería", "Digital solutions for hospitality"], ".hero h1": ["Tu negocio,<br>más digital,<br><em>más cercano.</em>", "Your business,<br>more digital,<br><em>closer to customers.</em>"], ".hero .lead": ["Una placa NFC por mesa que conecta a tus clientes con la carta, la página de reseñas, el Wi-Fi y tu Instagram. Y, si lo deseas, también con pedidos por WhatsApp.", "One NFC plaque per table connects your customers to your menu, review page, Wi-Fi and Instagram. And, if you wish, to WhatsApp orders too."], ".hero-actions .btn:first-child": ["Descubre cómo funciona <span>→</span>", "See how it works <span>→</span>"], ".hero-actions .btn:last-child": ["Ver carta de ejemplo", "View sample menu"], ".hero .micro": ["Una única placa por mesa · NFC y QR integrado · Sin aplicaciones", "One plaque per table · NFC and integrated QR · No app required"], ".visual-caption": ["PLACA NFC + QR · WEB PERSONALIZADA", "NFC PLAQUE + QR · CUSTOM WEBSITE"], ".benefit strong": ["Carta digital", "Digital menu", "Página de reseñas", "Review page", "Wi-Fi", "Wi-Fi", "Instagram", "Instagram", "Pedidos por WhatsApp", "WhatsApp orders"], ".benefit small": ["Platos con fotografías y precios", "Dishes with photos and prices", "Opiniones de tus clientes", "Customer reviews", "Acceso sencillo para clientes", "Easy access for customers", "Conecta con tus seguidores", "Connect with your followers", "Una opción adicional", "An optional extra"], ".optional-label": ["OPCIONAL", "OPTIONAL"], ".services .section-head .eyebrow": ["Todo conectado", "Everything connected"], ".services .section-head h2": ["Los servicios esenciales de tu negocio,<br>en una sola web.", "Your business essentials,<br>all in one website."], ".services .section-head p": ["Una web personalizada para que tus clientes encuentren lo que necesitan durante su visita.", "A personalised website where customers can find what they need during their visit."], ".service h3": ["Carta digital", "Digital menu", "Página de reseñas", "Review page", "Acceso al Wi-Fi", "Wi-Fi access", "Instagram", "Instagram", "Pedidos por WhatsApp", "WhatsApp orders"], ".service p": ["Productos, descripciones, precios y fotografías en una carta visual y fácil de consultar.", "Products, descriptions, prices and photos in a visual menu that is easy to browse.", "Acceso directo a la página de opiniones del establecimiento para facilitar que tus clientes compartan su experiencia.", "A direct link to your business review page, making it easy for customers to share their experience.", "Comparte de forma sencilla la información de la red Wi-Fi para clientes.", "Easily share your Wi-Fi details with customers.", "Enlace a tu perfil para que tus clientes puedan conocerlo y seguirte.", "A link to your profile so customers can discover and follow you.", "Seleccionar productos y preparar el pedido para enviarlo por WhatsApp, si el establecimiento lo desea.", "Customers can select products and prepare an order to send via WhatsApp, if the business chooses."], ".order-explainer": ["<strong>WhatsApp es opcional.</strong> La carta digital, la página de reseñas, el acceso al Wi-Fi y el enlace a Instagram conforman las funcionalidades básicas.", "<strong>WhatsApp is optional.</strong> The digital menu, review page, Wi-Fi access and Instagram link are the core features."], ".how-heading .eyebrow": ["Sencillo para todos", "Simple for everyone"], ".how-heading h2": ["Cómo funciona Pilmu.", "How Pilmu works."], ".how-heading p": ["Una placa en cada mesa abre la puerta a la web personalizada de tu establecimiento. Desde allí, tus clientes encuentran todos tus servicios.", "A plaque on every table opens your business’s personalised website. From there, customers can access all your services."], ".step-num": ["PASO 1", "STEP 1", "PASO 2", "STEP 2", "PASO 3", "STEP 3"], ".step h3": ["Accede a la web", "Open the website", "Accede a todos los servicios", "Access all services", "Consulta la carta", "Browse the menu"], ".step p": ["Acerca tu móvil a la placa NFC o escanea el QR.", "Tap your phone on the NFC plaque or scan the QR code.", "Deja tu reseña, conéctate al Wi-Fi, sigue nuestro Instagram o realiza un pedido por WhatsApp.", "Leave a review, connect to Wi-Fi, follow our Instagram or place an order via WhatsApp.", "Descubre todos nuestros platos con fotografías y precios siempre actualizados.", "Explore our dishes with photos and up-to-date prices."], ".menu-intro .eyebrow": ["Carta digital", "Digital menu"], ".menu-intro h2": ["Una carta que entra por los ojos.", "A menu that catches the eye."], ".menu-intro p": ["Presenta tus platos con fotografías atractivas, descripciones y precios. Una carta organizada y cómoda de consultar desde cualquier móvil.", "Showcase your dishes with attractive photos, descriptions and prices. An organised menu that is easy to browse on any phone."], ".food-info h3": ["Patatas bravas", "Patatas bravas", "Calamares a la andaluza", "Andalusian-style squid", "Croquetas caseras", "Homemade croquettes", "Pimientos de Padrón", "Padrón peppers"], ".food-info p": ["Con nuestra salsa especial", "With our special sauce", "Crujientes y recién hechos", "Crispy and freshly made", "Una receta tradicional", "A traditional recipe", "Con sal marina", "With sea salt"], ".food-tag": ["Plato de ejemplo", "Sample dish", "Plato de ejemplo", "Sample dish", "Plato de ejemplo", "Sample dish", "Plato de ejemplo", "Sample dish"], ".disclaimer": ["Fotografías gastronómicas ilustrativas. El establecimiento, los platos y sus descripciones son ficticios.", "Illustrative food photography. The business, dishes and descriptions are fictional."], ".plate-grid .eyebrow": ["Una placa por mesa", "One plaque per table"], ".plate-grid h2": ["Dos formas de acceder. Una sola placa.", "Two ways to connect. One plaque."], ".plate-grid > div:first-child > p": ["La placa incorpora tecnología NFC y un código QR integrado. El cliente puede acercar el móvil o escanear el código para entrar en la web personalizada.", "The plaque combines NFC technology with an integrated QR code. Customers can tap their phone or scan the code to open the personalised website."], ".checks li": ["<b>✓</b> Una única placa por mesa.", "<b>✓</b> One plaque per table.", "<b>✓</b> NFC y QR integrados.", "<b>✓</b> NFC and QR integrated.", "<b>✓</b> Sin aplicaciones que instalar.", "<b>✓</b> No apps to install.", "<b>✓</b> Diseño personalizado para tu establecimiento.", "<b>✓</b> Design tailored to your business."], ".faq .section-head .eyebrow": ["Preguntas frecuentes", "Frequently asked questions"], ".faq .section-head h2": ["Lo que necesitas saber.", "What you need to know."], ".faq summary": ["¿Cómo acceden los clientes a la web?", "How do customers access the website?", "¿Necesitan instalar una aplicación?", "Do they need to install an app?", "¿Qué incluye la web personalizada?", "What does the personalised website include?", "¿Puedo personalizar la web con la imagen de mi negocio?", "Can I customise the website to match my business?"], ".faq details p": ["Acercando el móvil a la placa NFC o escaneando el código QR integrado en la misma placa.", "By tapping their phone on the NFC plaque or scanning its integrated QR code.", "No. La web personalizada se abre directamente en el navegador del teléfono.", "No. The personalised website opens directly in the phone’s browser.", "La carta digital, la página de reseñas del establecimiento, el acceso al Wi-Fi y el enlace a Instagram. Los pedidos por WhatsApp son opcionales.", "The digital menu, your business review page, Wi-Fi access and Instagram link. WhatsApp orders are optional.", "Sí. La presentación se adapta a la identidad, la información y la oferta gastronómica de cada establecimiento.", "Yes. The design is tailored to each business’s identity, information and food offering."], ".cta .eyebrow": ["Pilmu para hostelería", "Pilmu for hospitality"], ".cta h2": ["Una placa en cada mesa.<br>Todo tu negocio al alcance de tus clientes.", "One plaque on every table.<br>Your whole business within your customers’ reach."], ".cta p": ["Una web personalizada para bares, restaurantes y cafeterías.", "A personalised website for bars, restaurants and cafés."], ".cta .btn": ["Descubre las funcionalidades <span>→</span>", "Explore the features <span>→</span>"], "footer .footer small:first-of-type": ["Soluciones digitales para bares, restaurantes y cafeterías.", "Digital solutions for bars, restaurants and cafés."],
+    ".qr-proof span": ["QR DE DEMOSTRACIÓN<br><small>Código ficticio, sin destino comercial</small>", "DEMO QR CODE<br><small>Fictional code, no commercial destination</small>"]};
+  function setLanguage(lang){
+    document.documentElement.lang = lang;
+    document.title = lang === 'en' ? 'Pilmu — Your business, more digital, closer' : 'Pilmu — Tu negocio, más digital, más cercano';
+    const meta = document.querySelector('meta[name="description"]');
+    if(meta) meta.content = lang === 'en'
+      ? 'Pilmu creates personalised websites for bars, restaurants and cafés. Digital menu, reviews, Wi-Fi and Instagram, with optional WhatsApp orders.'
+      : 'Pilmu crea webs personalizadas para bares, restaurantes y cafeterías. Carta digital, página de reseñas, Wi-Fi e Instagram, con pedidos por WhatsApp opcionales.';
+    Object.entries(translations).forEach(([selector, values]) => {
+      const nodes = document.querySelectorAll(selector);
+      nodes.forEach((node, i) => {
+        const value = values[i*2 + (lang === 'en' ? 1 : 0)];
+        if(value !== undefined) node.innerHTML = value;
+      });
+    });
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      const active = btn.dataset.lang === lang;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    try { localStorage.setItem('pilmu-language', lang); } catch(e) {}
+  }
+  document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang)));
+  let initial = 'es';
+  try { if(localStorage.getItem('pilmu-language') === 'en') initial = 'en'; } catch(e) {}
+  setLanguage(initial);
+})();
+</script>
+
 </body></html>
