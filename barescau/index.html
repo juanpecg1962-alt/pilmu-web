@@ -99,20 +99,6 @@
       box-shadow: 0 20px 54px rgba(0, 0, 0, 0.78), 0 0 28px rgba(212, 175, 55, 0.12), inset 0 1px 0 rgba(255, 245, 204, 0.16);
     }
 
-    .frame-corner {
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      border-color: var(--gold-light);
-      border-style: solid;
-      pointer-events: none;
-      opacity: 0.9;
-    }
-
-    .frame-corner.tl { top: 7px; left: 7px; border-width: 1.5px 0 0 1.5px; border-top-left-radius: 6px; }
-    .frame-corner.tr { top: 7px; right: 7px; border-width: 1.5px 1.5px 0 0; border-top-right-radius: 6px; }
-    .frame-corner.bl { bottom: 7px; left: 7px; border-width: 0 0 1.5px 1.5px; border-bottom-left-radius: 6px; }
-    .frame-corner.br { bottom: 7px; right: 7px; border-width: 0 1.5px 1.5px 0; border-bottom-right-radius: 6px; }
 
     /* Barra superior flotante en portada */
     .navbar {
@@ -1646,10 +1632,6 @@
       <div class="hero-gradient"></div>
 
       <div class="hero-content gold-frame-card">
-        <span class="frame-corner tl"></span>
-        <span class="frame-corner tr"></span>
-        <span class="frame-corner bl"></span>
-        <span class="frame-corner br"></span>
 
         <h1 class="hero-title serif">Bar Es Cau</h1>
         <p class="hero-tagline" data-i18n="heroBio">
@@ -1735,10 +1717,6 @@
 
       <!-- Bloque de Valoraciones y Sugerencias (idéntico al vídeo 00:14) -->
       <section class="review-card gold-frame-card" id="seccion-resenas">
-        <span class="frame-corner tl"></span>
-        <span class="frame-corner tr"></span>
-        <span class="frame-corner bl"></span>
-        <span class="frame-corner br"></span>
 
         <h2 class="review-card-title serif" data-i18n="reviewTitle">Valoraciones y Sugerencias</h2>
         <p class="review-card-sub" data-i18n="reviewSubtitle">
@@ -1890,16 +1868,12 @@
       <span class="floating-cart-sep">|</span>
       <span class="floating-cart-price" id="cartTotal">0,00 €</span>
     </div>
-    <span class="floating-order-pill" data-i18n="orderPillBtn">Ordenar</span>
+    <span class="floating-order-pill" data-i18n="orderPillBtn">Ver Pedido</span>
   </div>
 
   <!-- Modal de Foto Ampliada del Plato -->
   <div class="overlay dish-modal-overlay" id="dishPhotoOverlay" onclick="if(event.target===this) closeDishModal()">
     <div class="sheet dish-modal-card">
-      <span class="frame-corner tl"></span>
-      <span class="frame-corner tr"></span>
-      <span class="frame-corner bl"></span>
-      <span class="frame-corner br"></span>
 
       <div class="sheet-top" style="margin-bottom:10px;">
         <div>
@@ -1926,10 +1900,6 @@
   <!-- Modal Resumen del Pedido con marco dorado, 3 modalidades con iconos SVG dorados y botón Ordenar por WhatsApp (00:11–00:12) -->
   <div class="overlay" id="cartOverlay" onclick="if(event.target===this) closeCartSheet()">
     <div class="sheet">
-      <span class="frame-corner tl"></span>
-      <span class="frame-corner tr"></span>
-      <span class="frame-corner bl"></span>
-      <span class="frame-corner br"></span>
 
       <div class="sheet-top">
         <h2 class="serif" style="font-size:1.72rem; color:var(--gold-light);" data-i18n="cartTitle">Resumen del Pedido</h2>
@@ -2069,7 +2039,7 @@
         emptyMenu: "No hay platos disponibles con los filtros de alérgenos seleccionados.",
         productSingular: "1 producto",
         productPlural: "{n} productos",
-        orderPillBtn: "Ordenar",
+        orderPillBtn: "Ver Pedido",
         cartTitle: "Resumen del Pedido",
         modeTable: "En mesa",
         modePickup: "Para llevar",
@@ -2133,7 +2103,7 @@
         emptyMenu: "No dishes match the selected allergen filters.",
         productSingular: "1 item",
         productPlural: "{n} items",
-        orderPillBtn: "Order",
+        orderPillBtn: "View Order",
         cartTitle: "Order Summary",
         modeTable: "At the table",
         modePickup: "Takeaway",
