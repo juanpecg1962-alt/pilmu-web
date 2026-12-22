@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="format-detection" content="telephone=no, address=no, email=no">
+<meta name="theme-color" content="#1f3a2d">
+<meta name="apple-mobile-web-app-title" content="Factura">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Datos para factura</title>
+<style>
+  :root { --verde: #1f3a2d; --salvia: #a9bfa6; --claro: #f4f7f2; --tinta: #16241c; --suave: #52645a; }
+  * { box-sizing: border-box; margin: 0; }
+  [hidden] { display: none !important; }
+  body {
+    background: var(--verde); color: var(--claro); min-height: 100vh;
+    font: 17px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    display: flex; justify-content: center; padding: 24px 16px 32px;
+  }
+  main { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 16px; }
+  h1 { text-align: center; font-size: 27px; font-weight: 600; line-height: 1.15; }
+  .ficha { background: #fff; color: var(--tinta); border-radius: 16px; padding: 6px 20px; }
+  .ficha div { padding: 13px 0; }
+  .ficha div + div { border-top: 1px solid #dce5d9; }
+  dt { font-size: 14px; color: var(--suave); }
+  dd { margin: 0; font-size: 27px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; user-select: text; }
+  .nif dd { font-size: 40px; letter-spacing: 1px; }
+  button {
+    width: 100%; min-height: 54px; border-radius: 12px; border: 1px solid var(--salvia);
+    background: transparent; color: var(--claro); font: inherit; font-weight: 600; cursor: pointer;
+  }
+  button.fuerte { background: var(--salvia); color: var(--tinta); }
+  button.enlace { border: 0; min-height: 44px; font-weight: 400; font-size: 15px; color: var(--salvia); }
+  button:focus-visible, input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  form { display: flex; flex-direction: column; gap: 14px; }
+  label { display: block; font-size: 15px; }
+  input {
+    width: 100%; min-height: 50px; margin-top: 5px; padding: 10px 14px; border: 0; border-radius: 10px;
+    background: #fff; color: var(--tinta); font: inherit;
+  }
+  .nota { font-size: 15px; color: var(--salvia); text-align: center; }
+  .aviso { min-height: 24px; text-align: center; font-size: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Datos para la factura</h1>
+
+  <section id="ver" hidden>
+    <dl class="ficha" id="ficha"></dl>
+  </section>
+  <button class="fuerte" id="enviar" hidden>Enviar los datos</button>
+  <button id="copiar" hidden>Copiar los datos</button>
+
+  <form id="form" hidden>
+    <p class="nota">Se guardan solo en este móvil. No se publican en internet.</p>
+    <label>Nombre y apellidos<input id="nombre" required autocomplete="name"></label>
+    <label>NIF<input id="nif" required autocapitalize="characters" autocomplete="off" spellcheck="false"></label>
+    <label>Domicilio fiscal (calle, número y piso)<input id="domicilio" required autocomplete="street-address"></label>
+    <label>Código postal<input id="cp" required inputmode="numeric" pattern="[0-9]{5}" title="5 números" maxlength="5" autocomplete="postal-code"></label>
+    <label>Población y provincia<input id="poblacion" required autocomplete="off"></label>
+    <label>Correo para recibir la factura (opcional)<input id="correo" type="email" autocomplete="email"></label>
+    <button class="fuerte" type="submit">Guardar</button>
+  </form>
+
+  <p class="aviso" id="aviso" role="status"></p>
+  <button class="enlace" id="cambiar" hidden>Cambiar los datos</button>
+</main>
+<script>
+  const CLAVE = 'datos-factura';
+  const CAMPOS = ['nombre', 'nif', 'domicilio', 'cp', 'poblacion', 'correo'];
+  const $ = id => document.getElementById(id);
+  let datos = null;
+  try { datos = JSON.parse(localStorage.getItem(CLAVE)); } catch (e) {}
+
+  function filas() {
+    const f = [
+      ['Nombre', datos.nombre],
+      ['NIF', datos.nif],
+      ['Domicilio fiscal', datos.domicilio + '\n' + datos.cp + ' ' + datos.poblacion]
+    ];
+    if (datos.correo) f.push(['Correo para enviar la factura', datos.correo]);
+    return f;
+  }
+  function texto() {
+    return 'Datos para la factura\n\n' +
+      filas().map(([t, v]) => t + ': ' + v.replace('\n', ', ')).join('\n');
+  }
+  function pintar(editando) {
+    const ver = !!datos && !editando;
+    for (const id of ['ver', 'enviar', 'copiar', 'cambiar']) $(id).hidden = !ver;
+    $('form').hidden = ver;
+    $('aviso').textContent = '';
+    if (ver) {
+      $('ficha').replaceChildren(...filas().map(([t, v]) => {
+        const caja = document.createElement('div');
+        const dt = document.createElement('dt');
+        const dd = document.createElement('dd');
+        dt.textContent = t;
+        // Si el correo no cabe en una línea, se parte por la @
+        const arroba = v.indexOf('@');
+        if (arroba > 0) dd.append(v.slice(0, arroba), document.createElement('wbr'), v.slice(arroba));
+        else dd.textContent = v;
+        dd.style.whiteSpace = 'pre-line';
+        if (t === 'NIF') caja.className = 'nif';
+        caja.append(dt, dd);
+        return caja;
+      }));
+    } else {
+      for (const c of CAMPOS) $(c).value = datos ? datos[c] : '';
+      if (!datos) $('nombre').value = 'Alonso Calvache Smirnova';
+    }
+    scrollTo(0, 0);
+  }
+  // Comprueba la letra de un DNI o NIE para evitar errores al teclear
+  function nifCorrecto(nif) {
+    if (!/^[XYZ0-9][0-9]{7}[A-Z]$/.test(nif)) return false;
+    const numero = Number(nif.slice(0, 8).replace('X', '0').replace('Y', '1').replace('Z', '2'));
+    return 'TRWAGMYFPDXBNJZSQVHLCKE'[numero % 23] === nif[8];
+  }
+  $('nif').addEventListener('input', () => $('nif').setCustomValidity(''));
+  $('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const nuevo = {};
+    for (const c of CAMPOS) nuevo[c] = $(c).value.trim();
+    nuevo.nif = nuevo.nif.toUpperCase().replace(/[\s.-]/g, '');
+    if (!nifCorrecto(nuevo.nif)) {
+      $('nif').setCustomValidity('Revisa el NIF: la letra no coincide con el número.');
+      $('nif').reportValidity();
+      return;
+    }
+    try {
+      localStorage.setItem(CLAVE, JSON.stringify(nuevo));
+    } catch (err) {
+      $('aviso').textContent = 'Este navegador no deja guardar los datos. Ábrelo fuera del modo incógnito.';
+      return;
+    }
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    datos = nuevo;
+    pintar();
+  });
+  async function copiar() {
+    try {
+      await navigator.clipboard.writeText(texto());
+      $('aviso').textContent = 'Datos copiados';
+    } catch (e) {
+      $('aviso').textContent = 'No se han podido copiar';
+    }
+  }
+  $('copiar').addEventListener('click', copiar);
+  $('enviar').addEventListener('click', async () => {
+    if (!navigator.share) return copiar();
+    try { await navigator.share({ text: texto() }); } catch (e) {}
+  });
+  $('cambiar').addEventListener('click', () => pintar(true));
+  pintar();
+  // Permite abrir la página sin cobertura
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
