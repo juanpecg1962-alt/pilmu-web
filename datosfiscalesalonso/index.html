@@ -34,14 +34,14 @@
   }
   button.fuerte { background: var(--salvia); color: var(--tinta); }
   button.enlace { border: 0; min-height: 44px; font-weight: 400; font-size: 15px; color: var(--salvia); }
-  button:focus-visible, input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
   form { display: flex; flex-direction: column; gap: 14px; }
-  label { display: block; font-size: 15px; }
-  input {
-    width: 100%; min-height: 50px; margin-top: 5px; padding: 10px 14px; border: 0; border-radius: 10px;
-    background: #fff; color: var(--tinta); font: inherit;
+  label { display: block; font-size: 14px; color: var(--salvia); }
+  input, textarea {
+    display: block; width: 100%; min-height: 54px; margin-top: 4px; padding: 12px; border: 0; border-radius: 10px;
+    background: #fff; color: var(--tinta); font: inherit; font-size: 22px; font-weight: 800; line-height: 30px;
   }
-  .nota { font-size: 15px; color: var(--salvia); text-align: center; }
+  textarea { resize: none; overflow: hidden; }
   .aviso { min-height: 24px; text-align: center; font-size: 16px; }
 </style>
 </head>
@@ -56,12 +56,11 @@
   <button id="copiar" hidden>Copiar los datos</button>
 
   <form id="form" hidden>
-    <p class="nota">Se guardan solo en este móvil. No se publican en internet.</p>
-    <label>Nombre y apellidos<input id="nombre" required autocomplete="name"></label>
+    <label>Nombre y apellidos<textarea id="nombre" rows="1" required autocomplete="name"></textarea></label>
     <label>NIF<input id="nif" required autocapitalize="characters" autocomplete="off" spellcheck="false"></label>
-    <label>Domicilio fiscal (calle, número y piso)<input id="domicilio" required autocomplete="street-address"></label>
+    <label>Domicilio fiscal (calle, número y piso)<textarea id="domicilio" rows="1" required autocomplete="street-address"></textarea></label>
     <label>Código postal<input id="cp" required inputmode="numeric" pattern="[0-9]{5}" title="5 números" maxlength="5" autocomplete="postal-code"></label>
-    <label>Población y provincia<input id="poblacion" required autocomplete="off"></label>
+    <label>Población y provincia<textarea id="poblacion" rows="1" required autocomplete="off"></textarea></label>
     <label>Correo para recibir la factura (opcional)<input id="correo" type="email" autocomplete="email"></label>
     <button class="fuerte" type="submit">Guardar</button>
   </form>
@@ -89,6 +88,19 @@
     return 'Datos para la factura\n\n' +
       filas().map(([t, v]) => t + ': ' + v.replace('\n', ', ')).join('\n');
   }
+  // Las casillas crecen para que un texto largo se lea entero
+  const LARGAS = document.querySelectorAll('textarea');
+  function ajustar() {
+    for (const t of LARGAS) {
+      t.style.height = 'auto';
+      t.style.height = t.scrollHeight + 'px';
+    }
+  }
+  for (const t of LARGAS) {
+    t.addEventListener('input', ajustar);
+    t.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); });
+  }
+  addEventListener('resize', ajustar);
   function pintar(editando) {
     const ver = !!datos && !editando;
     for (const id of ['ver', 'enviar', 'copiar', 'cambiar']) $(id).hidden = !ver;
@@ -112,6 +124,7 @@
     } else {
       for (const c of CAMPOS) $(c).value = datos ? datos[c] : '';
       if (!datos) $('nombre').value = 'Alonso Calvache Smirnova';
+      ajustar();
     }
     scrollTo(0, 0);
   }
@@ -125,7 +138,7 @@
   $('form').addEventListener('submit', e => {
     e.preventDefault();
     const nuevo = {};
-    for (const c of CAMPOS) nuevo[c] = $(c).value.trim();
+    for (const c of CAMPOS) nuevo[c] = $(c).value.replace(/\s+/g, ' ').trim();
     nuevo.nif = nuevo.nif.toUpperCase().replace(/[\s.-]/g, '');
     if (!nifCorrecto(nuevo.nif)) {
       $('nif').setCustomValidity('Revisa el NIF: la letra no coincide con el número.');
