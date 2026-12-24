@@ -699,7 +699,7 @@
       min-height: 100vh;
       background: transparent;
       padding-top: 68px;
-      animation: interfaceEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: interfaceEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
 
     #menuView.active {
@@ -1569,20 +1569,70 @@
       margin: 22px 0 10px;
     }
   
-    /* Carta: nombre y alérgenos arriba; foto y botones de pedido debajo */
-    .dish-row { display: grid; grid-template-columns: 1fr; grid-template-areas: "meta" "prices"; gap: 10px; align-items: center; }
-    .dish-row.has-photo { grid-template-columns: auto 1fr; grid-template-areas: "meta meta" "thumb prices"; column-gap: 12px; }
-    .dish-row.one-price:not(.has-photo) { grid-template-columns: 1fr auto; grid-template-areas: "meta prices"; column-gap: 10px; }
-    .dish-row .dish-meta { grid-area: meta; }
-    /* Alérgenos de cada plato: icono y nombre */
-    .dish-al-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; line-height: 1.2; color: var(--text-secondary); white-space: nowrap; }
-    .dish-row .dish-thumb-btn { grid-area: thumb; }
-    .dish-row .price-pills { grid-area: prices; width: 100%; gap: 8px; justify-content: flex-end; }
-    .dish-row .price-pills > * { flex: 1 1 0; min-width: 0; max-width: 170px; }
-    .dish-row .add-price-pill { width: 100%; }
-    .dish-row .dish-stepper-box { min-width: 0; }
-    .dish-row.one-price:not(.has-photo) .price-pills { width: auto; }
-    .dish-row.one-price:not(.has-photo) .price-pills > * { flex: 0 0 auto; min-width: 96px; }
+    /* Carta: dos platos por fila. Foto a todo el ancho de la columna; debajo, nombre, iconos de alérgenos y precios */
+    #menuView .main-wrap { padding-left: 8px; padding-right: 8px; }
+    .menu-card { padding-left: 7px; padding-right: 7px; }
+    .menu-card-header { margin-left: 6px; margin-right: 6px; }
+    .dish-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 9px; }
+    .dish-row, .dish-row:last-child { margin: 0; }
+    .dish-row { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; min-width: 0; gap: 6px; padding: 0 8px 10px; overflow: hidden; background: #22222c; border: 2px solid rgba(232, 200, 106, 0.72); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6); }
+    .dish-row.has-qty { border-color: var(--gold-light); }
+    .dish-row .dish-thumb-btn { flex: none; margin: 0 -8px 2px; width: auto; height: auto; aspect-ratio: 4 / 3; border: 0; border-bottom: 1px solid rgba(246, 220, 132, 0.3); border-radius: 0; box-shadow: none; }
+    .dish-row .dish-thumb-btn:hover { transform: none; }
+    .dish-row .dish-thumb-btn img { position: absolute; inset: 0; }
+    .dish-row .dish-thumb-zoom { right: 6px; bottom: 6px; width: 22px; height: 22px; }
+    .dish-row .dish-meta { flex: none; }
+    /* Pie de cada plato (iconos y precios): siempre abajo, a la misma altura que el del plato de al lado */
+    .dish-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 6px; margin-top: auto; }
+    .dish-row .dish-title { font-size: 0.88rem; line-height: 1.22; overflow-wrap: anywhere; }
+    .dish-row .dish-sub { font-size: 0.72rem; line-height: 1.25; }
+    .dish-als { display: flex; flex-wrap: wrap; gap: 4px; flex: 1 1 0; min-width: 0; }
+    .dish-row .price-pills { flex: 0 0 auto; gap: 6px; }
+    .dish-row.one-price .add-price-pill { min-height: 34px; justify-content: center; }
+    .dish-row.one-price .pill-amount { font-size: 0.95rem; }
+    .dish-row .add-price-pill { min-width: 70px; padding: 4px 6px; border-radius: 10px; border-color: rgba(246, 220, 132, 0.38); }
+    .dish-row .pill-size { font-size: 0.55rem; line-height: 1.15; }
+    .dish-row .pill-amount { font-size: 0.86rem; line-height: 1.15; white-space: nowrap; }
+    /* Apartados dentro de una sección (Bebidas) */
+    .menu-sub-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; margin: 12px 6px 10px; }
+    .dish-grid + .menu-sub-header { margin-top: 26px; }
+    .menu-sub-title { font-size: 1.02rem; font-weight: 700; color: var(--text-primary); }
+    /* Barra de secciones, dentro de la cabecera fija */
+    #menuView { padding-top: 156px; }
+    .menu-sticky-header { flex-wrap: wrap; row-gap: 8px; padding-bottom: 8px; }
+    .section-nav { flex: 1 0 100%; min-width: 0; max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .section-nav button { min-width: 0; min-height: 34px; padding: 0 4px; border-radius: 999px; border: 1px solid rgba(246, 220, 132, 0.4); background: #17171e; color: var(--text-primary); font: inherit; font-size: 0.82rem; font-weight: 600; line-height: 1.1; white-space: nowrap; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; }
+    .section-nav button.active { background: var(--gold-light); border-color: var(--gold-light); color: #17130a; }
+    .section-nav button:disabled { opacity: 0.38; cursor: default; }
+    /* Botón de alérgenos: no es una sección, por eso va en dorado y con flecha */
+    .section-nav .al-nav-btn { color: var(--gold-light); border-style: dashed; border-color: var(--gold-light); }
+    .section-nav .al-nav-btn.open, .section-nav .al-nav-btn.has-filter { border-style: solid; background: rgba(212, 175, 55, 0.26); }
+    .al-nav-count { min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px; background: #e0463c; color: #fff; font-size: 0.72rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+    .al-nav-chevron { font-size: 0.7rem; line-height: 1; }
+    .allergen-panel-card { position: absolute; top: calc(100% + 6px); left: 8px; right: 8px; max-width: 520px; margin: 0 auto; max-height: calc(100vh - 170px); overflow-y: auto; background: #14141b; border-color: var(--gold-light); }
+    .allergen-panel-card.collapsed { display: none; }
+    .allergen-panel-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; font-size: 0.92rem; font-weight: 700; color: var(--gold-light); }
+    .allergen-circles-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 4px; }
+    .al-circle-ring { width: 46px; height: 46px; }
+    .allergen-backdrop { display: none; position: fixed; inset: 0; z-index: 54; background: rgba(0, 0, 0, 0.62); }
+    .menu-sticky-header:has(.allergen-panel-card:not(.collapsed)) + .allergen-backdrop { display: block; }
+    @media (max-width: 374px) { .section-nav { gap: 5px; } .section-nav button { font-size: 0.74rem; gap: 3px; } }
+    /* Dos precios, o plato ya añadido al pedido: los botones ocupan todo el ancho */
+    .dish-row:not(.one-price) .dish-als, .dish-row.has-qty .dish-als { flex: 1 0 100%; }
+    .dish-row.one-price:not(.has-qty) .dish-als { min-height: 34px; align-content: center; }
+    .dish-row:not(.one-price) .dish-als:empty { display: none; }
+    .dish-row:not(.one-price) .price-pills, .dish-row.has-qty .price-pills { flex: 1 0 100%; }
+    .dish-row:not(.one-price) .price-pills > * { flex: 1 1 0; min-width: 0; }
+    .dish-row.has-qty .price-pills { flex-direction: column; }
+    .dish-row.has-qty .price-pills > * { flex: none; }
+    .dish-row .dish-stepper-box { min-width: 0; width: 100%; }
+    .dish-row .stepper-controls { width: 100%; justify-content: space-between; }
+    .dish-row .step-sq-btn { width: 40px; height: 32px; }
+    @media (max-width: 340px) {
+      .dish-row .add-price-pill { min-width: 60px; padding: 4px 3px; }
+      .dish-als { gap: 2px; }
+      .dish-als .al-svg-badge { width: 18px; height: 18px; }
+    }
   </style>
 </head>
 <body>
@@ -1826,28 +1876,24 @@
           <span class="lang-chevron">⌄</span>
         </button>
       </div>
+
+      <!-- Barra de secciones: salta a cada parte de la carta -->
+      <nav class="section-nav" id="sectionNav" aria-label="Secciones de la carta"></nav>
+
+      <!-- Panel de alérgenos: se abre desde la barra, justo debajo de ella -->
+      <div class="allergen-panel-card collapsed" id="allergenPanelCard">
+        <div class="allergen-panel-top">
+          <span data-i18n="allergenHint">Toca los que no puedes tomar</span>
+          <button type="button" class="close-circle" onclick="toggleAllergenPanel(false)" aria-label="Cerrar">✕</button>
+        </div>
+        <div class="allergen-circles-grid" id="allergenCirclesGrid"></div>
+        <div class="active-allergen-tags" id="activeAllergenTags"></div>
+      </div>
     </div>
 
+    <div class="allergen-backdrop" onclick="toggleAllergenPanel(false)"></div>
+
     <div class="main-wrap">
-      <!-- Panel de Alérgenos con círculos dorados iluminados y etiquetas activas con × (estilo vídeo 00:05–00:06) -->
-      <div class="allergen-panel-card collapsed" id="allergenPanelCard">
-        <button type="button" class="allergen-panel-head" onclick="toggleAllergenPanel()">
-          <span class="allergen-head-left">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="7" r="4"/>
-              <path d="M5.5 21a6.5 6.5 0 0 1 13 0"/>
-            </svg>
-            <span id="allergenPanelTitle">Alérgenos</span>
-          </span>
-          <span class="allergen-head-chevron">⌃</span>
-        </button>
-
-        <div class="allergen-panel-body">
-          <div class="allergen-circles-grid" id="allergenCirclesGrid"></div>
-          <div class="active-allergen-tags" id="activeAllergenTags"></div>
-        </div>
-      </div>
-
       <!-- Aviso editorial Variados -->
       <div class="editorial-notice">
         <div class="notice-icon">
@@ -2036,7 +2082,7 @@
         backHome: "Volver",
         variadosNoticeHtml: "<strong>Variados a domicilio (Jueves a Domingo):</strong> recogida de pedidos hasta las <strong>11:00 h</strong> y reparto hasta las <strong>14:30 h</strong>. Pedido mínimo <strong>15,00 €</strong>.",
         allergenPanelTitle: "Alérgenos",
-        allergenPanelTitleActive: "Alérgenos ({n} activos)",
+        allergenHint: "Toca los que no puedes tomar",
         avoidPrefix: "Sin ",
         emptyMenu: "No hay platos disponibles con los filtros de alérgenos seleccionados.",
         productSingular: "1 producto",
@@ -2100,7 +2146,7 @@
         backHome: "Back",
         variadosNoticeHtml: "<strong>Home delivery for Variados (Thu–Sun):</strong> orders taken until <strong>11:00 AM</strong>, delivered until <strong>2:30 PM</strong>. Minimum order <strong>€15.00</strong>.",
         allergenPanelTitle: "Allergens",
-        allergenPanelTitleActive: "Allergens ({n} active)",
+        allergenHint: "Tap the ones you can't have",
         avoidPrefix: "No ",
         emptyMenu: "No dishes match the selected allergen filters.",
         productSingular: "1 item",
@@ -2253,6 +2299,8 @@
     const MENU_CATEGORIES = [
       {
         id: "variados",
+        navEs: "Variados",
+        navEn: "Tapas",
         titleEs: "Variados",
         titleEn: "Traditional Mallorcan Tapas (Variados)",
         noteEs: "Mediano o Grande · Domicilio Jue–Dom",
@@ -2273,6 +2321,8 @@
       },
       {
         id: "paamboli",
+        navEs: "Pa amb oli",
+        navEn: "Pa amb oli",
         titleEs: "Pa amb Oli",
         titleEn: "Mallorcan Bread with Olive Oil & Tomato (Pa amb Oli)",
         noteEs: "17 especialidades tradicionales",
@@ -2299,6 +2349,8 @@
       },
       {
         id: "bocadillos",
+        navEs: "Bocadillos",
+        navEn: "Sandwiches",
         titleEs: "Bocadillos y 1/2 Panecillos",
         titleEn: "Sandwiches & Half Rolls",
         noteEs: "Panecillos enteros y medios",
@@ -2320,6 +2372,8 @@
       },
       {
         id: "hamburguesas",
+        navEs: "Hamburguesas",
+        navEn: "Burgers",
         titleEs: "Hamburguesas",
         titleEn: "Burgers",
         noteEs: "Terraza o para llevar",
@@ -2334,6 +2388,9 @@
       },
       {
         id: "bebidas",
+        navEs: "Bebidas",
+        navEn: "Drinks",
+        subs: true, // sección con apartados: su propio título y, dentro, el de las copas
         titleEs: "Cafés, Refrescos y Cervezas",
         titleEn: "Coffee, Soft Drinks & Beer",
         noteEs: "Desde las 06:00 h",
@@ -2358,6 +2415,7 @@
       },
       {
         id: "copas",
+        inside: "bebidas", // apartado dentro de Bebidas, sin botón propio
         titleEs: "Ponches, Copas y Combinados",
         titleEn: "Liqueurs, Spirits & Mixed Drinks",
         noteEs: "Sobremesa y licores",
@@ -2396,12 +2454,14 @@
       document.getElementById("coverView").classList.add("hidden");
       document.getElementById("menuView").classList.add("active");
       window.scrollTo(0, 0);
+      updateActiveSection();
       if (pushHistory && window.history && window.history.pushState) {
         window.history.pushState({ view: "menu" }, "", "#carta");
       }
     }
 
     function closeMenuView(fromPopState = false) {
+      toggleAllergenPanel(false);
       document.getElementById("menuView").classList.remove("active");
       document.getElementById("coverView").classList.remove("hidden");
       window.scrollTo(0, 0);
@@ -2501,17 +2561,15 @@
     }
 
     // Panel de Alérgenos (círculos dorados iluminados + etiquetas con ×)
-    function toggleAllergenPanel() {
-      document.getElementById("allergenPanelCard").classList.toggle("collapsed");
+    function toggleAllergenPanel(open) {
+      const card = document.getElementById("allergenPanelCard");
+      const show = typeof open === "boolean" ? open : card.classList.contains("collapsed");
+      card.classList.toggle("collapsed", !show);
+      renderSectionNav();
     }
 
     function renderAllergenPanel() {
       const t = I18N[currentLang];
-      const titleEl = document.getElementById("allergenPanelTitle");
-      titleEl.textContent = excludedAllergens.length > 0
-        ? t.allergenPanelTitleActive.replace("{n}", excludedAllergens.length)
-        : t.allergenPanelTitle;
-
       const grid = document.getElementById("allergenCirclesGrid");
       grid.innerHTML = ALLERGENS.map(a => {
         const isEx = excludedAllergens.includes(a.id);
@@ -2544,9 +2602,6 @@
       } else {
         excludedAllergens.push(alId);
       }
-      if (excludedAllergens.length > 0) {
-        document.getElementById("allergenPanelCard").classList.remove("collapsed");
-      }
       renderAllergenPanel();
       renderMenu();
     }
@@ -2561,12 +2616,12 @@
       const container = document.getElementById("menuSections");
       const t = I18N[currentLang];
 
-      const markup = MENU_CATEGORIES.map(cat => {
+      const parts = MENU_CATEGORIES.map(cat => {
         const items = cat.items.filter(it => {
           const itemAllergens = it.allergens || [];
           return !excludedAllergens.some(ex => itemAllergens.includes(ex));
         });
-        if (!items.length) return "";
+        if (!items.length) return null;
 
         const rows = items.map(it => {
           const title = currentLang === "es" ? it.nameEs : it.nameEn;
@@ -2597,7 +2652,7 @@
                 class="add-price-pill"
                 onclick="addDish('${cat.id}', '${it.id}', ${idx})"
               >
-                <span class="pill-size">${sizeLabel}</span>
+                ${it.prices.length > 1 ? `<span class="pill-size">${sizeLabel}</span>` : ""}
                 <span class="pill-amount">${eur(p.amount)}</span>
               </button>
             `;
@@ -2606,7 +2661,7 @@
           const alIcons = (it.allergens || []).map(alId => {
             const info = ALLERGENS.find(a => a.id === alId);
             const alName = info ? (currentLang === "es" ? info.es : info.en) : "";
-            return info ? `<span class="dish-al-chip"><span class="al-svg-badge" aria-hidden="true">${info.svg}</span>${alName}</span>` : "";
+            return info ? `<span class="al-svg-badge" role="img" aria-label="${alName}">${info.svg}</span>` : "";
           }).join("");
 
           const thumbHtml = it.image ? `
@@ -2633,31 +2688,96 @@
               <div class="dish-meta">
                 <div class="dish-title-line">
                   <span class="dish-title">${title}</span>
-                  ${alIcons}
                 </div>
                 ${desc ? `<div class="dish-sub">${desc}</div>` : ''}
               </div>
-              <div class="price-pills">${btns}</div>
+              <div class="dish-foot">
+                <div class="dish-als">${alIcons}</div>
+                <div class="price-pills">${btns}</div>
+              </div>
             </div>
           `;
         }).join("");
 
-        return `
-          <section class="menu-card">
-            <div class="menu-card-header">
-              <h3 class="menu-card-title serif">${currentLang === "es" ? cat.titleEs : cat.titleEn}</h3>
-              <span class="menu-card-note">${currentLang === "es" ? cat.noteEs : cat.noteEn}</span>
+        const title = currentLang === "es" ? cat.titleEs : cat.titleEn;
+        const note = currentLang === "es" ? cat.noteEs : cat.noteEn;
+        return { cat, title, note, rows };
+      }).filter(Boolean);
+
+      const subBlock = p => `
+            <div class="menu-sub-header">
+              <h4 class="menu-sub-title">${p.title}</h4>
+              <span class="menu-card-note">${p.note}</span>
             </div>
-            ${rows}
+            <div class="dish-grid">${p.rows}</div>
+      `;
+
+      const markup = MENU_CATEGORIES.filter(c => !c.inside).map(main => {
+        const group = parts.filter(p => p.cat.id === main.id || p.cat.inside === main.id);
+        if (!group.length) return "";
+        const header = main.subs
+          ? `<h3 class="menu-card-title serif">${currentLang === "es" ? main.navEs : main.navEn}</h3>`
+          : `<h3 class="menu-card-title serif">${group[0].title}</h3>
+              <span class="menu-card-note">${group[0].note}</span>`;
+
+        return `
+          <section class="menu-card" id="sec-${main.id}">
+            <div class="menu-card-header">
+              ${header}
+            </div>
+            ${main.subs ? group.map(subBlock).join("") : `<div class="dish-grid">${group[0].rows}</div>`}
           </section>
         `;
       }).join("");
 
       container.innerHTML = markup || `<div class="detail-box" style="text-align:center; color:var(--text-secondary);">${t.emptyMenu}</div>`;
+      renderSectionNav();
       if (activeDishModal) {
         renderDishModalContent();
       }
     }
+
+    // Barra de secciones: botones que bajan la carta hasta cada parte
+    function renderSectionNav() {
+      const nav = document.getElementById("sectionNav");
+      const open = !document.getElementById("allergenPanelCard").classList.contains("collapsed");
+      const n = excludedAllergens.length;
+      const markup = MENU_CATEGORIES
+        .filter(cat => !cat.inside)
+        .map(cat => `<button type="button" data-sec="${cat.id}" onclick="goToSection('${cat.id}')" ${document.getElementById("sec-" + cat.id) ? "" : "disabled"}>${currentLang === "es" ? cat.navEs : cat.navEn}</button>`)
+        .join("") + `<button type="button" class="al-nav-btn ${open ? "open" : ""} ${n ? "has-filter" : ""}" aria-expanded="${open}" onclick="toggleAllergenPanel()">${I18N[currentLang].allergenPanelTitle}${n ? `<span class="al-nav-count">${n}</span>` : `<span class="al-nav-chevron" aria-hidden="true">${open ? "▲" : "▼"}</span>`}</button>`;
+      if (nav.dataset.markup !== markup) {
+        nav.dataset.markup = markup;
+        nav.innerHTML = markup;
+      }
+      updateActiveSection();
+    }
+
+    function menuHeaderHeight() {
+      return document.querySelector(".menu-sticky-header").offsetHeight;
+    }
+
+    function goToSection(catId) {
+      toggleAllergenPanel(false);
+      const sec = document.getElementById("sec-" + catId);
+      if (sec) window.scrollTo(0, sec.getBoundingClientRect().top + window.scrollY - menuHeaderHeight() - 8);
+    }
+
+    function updateActiveSection() {
+      if (!document.getElementById("menuView").classList.contains("active")) return;
+      const secs = [...document.querySelectorAll("#menuSections .menu-card")];
+      if (!secs.length) return;
+      const line = menuHeaderHeight() + 60;
+      const atBottom = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      const current = atBottom ? secs[secs.length - 1] : (secs.filter(s => s.getBoundingClientRect().top <= line).pop() || secs[0]);
+      const nav = document.getElementById("sectionNav");
+      nav.querySelectorAll("button[data-sec]").forEach(btn => {
+        const on = "sec-" + btn.dataset.sec === current.id;
+        btn.classList.toggle("active", on);
+      });
+    }
+
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
 
     function openDishModal(catId, itemId) {
       activeDishModal = { catId, itemId };
@@ -2732,7 +2852,7 @@
             class="add-price-pill"
             onclick="addDish('${cat.id}', '${it.id}', ${idx})"
           >
-            <span class="pill-size">${sizeLabel}</span>
+            ${it.prices.length > 1 ? `<span class="pill-size">${sizeLabel}</span>` : ""}
             <span class="pill-amount">${eur(p.amount)}</span>
           </button>
         `;
