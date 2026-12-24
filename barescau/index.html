@@ -926,11 +926,6 @@
       font-weight: 700;
     }
 
-    .menu-card-note {
-      font-size: 0.74rem;
-      color: var(--text-secondary);
-    }
-
     .dish-row {
       display: flex;
       justify-content: space-between;
@@ -1987,7 +1982,7 @@
       </div>
 
       <!-- Subpanel dinámico según modalidad (chips rápidos de mesa / hora / zona + campo de texto) -->
-      <div class="location-subpanel">
+      <div class="location-subpanel" id="locationSubpanel">
         <div class="quick-chips-row" id="quickLocationChips"></div>
         <input
           type="text"
@@ -2078,10 +2073,8 @@
         modePickup: "Para llevar",
         modeDelivery: "A domicilio",
         tableChips: ["Mesa 1", "Mesa 2", "Mesa 3", "Mesa 4", "Mesa 5"],
-        pickupChips: ["En 10 min", "En 15 min", "En 30 min", "A las 11:00"],
         deliveryChips: ["Centro Manacor", "Ronda Felanitx", "Zona Na Camel·la"],
         tablePlaceholder: "Número de mesa (ej. Mesa 4)",
-        pickupPlaceholder: "Hora aproximada de recogida (ej. A las 10:30...)",
         deliveryPlaceholder: "Dirección completa de entrega (calle, número, piso...)",
         minOrderWarn: "El reparto a domicilio de Variados tiene un pedido mínimo de 15,00 € (pedidos hasta las 11:00 h).",
         notesPlaceholder: "Observaciones (ej. pan tostado, sin cebolla...)",
@@ -2141,10 +2134,8 @@
         modePickup: "Takeaway",
         modeDelivery: "Delivery",
         tableChips: ["Table 1", "Table 2", "Table 3", "Table 4", "Table 5"],
-        pickupChips: ["In 10 min", "In 15 min", "In 30 min", "At 11:00"],
         deliveryChips: ["Manacor Center", "Ronda Felanitx", "Na Camel·la Area"],
         tablePlaceholder: "Table number (e.g. Table 4)",
-        pickupPlaceholder: "Approximate pickup time (e.g. At 10:30...)",
         deliveryPlaceholder: "Full delivery address (street, number, floor...)",
         minOrderWarn: "Home delivery for Variados requires a €15.00 minimum order (orders until 11:00 AM).",
         notesPlaceholder: "Notes (e.g. toasted bread, no onion...)",
@@ -2285,8 +2276,6 @@
         navEn: "Tapas",
         titleEs: "Variados",
         titleEn: "Traditional Mallorcan Tapas (Variados)",
-        noteEs: "Mediano o Grande · Domicilio Jue–Dom",
-        noteEn: "Medium or Large · Delivery Thu–Sun",
         items: [
           { id: "v1", image: "caminantes.jpg", nameEs: "Caminantes", nameEn: "Caminantes (Braised Trotters)", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 6.00 }] },
           { id: "v2", image: "lengua.jpg", nameEs: "Lengua", nameEn: "Braised Beef Tongue in Sauce", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
@@ -2307,8 +2296,6 @@
         navEn: "Pa amb oli",
         titleEs: "Pa amb Oli",
         titleEn: "Mallorcan Bread with Olive Oil & Tomato (Pa amb Oli)",
-        noteEs: "17 especialidades tradicionales",
-        noteEn: "17 traditional varieties",
         items: [
           { id: "p1", image: "pa-amb-oli-jamon.jpg", nameEs: "Pa amb Oli Jamón", nameEn: "Pa amb Oli · Cured Ham", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.00 }] },
           { id: "p2", image: "pa-amb-oli-queso.jpg", nameEs: "Pa amb Oli Queso", nameEn: "Pa amb Oli · Cheese", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.00 }] },
@@ -2335,8 +2322,6 @@
         navEn: "Sandwiches",
         titleEs: "Bocadillos y 1/2 Panecillos",
         titleEn: "Sandwiches & Half Rolls",
-        noteEs: "Panecillos enteros y medios",
-        noteEn: "Full & half freshly made rolls",
         items: [
           { id: "b1", image: "trampo.jpg", nameEs: "Trampó", nameEn: "Trampó (Mallorcan Tomato & Pepper Salad)", allergens: [], prices: [{ label: "Unidad", amount: 1.50 }] },
           { id: "b2", image: "panecillo-jamon.jpg", nameEs: "Panecillo tipo Jamón", nameEn: "Cured Ham Roll", allergens: ["gluten"], prices: [{ label: "Entero", amount: 3.00 }] },
@@ -2358,8 +2343,6 @@
         navEn: "Burgers",
         titleEs: "Hamburguesas",
         titleEn: "Burgers",
-        noteEs: "Terraza o para llevar",
-        noteEn: "Dine-in or takeaway",
         items: [
           { id: "h1", image: "hamburguesa.jpg", nameEs: "Hamburguesa", nameEn: "Classic Burger", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 2.50 }] },
           { id: "h2", image: "hamburguesa-queso.jpg", nameEs: "Hamburguesa Queso", nameEn: "Cheeseburger", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.00 }] },
@@ -2375,8 +2358,6 @@
         subs: true, // sección con apartados: su propio título y, dentro, el de las copas
         titleEs: "Cafés, Refrescos y Cervezas",
         titleEn: "Coffee, Soft Drinks & Beer",
-        noteEs: "Desde las 06:00 h",
-        noteEn: "Served from 6:00 AM",
         items: [
           { id: "d1", image: "cafe.jpg", nameEs: "Café", nameEn: "Espresso Coffee", allergens: [], prices: [{ label: "Unidad", amount: 1.00 }] },
           { id: "d2", image: "cafe-con-leche.jpg", nameEs: "Café con leche", nameEn: "White Coffee / Latte", allergens: ["lacteos"], prices: [{ label: "Unidad", amount: 1.30 }] },
@@ -2400,8 +2381,6 @@
         inside: "bebidas", // apartado dentro de Bebidas, sin botón propio
         titleEs: "Ponches, Copas y Combinados",
         titleEn: "Liqueurs, Spirits & Mixed Drinks",
-        noteEs: "Sobremesa y licores",
-        noteEn: "Digestifs & spirits",
         items: [
           { id: "c1", image: "ponche.jpg", nameEs: "Ponche tipo Terry", nameEn: "Terry-style Spanish Brandy Punch", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.60 }] },
           { id: "c2", image: "ponche.jpg", nameEs: "Ponche tipo Carlos", nameEn: "Carlos-style Brandy Punch", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.70 }] },
@@ -2693,14 +2672,12 @@
         }).join("");
 
         const title = currentLang === "es" ? cat.titleEs : cat.titleEn;
-        const note = currentLang === "es" ? cat.noteEs : cat.noteEn;
-        return { cat, title, note, rows };
+        return { cat, title, rows };
       }).filter(Boolean);
 
       const subBlock = p => `
             <div class="menu-sub-header">
               <h4 class="menu-sub-title">${p.title}</h4>
-              <span class="menu-card-note">${p.note}</span>
             </div>
             <div class="dish-grid">${p.rows}</div>
       `;
@@ -2710,8 +2687,7 @@
         if (!group.length) return "";
         const header = main.subs
           ? `<h3 class="menu-card-title serif">${currentLang === "es" ? main.navEs : main.navEn}</h3>`
-          : `<h3 class="menu-card-title serif">${group[0].title}</h3>
-              <span class="menu-card-note">${group[0].note}</span>`;
+          : `<h3 class="menu-card-title serif">${group[0].title}</h3>`;
 
         return `
           <section class="menu-card" id="sec-${main.id}">
@@ -2952,12 +2928,14 @@
       const input = document.getElementById("locationDetailInput");
       let chips = [];
 
+      // Para llevar no pide ningún dato: ni hora ni sitio
+      const subpanel = document.getElementById("locationSubpanel");
+      subpanel.style.display = deliveryMode === "pickup" ? "none" : "";
+      if (deliveryMode === "pickup") return;
+
       if (deliveryMode === "table") {
         chips = t.tableChips;
         input.placeholder = t.tablePlaceholder;
-      } else if (deliveryMode === "pickup") {
-        chips = t.pickupChips;
-        input.placeholder = t.pickupPlaceholder;
       } else {
         chips = t.deliveryChips;
         input.placeholder = t.deliveryPlaceholder;
@@ -3006,8 +2984,8 @@
       });
       text += `\n*Total estimado:* ${eur(sum)}`;
       text += `\n*Modalidad:* ${modeLabel}`;
-      if (locDetail) {
-        const detailTitle = deliveryMode === "table" ? "Mesa" : (deliveryMode === "pickup" ? "Recogida" : "Dirección");
+      if (locDetail && deliveryMode !== "pickup") {
+        const detailTitle = deliveryMode === "table" ? "Mesa" : "Dirección";
         text += `\n*${detailTitle}:* ${locDetail}`;
       }
       if (notes) text += `\n*Observaciones:* ${notes}`;
