@@ -1638,6 +1638,18 @@
     .sheet-total { display: flex; flex-direction: column; align-items: center; margin: 14px 0; line-height: 1.25; }
     /* En pantallas anchas, la cabecera de la carta usa la misma columna centrada que los platos */
     .menu-sticky-header { padding-left: max(14px, calc(50% - 260px)); padding-right: max(14px, calc(50% - 260px)); }
+
+    /* PASE DE FOTOS DE LA PORTADA. --photos-opacity: intensidad; --photos-h y --card-fade los calcula setHeroPhotosArea() */
+    .hero-photos { position: absolute; z-index: 1; top: 0; left: 50%; width: min(100%, 640px); height: var(--photos-h, 262px); transform: translateX(-50%); overflow: hidden; pointer-events: none; opacity: var(--photos-opacity, 0.44);
+      -webkit-mask-image: radial-gradient(ellipse 50% 54% at 50% 47%, #000 0, #000 26%, rgba(0,0,0,0.88) 38%, rgba(0,0,0,0.66) 52%, rgba(0,0,0,0.4) 66%, rgba(0,0,0,0.17) 80%, rgba(0,0,0,0.05) 91%, transparent 100%); mask-image: radial-gradient(ellipse 50% 54% at 50% 47%, #000 0, #000 26%, rgba(0,0,0,0.88) 38%, rgba(0,0,0,0.66) 52%, rgba(0,0,0,0.4) 66%, rgba(0,0,0,0.17) 80%, rgba(0,0,0,0.05) 91%, transparent 100%); }
+    /* Fondo negro detrás del pase, para que las fotos se fundan a negro por los cuatro lados */
+    .hero-gradient { background: linear-gradient(to bottom, #050506 0, #050506 52%, var(--bg-canvas) 100%); }
+    .hero-photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; opacity: 0; transition: opacity 2s ease-in-out; }
+    .hero-photos img.on { opacity: 1; }
+    .hero-content.gold-frame-card { background: linear-gradient(to bottom, rgba(14, 14, 19, 0.3) 0, rgba(14, 14, 19, 0.3) calc(var(--card-fade, 200px) - 90px), rgba(11, 11, 15, 0.96) var(--card-fade, 200px)); }
+    .hero-title { filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9)); }
+    .hero-tagline { color: #e6e2d8; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 0, 0, 0.8); }
+    @media (prefers-reduced-motion: reduce) { .hero-photos img { transition: none; } }
   </style>
 </head>
 <body>
@@ -1687,8 +1699,9 @@
 
     <!-- Portada Hero con marco dorado y esquinas ornamentadas -->
     <header class="hero">
-      <img class="hero-bg" id="heroBgImg" alt="Variados Bar Es Cau" />
       <div class="hero-gradient"></div>
+      <!-- Pase de fotos detrás de la cabecera, del borde superior al botón de la carta -->
+      <div class="hero-photos" id="heroPhotos" aria-hidden="true"></div>
 
       <div class="hero-content gold-frame-card">
 
@@ -2027,7 +2040,8 @@
       placeId: "ChIJaZ1rPglJlhIRVXGWaEU8epY",
       wifiSsid: "Bar_Es_Cau_Clientes",
       wifiPass: "escau2026",
-      heroImage: "variado-ensaladilla.jpg"
+      // Fotos del pase de la portada (las mismas de la carta)
+      heroPhotos: ["callos.jpg", "pa-amb-oli-jamon.jpg", "hamburguesa-completa.jpg", "trampo.jpg", "cafe-con-leche.jpg"],
     };
 
     const I18N = {
@@ -2482,6 +2496,7 @@
       renderMenu();
       renderLocationSubpanel();
       syncCartUI();
+      setHeroPhotosArea();
     }
 
     // Wi-Fi Clientes desplegable en su sitio
@@ -2993,10 +3008,56 @@
       window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
     }
 
+    // El pase de fotos llega justo hasta el botón de la carta, ocupe lo que ocupe el texto
+    function setHeroPhotosArea() {
+      const card = document.querySelector(".hero-content");
+      const btn = card.querySelector(".gold-cta");
+      if (!btn.offsetHeight) return;
+      let y = 0;
+      for (let el = btn; el && el !== card; el = el.offsetParent) y += el.offsetTop;
+      const hero = card.parentElement;
+      hero.style.setProperty("--card-fade", `${y}px`);
+      hero.style.setProperty("--photos-h", `${card.offsetTop + y}px`);
+    }
+
+    // Pase lento de fotos. Empieza cuando la página ya ha cargado y pide cada foto poco antes de mostrarla
+    function startHeroPhotos() {
+      const box = document.getElementById("heroPhotos");
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches || !!(navigator.connection && navigator.connection.saveData);
+      const imgs = [];
+      const load = i => {
+        if (!imgs[i]) {
+          imgs[i] = new Image();
+          imgs[i].alt = "";
+          imgs[i].src = CONFIG.heroPhotos[i];
+          box.appendChild(imgs[i]);
+        }
+        return imgs[i].decode().then(() => imgs[i]);
+      };
+      let current = 0;
+      let order = 0;
+      load(0).then(img => {
+        requestAnimationFrame(() => img.classList.add("on"));
+        if (still) return;
+        setInterval(() => {
+          if (document.hidden || document.getElementById("menuView").classList.contains("active")) return;
+          const next = (current + 1) % CONFIG.heroPhotos.length;
+          load(next).then(nextImg => {
+            // Fundido de foto con foto: la nueva aparece encima y la anterior no se quita hasta que la tapa, sin pasar por negro
+            const prevImg = imgs[current];
+            nextImg.style.zIndex = ++order;
+            requestAnimationFrame(() => nextImg.classList.add("on"));
+            setTimeout(() => prevImg.classList.remove("on"), 2200);
+            current = next;
+          }).catch(() => { current = next; });
+        }, 7000);
+      }).catch(() => {});
+    }
+
     // Inicialización
-    const heroImg = document.getElementById("heroBgImg");
-    heroImg.onerror = () => { heroImg.src = makeFallbackArt(CONFIG.name); };
-    heroImg.src = CONFIG.heroImage;
+    window.addEventListener("resize", setHeroPhotosArea);
+    if (document.readyState === "complete") startHeroPhotos();
+    else window.addEventListener("load", startHeroPhotos);
 
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(() => {});
     setLang("es");
