@@ -291,12 +291,6 @@
       transition: all 0.22s ease;
     }
 
-    .location-chip:hover {
-      background: rgba(212, 175, 55, 0.26);
-      transform: translateY(-1px);
-      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.22);
-    }
-
     /* Botonera principal apilada en vertical */
     .vertical-actions {
       display: flex;
@@ -903,41 +897,6 @@
       font-size: 0.85rem;
       line-height: 1;
       opacity: 0.9;
-    }
-
-    .editorial-notice {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(212, 82, 56, 0.09));
-      border: 1px solid var(--gold-border-strong);
-      border-radius: 18px;
-      padding: 12px 14px;
-      margin: 10px 0 14px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
-    }
-
-    .notice-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: rgba(212, 175, 55, 0.18);
-      border: 1px solid rgba(246, 220, 132, 0.42);
-      color: var(--gold-light);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .notice-body {
-      font-size: 0.81rem;
-      color: #eae6de;
-      line-height: 1.4;
-    }
-
-    .notice-body strong {
-      color: var(--gold-light);
     }
 
     /* Secciones de Carta por orden (tarjetas individuales con borde dorado sutil) */
@@ -1633,6 +1592,35 @@
       .dish-als { gap: 2px; }
       .dish-als .al-svg-badge { width: 18px; height: 18px; }
     }
+
+    /* PORTADA: reloj a la izquierda, selector de idioma a la derecha y texto de los botones centrado */
+    .navbar { justify-content: space-between; }
+    .local-clock { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 11px; border-radius: 999px; background: rgba(10, 10, 14, 0.86); border: 1px solid rgba(246, 220, 132, 0.22); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65); color: var(--gold-light); font-size: 1.1rem; font-weight: 700; line-height: 1; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+    .local-clock svg { flex-shrink: 0; }
+    .hero-content { padding: 28px 14px 18px; }
+    .hero-tagline { padding: 0 6px; }
+    .action-row-btn { display: grid; grid-template-columns: 34px 1fr 34px; gap: 5px; padding: 14px 11px; font-size: 1.06rem; text-align: center; }
+    .action-row-btn.gold-cta { font-size: 1.1rem; }
+    .action-icon { width: 34px; height: 34px; }
+    .action-left { display: contents; }
+    .action-left > [data-i18n] { line-height: 1.25; padding-top: 3px; }
+    body:has(#coverView:not(.hidden)):not(:has(.floating-cart.visible)) { padding-bottom: 24px; }
+    .section-label-row { justify-content: center; text-align: center; margin-top: 18px; }
+    .legal-link { display: block; margin: 6px auto 0; padding: 10px 16px; background: none; border: none; color: var(--text-secondary); font-family: inherit; font-size: 0.8rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .review-tile-btn { display: grid; grid-template-columns: 44px 1fr 44px; gap: 8px; padding: 14px; text-align: center; }
+    .review-tile-title { font-size: 1.06rem; }
+    .review-tile-hint { font-size: 0.84rem; }
+    .stars-row-gold { justify-content: center; }
+    #copyWifiBtn { font-size: 1.06rem; }
+    @media (max-width: 374px) {
+      .action-row-btn { gap: 3px; padding: 14px 9px; font-size: 1rem; }
+      .action-row-btn.gold-cta { font-size: 1.02rem; }
+    }
+    @media (max-width: 340px) {
+      .navbar { padding: 12px 12px; }
+      .local-clock { padding: 0 12px; }
+      .local-clock svg { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -1641,6 +1629,10 @@
   <div id="coverView">
     <!-- Barra superior flotante con selector ES ⇄ EN (banderas circulares + flechas + halo dorado) -->
     <nav class="navbar">
+      <div class="local-clock" role="timer" aria-live="off">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/></svg>
+        <span id="localClock">--:--</span>
+      </div>
       <div class="lang-switcher-video" role="group" aria-label="Selector de idioma">
         <button type="button" class="lang-capsule active" data-lang-btn="es" onclick="setLang('es')">
           <svg class="flag-circle-svg" viewBox="0 0 24 24" aria-hidden="true">
@@ -1689,10 +1681,10 @@
         <p class="hero-tagline" data-i18n="heroBio">
           Variados tradicionales, pa amb oli, trampó, bocadillos recién hechos y hamburguesas. Para disfrutar aquí, recoger o a domicilio.
         </p>
-        <a class="location-chip" href="https://maps.google.com/?q=Bar+Es+Cau+Ronda+Felanitx+65" target="_blank" rel="noopener">
+        <div class="location-chip">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <span data-i18n="heroMap">Ronda Felanitx, 65 · Cómo llegar</span>
-        </a>
+          <span data-i18n="heroMap">Ronda Felanitx, 65</span>
+        </div>
 
         <!-- Orden vertical obligatorio de los 4 botones principales -->
         <div class="vertical-actions">
@@ -1704,18 +1696,16 @@
               </span>
               <span data-i18n="btnOpenMenu">Ver Carta Digital y Pedir</span>
             </span>
-            <span class="action-arrow">→</span>
           </button>
 
           <!-- 2. Dejar Reseña en GOOGLE -->
-          <a class="action-row-btn" href="#seccion-resenas">
+          <a class="action-row-btn" href="https://search.google.com/local/writereview?placeid=ChIJaZ1rPglJlhIRVXGWaEU8epY" target="_blank" rel="noopener">
             <span class="action-left">
               <span class="action-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               </span>
               <span data-i18n="btnReviews">Dejar Reseña en <span class="google-word"><span class="g-b">G</span><span class="g-r">O</span><span class="g-y">O</span><span class="g-b">G</span><span class="g-g">L</span><span class="g-r">E</span></span></span>
             </span>
-            <span class="action-arrow">↓</span>
           </a>
 
           <!-- 3. Wi-Fi Clientes (con desplegable justo debajo en su sitio) -->
@@ -1726,7 +1716,6 @@
               </span>
               <span data-i18n="btnWifi">Wi-Fi Clientes</span>
             </span>
-            <span class="action-arrow">›</span>
           </button>
 
           <div class="wifi-inline-drawer" id="wifiInlineDrawer">
@@ -1753,7 +1742,6 @@
               </span>
               <span data-i18n="btnInstagram">Síguenos en Instagram</span>
             </span>
-            <span class="action-arrow">↗</span>
           </a>
         </div>
       </div>
@@ -1763,7 +1751,6 @@
       <!-- Galería de especialidades en cuadrícula completa (clic abre la Carta Digital) -->
       <div class="section-label-row">
         <h2 class="section-heading serif" data-i18n="galleryTitle">Nuestras Especialidades</h2>
-        <span class="section-sub" data-i18n="gallerySwipe">Toca para ver la carta →</span>
       </div>
       <div class="gallery-grid" id="galleryStrip"></div>
 
@@ -1809,26 +1796,11 @@
         </div>
       </section>
 
-      <!-- Horarios y Contacto (sin teléfono fijo) -->
-      <section class="details-grid">
-        <div class="detail-box">
-          <h3 class="serif" data-i18n="hoursTitle">Horario</h3>
-          <div class="detail-line"><span data-i18n="daysMonFri">Lunes a Viernes</span><strong>05:00 – 14:30 h</strong></div>
-          <div class="detail-line"><span data-i18n="daysSun">Domingos y Festivos</span><strong data-i18n="closedWord">Cerrado</strong></div>
-          <div class="detail-line"><span data-i18n="daysDelivery">Llevar y Domicilio</span><strong>08:30 – 14:30 h</strong></div>
-        </div>
-
-        <div class="detail-box">
-          <h3 class="serif" data-i18n="contactTitle">Contacto y Local</h3>
-          <div class="detail-line"><span data-i18n="lblAddress">Dirección</span><strong>Ronda Felanitx, 65</strong></div>
-          <div class="detail-line"><span data-i18n="lblMobile">WhatsApp / Móvil</span><strong><a href="tel:+34665075934" style="color:var(--text-primary); text-decoration:none;">665 075 934</a></strong></div>
-          <div class="detail-line"><span>Instagram</span><strong><a href="https://www.instagram.com/bar_es_cau/" target="_blank" rel="noopener" style="color:var(--gold-light); text-decoration:none;">@bar_es_cau</a></strong></div>
-        </div>
-      </section>
 
       <p class="footer-sign" data-i18n="footerSign">
         Bar Es Cau · Ronda Felanitx, 65 · Carta digital interactiva.
       </p>
+      <button type="button" class="legal-link" onclick="toggleLegal(true)" data-i18n="legalTitle">Aviso legal</button>
     </main>
   </div>
 
@@ -1894,16 +1866,6 @@
     <div class="allergen-backdrop" onclick="toggleAllergenPanel(false)"></div>
 
     <div class="main-wrap">
-      <!-- Aviso editorial Variados -->
-      <div class="editorial-notice">
-        <div class="notice-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 12h18"/><path d="M5 12a7 7 0 0 0 14 0"/><path d="M9 6c0-1 .5-2 1.5-2S12 5 12 6"/><path d="M14 6c0-1 .5-2 1.5-2S17 5 17 6"/>
-          </svg>
-        </div>
-        <div class="notice-body" id="variadosNoticeBox"></div>
-      </div>
-
       <!-- Listado continuo de la Carta por orden (sin buscador ni pestañas) -->
       <div id="menuSections"></div>
     </div>
@@ -1946,6 +1908,16 @@
   </div>
 
   <!-- Modal Resumen del Pedido con marco dorado, 3 modalidades con iconos SVG dorados y botón Ordenar por WhatsApp (00:11–00:12) -->
+  <div class="overlay" id="legalOverlay" onclick="if(event.target===this) toggleLegal(false)">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="legalHeading">
+      <div class="sheet-top">
+        <h3 class="serif" id="legalHeading" data-i18n="legalTitle" style="font-size:1.5rem; color:var(--gold-light);">Aviso legal</h3>
+        <button type="button" class="close-circle" onclick="toggleLegal(false)" aria-label="Cerrar">✕</button>
+      </div>
+      <p data-i18n="legalPending" style="color:var(--text-secondary);">Contenido pendiente.</p>
+    </div>
+  </div>
+
   <div class="overlay" id="cartOverlay" onclick="if(event.target===this) closeCartSheet()">
     <div class="sheet">
 
@@ -2051,7 +2023,7 @@
 
     const I18N = {
       es: {
-        heroMap: "Ronda Felanitx, 65 · Cómo llegar",
+        heroMap: "Ronda Felanitx, 65",
         heroBio: "Variados tradicionales, pa amb oli, trampó, bocadillos recién hechos y hamburguesas. Para disfrutar aquí, recoger o a domicilio.",
         btnOpenMenu: "Ver Carta Digital y Pedir",
         btnWifi: "Wi-Fi Clientes",
@@ -2062,7 +2034,6 @@
         btnInstagram: "Síguenos en Instagram",
         btnReviews: 'Dejar Reseña en <span class="google-word"><span class="g-b">G</span><span class="g-r">O</span><span class="g-y">O</span><span class="g-b">G</span><span class="g-g">L</span><span class="g-r">E</span></span>',
         galleryTitle: "Nuestras Especialidades",
-        gallerySwipe: "Toca para ver la carta →",
         reviewTitle: "Valoraciones y Sugerencias",
         reviewSubtitle: "Déjanos tu valoración en Google o envíanos una sugerencia directa por WhatsApp.",
         reviewGoogleCardTitle: "Reseñas en Google",
@@ -2078,9 +2049,10 @@
         contactTitle: "Contacto y Local",
         lblAddress: "Dirección",
         lblMobile: "WhatsApp / Móvil",
+        legalTitle: "Aviso legal",
+        legalPending: "Contenido pendiente.",
         footerSign: "Bar Es Cau · Ronda Felanitx, 65 · Carta digital interactiva.",
         backHome: "Volver",
-        variadosNoticeHtml: "<strong>Variados a domicilio (Jueves a Domingo):</strong> recogida de pedidos hasta las <strong>11:00 h</strong> y reparto hasta las <strong>14:30 h</strong>. Pedido mínimo <strong>15,00 €</strong>.",
         allergenPanelTitle: "Alérgenos",
         allergenHint: "Toca los que no puedes tomar",
         avoidPrefix: "Sin ",
@@ -2115,7 +2087,7 @@
         }
       },
       en: {
-        heroMap: "Ronda Felanitx, 65 · Directions",
+        heroMap: "Ronda Felanitx, 65",
         heroBio: "Traditional Mallorcan tapas (variados), pa amb oli, trampó, freshly made sandwiches & burgers. Dine-in, takeaway or delivery.",
         btnOpenMenu: "View Digital Menu & Order",
         btnWifi: "Guest Wi-Fi",
@@ -2126,7 +2098,6 @@
         btnInstagram: "Follow us on Instagram",
         btnReviews: 'Leave a Review on <span class="google-word"><span class="g-b">G</span><span class="g-r">O</span><span class="g-y">O</span><span class="g-b">G</span><span class="g-g">L</span><span class="g-r">E</span></span>',
         galleryTitle: "Our Specialties",
-        gallerySwipe: "Tap to view menu →",
         reviewTitle: "Reviews & Suggestions",
         reviewSubtitle: "Leave us a review on Google or send a direct suggestion via WhatsApp.",
         reviewGoogleCardTitle: "Google Reviews",
@@ -2142,9 +2113,10 @@
         contactTitle: "Contact & Location",
         lblAddress: "Address",
         lblMobile: "WhatsApp / Mobile",
+        legalTitle: "Legal notice",
+        legalPending: "Content pending.",
         footerSign: "Bar Es Cau · Ronda Felanitx, 65 · Interactive digital menu.",
         backHome: "Back",
-        variadosNoticeHtml: "<strong>Home delivery for Variados (Thu–Sun):</strong> orders taken until <strong>11:00 AM</strong>, delivered until <strong>2:30 PM</strong>. Minimum order <strong>€15.00</strong>.",
         allergenPanelTitle: "Allergens",
         allergenHint: "Tap the ones you can't have",
         avoidPrefix: "No ",
@@ -2291,9 +2263,7 @@
       { es: "Frito de Sepia Mallorquín", en: "Mallorcan Cuttlefish Frito", url: "frito-sepia.jpg" },
       { es: "Variado de Albóndigas e Hígado", en: "Meatballs & Liver Variado", url: "variado-albondigas-higado.jpg" },
       { es: "Pa amb Oli de Pinchos con Trampó", en: "Pa amb Oli with Marinated Skewers & Trampó", url: "pa-amb-oli-pinchos.jpg" },
-      { es: "Bocadillo de Anchoas y Tomate", en: "Anchovy & Tomato Sandwich", url: "bocadillo-anchoas.jpg" },
-      { es: "Pa amb Oli de Atún y Trampó", en: "Tuna & Trampó Pa amb Oli", url: "pa-amb-oli-atun.jpg" },
-      { es: "Hígado en Salsa Casero", en: "Homemade Liver in Sauce", url: "variado-higado.jpg" }
+      { es: "Pa amb Oli de Atún y Trampó", en: "Tuna & Trampó Pa amb Oli", url: "pa-amb-oli-atun.jpg" }
     ];
 
     const MENU_CATEGORIES = [
@@ -2477,6 +2447,18 @@
     });
 
     // Cambio de idioma ES / EN
+    // Reloj de la portada: hora local del bar (Mallorca), sea cual sea la zona horaria del móvil
+    const clockFormat = new Intl.DateTimeFormat("es-ES", { timeZone: "Europe/Madrid", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+    function paintLocalClock() {
+      document.getElementById("localClock").textContent = clockFormat.format(new Date());
+    }
+    paintLocalClock();
+    setInterval(paintLocalClock, 1000);
+
+    function toggleLegal(open) {
+      document.getElementById("legalOverlay").classList.toggle("open", open);
+    }
+
     function setLang(lang) {
       currentLang = lang;
       document.documentElement.lang = lang;
@@ -2502,7 +2484,6 @@
         reviewLinkEl.href = "https://search.google.com/local/writereview?placeid=" + encodeURIComponent(CONFIG.placeId);
       }
 
-      document.getElementById("variadosNoticeBox").innerHTML = t.variadosNoticeHtml;
       document.getElementById("orderExtraNotes").placeholder = t.notesPlaceholder;
 
       renderGallery();
