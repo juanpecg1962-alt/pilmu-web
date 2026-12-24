@@ -1640,16 +1640,14 @@
     .menu-sticky-header { padding-left: max(14px, calc(50% - 260px)); padding-right: max(14px, calc(50% - 260px)); }
 
     /* PASE DE FOTOS DE LA PORTADA. --photos-opacity: intensidad; --photos-h y --card-fade los calcula setHeroPhotosArea() */
-    .hero-photos { position: absolute; z-index: 1; top: 0; left: 50%; width: min(100%, 640px); height: var(--photos-h, 262px); transform: translateX(-50%); overflow: hidden; pointer-events: none; opacity: var(--photos-opacity, 0.44);
+    .hero-photos { position: absolute; z-index: 1; top: 0; left: 50%; width: min(100%, 640px); height: var(--photos-h, 262px); transform: translateX(-50%); overflow: hidden; pointer-events: none; opacity: var(--photos-opacity, 0.6);
       -webkit-mask-image: radial-gradient(ellipse 50% 54% at 50% 47%, #000 0, #000 26%, rgba(0,0,0,0.88) 38%, rgba(0,0,0,0.66) 52%, rgba(0,0,0,0.4) 66%, rgba(0,0,0,0.17) 80%, rgba(0,0,0,0.05) 91%, transparent 100%); mask-image: radial-gradient(ellipse 50% 54% at 50% 47%, #000 0, #000 26%, rgba(0,0,0,0.88) 38%, rgba(0,0,0,0.66) 52%, rgba(0,0,0,0.4) 66%, rgba(0,0,0,0.17) 80%, rgba(0,0,0,0.05) 91%, transparent 100%); }
     /* Fondo negro detrás del pase, para que las fotos se fundan a negro por los cuatro lados */
     .hero-gradient { background: linear-gradient(to bottom, #050506 0, #050506 52%, var(--bg-canvas) 100%); }
-    .hero-photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; opacity: 0; transition: opacity 2s ease-in-out; }
-    .hero-photos img.on { opacity: 1; }
+    .hero-photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; opacity: 0; will-change: opacity; }
     .hero-content.gold-frame-card { background: linear-gradient(to bottom, rgba(14, 14, 19, 0.3) 0, rgba(14, 14, 19, 0.3) calc(var(--card-fade, 200px) - 90px), rgba(11, 11, 15, 0.96) var(--card-fade, 200px)); }
     .hero-title { filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9)); }
     .hero-tagline { color: #e6e2d8; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 0, 0, 0.8); }
-    @media (prefers-reduced-motion: reduce) { .hero-photos img { transition: none; } }
   </style>
 </head>
 <body>
@@ -2040,8 +2038,14 @@
       placeId: "ChIJaZ1rPglJlhIRVXGWaEU8epY",
       wifiSsid: "Bar_Es_Cau_Clientes",
       wifiPass: "escau2026",
-      // Fotos del pase de la portada (las mismas de la carta)
-      heroPhotos: ["callos.jpg", "pa-amb-oli-jamon.jpg", "hamburguesa-completa.jpg", "trampo.jpg", "cafe-con-leche.jpg"],
+      // Fotos del pase de la portada (las mismas de la carta). light: corrige la luz para que todas se vean igual de claras
+      heroPhotos: [
+        { src: "callos.jpg", light: 1.28 },
+        { src: "pa-amb-oli-jamon.jpg", light: 0.92 },
+        { src: "hamburguesa-completa.jpg", light: 1 },
+        { src: "trampo.jpg", light: 0.84 },
+        { src: "cafe-con-leche.jpg", light: 0.9 }
+      ],
     };
 
     const I18N = {
@@ -3020,38 +3024,52 @@
       hero.style.setProperty("--photos-h", `${card.offsetTop + y}px`);
     }
 
-    // Pase lento de fotos. Empieza cuando la página ya ha cargado y pide cada foto poco antes de mostrarla
-    function startHeroPhotos() {
+    // Pase lento de fotos. Empieza cuando la página ya ha cargado y prepara cada foto mientras se ve la anterior.
+    // Fundido de foto con foto: la nueva aparece encima y la anterior no se quita hasta que está tapada, sin pasar por negro.
+    // Cada fundido fija su principio y su final (de 0 a 1), así todos son iguales: el primero, los siguientes y el de la última a la primera
+    async function startHeroPhotos() {
+      const FADE = 2200, STILL = 5000;
       const box = document.getElementById("heroPhotos");
-      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches || !!(navigator.connection && navigator.connection.saveData);
+      const fixed = window.matchMedia("(prefers-reduced-motion: reduce)").matches || !!(navigator.connection && navigator.connection.saveData);
+      const wait = ms => new Promise(done => setTimeout(done, ms));
       const imgs = [];
-      const load = i => {
+
+      // Foto cargada, descodificada y ya colocada (transparente); null si no se puede cargar
+      const prepare = async i => {
         if (!imgs[i]) {
-          imgs[i] = new Image();
-          imgs[i].alt = "";
-          imgs[i].src = CONFIG.heroPhotos[i];
-          box.appendChild(imgs[i]);
+          const img = new Image();
+          img.alt = "";
+          img.src = CONFIG.heroPhotos[i].src;
+          img.style.filter = `brightness(${CONFIG.heroPhotos[i].light})`;
+          try { await img.decode(); } catch (e) { return null; }
+          box.appendChild(img);
+          imgs[i] = img;
         }
-        return imgs[i].decode().then(() => imgs[i]);
+        try { await imgs[i].decode(); } catch (e) {}
+        return imgs[i];
       };
-      let current = 0;
+
       let order = 0;
-      load(0).then(img => {
-        requestAnimationFrame(() => img.classList.add("on"));
-        if (still) return;
-        setInterval(() => {
-          if (document.hidden || document.getElementById("menuView").classList.contains("active")) return;
-          const next = (current + 1) % CONFIG.heroPhotos.length;
-          load(next).then(nextImg => {
-            // Fundido de foto con foto: la nueva aparece encima y la anterior no se quita hasta que la tapa, sin pasar por negro
-            const prevImg = imgs[current];
-            nextImg.style.zIndex = ++order;
-            requestAnimationFrame(() => nextImg.classList.add("on"));
-            setTimeout(() => prevImg.classList.remove("on"), 2200);
-            current = next;
-          }).catch(() => { current = next; });
-        }, 7000);
-      }).catch(() => {});
+      const fadeIn = async img => {
+        img.style.zIndex = ++order; // la nueva, siempre encima
+        const fade = img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: FADE, easing: "ease-in-out", fill: "both" });
+        await fade.finished;
+        img.style.opacity = 1;
+        fade.cancel();
+      };
+
+      let current = await prepare(0);
+      if (current) await fadeIn(current);
+      if (fixed) return;
+
+      for (let i = 1; ; i = (i + 1) % CONFIG.heroPhotos.length) {
+        const [next] = await Promise.all([prepare(i), wait(STILL)]);
+        while (document.hidden || document.getElementById("menuView").classList.contains("active")) await wait(500);
+        if (!next || next === current) continue;
+        await fadeIn(next);
+        if (current) current.style.opacity = 0;
+        current = next;
+      }
     }
 
     // Inicialización
