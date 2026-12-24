@@ -1621,6 +1621,28 @@
       .local-clock { padding: 0 12px; }
       .local-clock svg { display: none; }
     }
+
+    /* TODOS LOS TEXTOS CENTRADOS (salvo los campos para escribir y las líneas del pedido) */
+    .photo-caption, .wifi-inline-field, .dish-meta, #dishModalDesc, .alert-min, #legalOverlay .sheet { text-align: center; }
+    .hero-tagline, .photo-caption, .dish-title, .menu-card-title, .sheet-top h2, .allergen-panel-top, .review-card-sub { text-wrap: balance; }
+    .menu-card-header, .menu-sub-header { flex-direction: column; align-items: center; text-align: center; gap: 3px; }
+    .dish-title-line, .dish-als, .dish-modal-allergens, .quick-chips-row, .active-allergen-tags { justify-content: center; }
+    .dish-foot { justify-content: center; }
+    .dish-row .dish-als { flex: 1 0 100%; }
+    .dish-row.one-price:not(.has-qty) .dish-als { min-height: 20px; }
+    .dish-row.one-price .add-price-pill { min-width: 96px; }
+    .sheet-top, .allergen-panel-top { display: grid; grid-template-columns: 34px minmax(0, 1fr) 34px; gap: 8px; text-align: center; }
+    .sheet-top > :first-child, .allergen-panel-top > :first-child { grid-column: 2; }
+    .dish-modal-actions { flex-direction: column; justify-content: center; }
+    .allergen-circles-grid { display: flex; flex-wrap: wrap; justify-content: center; }
+    .allergen-circles-grid > * { flex: 0 0 calc(25% - 3px); min-width: 0; }
+    .mode-row-card { display: grid; grid-template-columns: 34px 1fr 34px; gap: 8px; text-align: center; }
+    .mode-row-left { display: contents; }
+    .mode-status-badge { justify-self: end; }
+    .floating-cart-summary { flex: 1; justify-content: center; }
+    .sheet-total { display: flex; flex-direction: column; align-items: center; margin: 14px 0; line-height: 1.25; }
+    /* En pantallas anchas, la cabecera de la carta usa la misma columna centrada que los platos */
+    .menu-sticky-header { padding-left: max(14px, calc(50% - 260px)); padding-right: max(14px, calc(50% - 260px)); }
   </style>
 </head>
 <body>
@@ -1946,7 +1968,7 @@
             </span>
             <span data-i18n="modePickup">Para llevar</span>
           </span>
-          <span class="mode-status-badge" id="badgeModePickup">›</span>
+          <span class="mode-status-badge" id="badgeModePickup"></span>
         </button>
 
         <!-- A domicilio -->
@@ -1960,7 +1982,7 @@
             </span>
             <span data-i18n="modeDelivery">A domicilio</span>
           </span>
-          <span class="mode-status-badge" id="badgeModeDelivery">›</span>
+          <span class="mode-status-badge" id="badgeModeDelivery"></span>
         </button>
       </div>
 
@@ -1971,7 +1993,7 @@
           type="text"
           id="locationDetailInput"
           class="notes-input"
-          placeholder="Número de mesa o ubicación (ej. Mesa 4, Terraza...)"
+          placeholder="Número de mesa (ej. Mesa 4)"
         />
       </div>
 
@@ -1989,7 +2011,7 @@
         placeholder="Observaciones (ej. pan tostado, sin cebolla...)"
       />
 
-      <div style="display:flex; justify-content:space-between; align-items:center; margin:14px 0 14px;">
+      <div class="sheet-total">
         <span style="color:var(--text-secondary);" data-i18n="estTotal">Total estimado</span>
         <strong class="serif" style="font-size:1.85rem; color:var(--gold-light);" id="sheetTotal">0,00 €</strong>
       </div>
@@ -1998,7 +2020,7 @@
         <svg width="21" height="21" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
           <path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.54 1.74 6.52L3 29l6.67-1.75A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.7c-2.02 0-4-.54-5.73-1.57l-.41-.24-3.96 1.04 1.06-3.86-.27-.43A10.66 10.66 0 0 1 5.3 16C5.3 10.1 10.1 5.3 16 5.3S26.7 10.1 26.7 16 21.9 26.7 16 26.7zm5.85-7.98c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.26-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.15-.15.32-.38.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.21 0-.56.08-.86.4-.3.32-1.13 1.1-1.13 2.69s1.16 3.12 1.32 3.34c.16.21 2.28 3.48 5.53 4.88.77.33 1.38.53 1.85.68.78.25 1.48.21 2.04.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.3-.21-.62-.37z"/>
         </svg>
-        <span data-i18n="sendWaOrder">Ordenar por WhatsApp</span>
+        <span data-i18n="sendWaOrder">Pedir por WhatsApp</span>
       </button>
     </div>
   </div>
@@ -2055,10 +2077,10 @@
         modeTable: "En mesa",
         modePickup: "Para llevar",
         modeDelivery: "A domicilio",
-        tableChips: ["Mesa 1", "Mesa 2", "Mesa 3", "Mesa 4", "Mesa 5", "Terraza", "Barra"],
+        tableChips: ["Mesa 1", "Mesa 2", "Mesa 3", "Mesa 4", "Mesa 5"],
         pickupChips: ["En 10 min", "En 15 min", "En 30 min", "A las 11:00"],
         deliveryChips: ["Centro Manacor", "Ronda Felanitx", "Zona Na Camel·la"],
-        tablePlaceholder: "Número de mesa o ubicación (ej. Mesa 4, Terraza...)",
+        tablePlaceholder: "Número de mesa (ej. Mesa 4)",
         pickupPlaceholder: "Hora aproximada de recogida (ej. A las 10:30...)",
         deliveryPlaceholder: "Dirección completa de entrega (calle, número, piso...)",
         minOrderWarn: "El reparto a domicilio de Variados tiene un pedido mínimo de 15,00 € (pedidos hasta las 11:00 h).",
@@ -2066,7 +2088,7 @@
         modalAddHint: "Añadir al pedido:",
         zoomPhotoHint: "Ver foto en grande",
         estTotal: "Total estimado",
-        sendWaOrder: "Ordenar por WhatsApp",
+        sendWaOrder: "Pedir por WhatsApp",
         sizes: {
           "Mediano": "Mediano",
           "Grande": "Grande",
@@ -2118,10 +2140,10 @@
         modeTable: "At the table",
         modePickup: "Takeaway",
         modeDelivery: "Delivery",
-        tableChips: ["Table 1", "Table 2", "Table 3", "Table 4", "Table 5", "Terrace", "Bar"],
+        tableChips: ["Table 1", "Table 2", "Table 3", "Table 4", "Table 5"],
         pickupChips: ["In 10 min", "In 15 min", "In 30 min", "At 11:00"],
         deliveryChips: ["Manacor Center", "Ronda Felanitx", "Na Camel·la Area"],
-        tablePlaceholder: "Table number or spot (e.g. Table 4, Terrace...)",
+        tablePlaceholder: "Table number (e.g. Table 4)",
         pickupPlaceholder: "Approximate pickup time (e.g. At 10:30...)",
         deliveryPlaceholder: "Full delivery address (street, number, floor...)",
         minOrderWarn: "Home delivery for Variados requires a €15.00 minimum order (orders until 11:00 AM).",
@@ -2891,7 +2913,7 @@
           <div class="cart-row">
             <div>
               <strong>${displayTitle}</strong>
-              <div style="font-size:0.76rem; color:var(--text-secondary);">${displaySize} · ${eur(c.price)}</div>
+              <div style="font-size:0.76rem; color:var(--text-secondary);">${c.sizeEs !== "Unidad" ? displaySize + " · " : ""}${eur(c.price)}</div>
             </div>
             <div class="qty-box">
               <button type="button" class="step-sq-btn" onclick="stepQty('${c.key}', -1)">−</button>
@@ -2917,7 +2939,7 @@
       modes.forEach(m => {
         const active = m.id === mode;
         document.getElementById(m.btn).classList.toggle("selected", active);
-        document.getElementById(m.badge).textContent = active ? "✓" : "›";
+        document.getElementById(m.badge).textContent = active ? "✓" : "";
       });
       document.getElementById("locationDetailInput").value = "";
       renderLocationSubpanel();
@@ -2974,7 +2996,7 @@
       const notes = document.getElementById("orderExtraNotes").value.trim();
 
       let modeLabel = "En mesa (local)";
-      if (deliveryMode === "pickup") modeLabel = "Para llevar / recoger en barra";
+      if (deliveryMode === "pickup") modeLabel = "Para llevar";
       if (deliveryMode === "delivery") modeLabel = "Reparto a domicilio";
 
       let text = `Hola *${CONFIG.name}*, me gustaría hacer este pedido:\n\n`;
@@ -2985,7 +3007,7 @@
       text += `\n*Total estimado:* ${eur(sum)}`;
       text += `\n*Modalidad:* ${modeLabel}`;
       if (locDetail) {
-        const detailTitle = deliveryMode === "table" ? "Mesa / Ubicación" : (deliveryMode === "pickup" ? "Recogida" : "Dirección");
+        const detailTitle = deliveryMode === "table" ? "Mesa" : (deliveryMode === "pickup" ? "Recogida" : "Dirección");
         text += `\n*${detailTitle}:* ${locDetail}`;
       }
       if (notes) text += `\n*Observaciones:* ${notes}`;
