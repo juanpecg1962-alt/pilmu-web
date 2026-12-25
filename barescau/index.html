@@ -1647,6 +1647,69 @@
     .hero-photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; opacity: 0; will-change: opacity; }
     .hero-content.gold-frame-card { background: linear-gradient(to bottom, rgba(14, 14, 19, 0.3) 0, rgba(14, 14, 19, 0.3) calc(var(--card-fade, 200px) - 90px), rgba(11, 11, 15, 0.96) var(--card-fade, 200px)); }
     .hero-title { filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9)); }
+    /* RESERVAS, aviso de cerrado y vaciar pedido */
+    .closed-note { display: none; margin: 0 auto 14px; padding: 11px 14px; max-width: 520px; border: 1px solid var(--gold-border-strong); border-radius: 14px; background: #1c1a13; color: var(--gold-light); font-size: 0.9rem; font-weight: 600; line-height: 1.35; text-align: center; text-wrap: balance; }
+    .is-closed .closed-note { display: block; }
+    .is-closed #sendOrderBtn { display: none; }
+    #cartOverlay .closed-note { margin-bottom: 0; }
+    .sheet-text-btn { display: block; margin: 12px auto 0; padding: 10px 16px; background: none; border: none; color: var(--text-secondary); font-family: inherit; font-size: 0.86rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    #bookingOverlay .sheet { text-align: center; }
+    .booking-field { display: block; margin-bottom: 14px; }
+    .booking-label { display: block; margin-bottom: 6px; font-size: 0.86rem; font-weight: 600; color: var(--text-secondary); }
+    .booking-select { width: 100%; min-height: 48px; padding: 10px 30px; border: 1px solid rgba(246, 220, 132, 0.34); border-radius: 12px; color: var(--text-primary); font-family: inherit; font-size: 1rem; font-weight: 600; text-align: center; text-align-last: center; cursor: pointer; appearance: none; -webkit-appearance: none;
+      background: var(--bg-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23f6dc84' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") no-repeat right 11px center; }
+    @media (max-width: 374px) { .booking-select { font-size: 0.9rem; } }
+    .booking-select:focus { outline: none; border-color: var(--gold-light); }
+    .booking-select.missing { border-color: var(--terracotta); }
+    .booking-select option { background: #17171f; color: #faf7f0; }
+    .booking-missing { display: none; margin-top: 6px; color: #ffbeb0; font-size: 0.84rem; }
+    .booking-select.missing + .booking-missing { display: block; }
+    .booking-people { display: flex; align-items: center; justify-content: center; gap: 18px; }
+    .booking-people .step-sq-btn { width: 48px; height: 44px; }
+    .booking-people output { min-width: 34px; font-size: 1.3rem; font-weight: 800; }
+    .booking-hint { margin: 2px 0 14px; color: var(--text-secondary); font-size: 0.86rem; line-height: 1.4; text-wrap: balance; }
+    /* ABIERTO/CERRADO, camarero y cuenta, más pedidos, agotado, ¿algo más?, menú del día y eventos */
+    .lang-switcher-video { gap: 5px; padding: 4px 5px; }
+    .lang-capsule { gap: 5px; padding: 5px 8px 5px 5px; }
+    @media (max-width: 374px) { .lang-switcher-video { gap: 3px; } .lang-capsule { padding: 5px 6px 5px 5px; gap: 4px; font-size: 0.7rem; } .flag-circle-svg { width: 15px; height: 15px; } .menu-sticky-header .back-home-btn { padding-left: 9px; padding-right: 9px; } }
+    .open-status { display: inline-flex; align-items: center; justify-content: center; gap: 7px; margin: 0 auto 8px; font-size: 0.84rem; font-weight: 700; line-height: 1.3; color: #a6efbf; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95); }
+    .open-status::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--whatsapp); }
+    .is-closed .open-status { color: #ffbeb0; }
+    .is-closed .open-status::before { background: #e0563a; }
+    .service-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .service-row[hidden], .is-closed .service-row { display: none; }
+    .service-btn { min-height: 50px; padding: 8px 9px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--gold-border-strong); border-radius: 14px; background: #1c1a13; color: var(--gold-light); font-family: inherit; font-size: 0.86rem; font-weight: 700; line-height: 1.15; text-align: center; text-wrap: balance; cursor: pointer; }
+    .service-btn svg { flex: none; }
+    #serviceOverlay .sheet, #moreOverlay .sheet { text-align: center; }
+    .choice-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .choice-chips button { min-height: 42px; padding: 7px 14px; border: 1px solid rgba(246, 220, 132, 0.34); border-radius: 999px; background: var(--bg-surface); color: var(--text-primary); font-family: inherit; font-size: 0.9rem; font-weight: 600; line-height: 1.2; cursor: pointer; }
+    .choice-chips button[aria-pressed="true"] { border-color: var(--gold-light); background: rgba(212, 175, 55, 0.24); color: var(--gold-light); }
+    .choice-missing { display: none; margin-top: 7px; color: #ffbeb0; font-size: 0.84rem; }
+    .missing > .choice-missing { display: block; }
+    .top-badge { position: absolute; top: 6px; left: 6px; padding: 4px 8px; border-radius: 999px; background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #17130a; font-size: 0.66rem; font-weight: 800; line-height: 1.1; pointer-events: none; }
+    .dish-row.sold-out { border-color: rgba(255, 255, 255, 0.2); }
+    .dish-row.sold-out .dish-thumb-btn img { filter: grayscale(1) brightness(0.62); }
+    .dish-row.sold-out .dish-title, .dish-row.sold-out .dish-als { opacity: 0.6; }
+    .sold-out-tag { display: flex; align-items: center; justify-content: center; min-height: 34px; padding: 4px 14px; border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 10px; color: #cfcac0; font-size: 0.86rem; font-weight: 700; }
+    .dish-row:not(.one-price) .sold-out-tag { flex: 1; }
+    .more-row { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 11px; padding: 9px 0; border-bottom: 1px solid var(--border-subtle); text-align: left; }
+    .more-row img { width: 56px; height: 56px; border-radius: 11px; object-fit: cover; display: block; }
+    .more-row strong { display: block; line-height: 1.25; overflow-wrap: anywhere; }
+    .more-row small { color: var(--text-secondary); font-size: 0.8rem; }
+    .more-row .step-sq-btn { width: 36px; height: 36px; }
+    #moreOverlay .cta-full { margin-top: 18px; }
+    .event-card { width: 100%; display: block; margin: 0 0 14px; padding: 14px 16px; border: 1px solid var(--gold-border-strong); border-radius: 18px; background: linear-gradient(135deg, #2c2614, #15130d); color: var(--text-primary); font-family: inherit; font-size: 0.88rem; line-height: 1.4; text-align: center; cursor: pointer; }
+    .event-card strong { display: block; color: var(--gold-light); font-size: 1.04rem; text-wrap: balance; }
+    .event-card u { display: block; margin-top: 4px; color: var(--gold-light); font-weight: 700; text-underline-offset: 3px; }
+    .daily-card { padding: 20px 16px 18px; text-align: center; }
+    .daily-card:empty { display: none; }
+    .daily-card h2 { font-size: 1.6rem; line-height: 1.15; color: var(--gold-light); }
+    .daily-price { font-size: 1.35rem; font-weight: 800; margin-top: 2px; }
+    .daily-course { margin-top: 15px; }
+    .daily-course h3 { margin-bottom: 7px; font-size: 0.86rem; font-weight: 700; color: var(--gold-light); }
+    .daily-course .choice-chips button { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 3px 7px; }
+    .daily-course .al-svg-badge { width: 19px; height: 19px; }
+    .daily-note { margin: 14px 0; color: var(--text-secondary); font-size: 0.86rem; }
     .hero-tagline { color: #e6e2d8; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 0, 0, 0.8); }
   </style>
 </head>
@@ -1672,13 +1735,6 @@
           <span>ES</span>
         </button>
 
-        <span class="lang-swap-icon" aria-hidden="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M7 10l-4-4 4-4"/><path d="M3 6h18"/>
-            <path d="M17 14l4 4-4 4"/><path d="M21 18H3"/>
-          </svg>
-        </span>
-
         <button type="button" class="lang-capsule" data-lang-btn="en" onclick="setLang('en')">
           <svg class="flag-circle-svg" viewBox="0 0 24 24" aria-hidden="true">
             <clipPath id="clipEnCover"><circle cx="12" cy="12" r="12"/></clipPath>
@@ -1692,6 +1748,18 @@
           </svg>
           <span>EN</span>
         </button>
+
+        <button type="button" class="lang-capsule" data-lang-btn="de" onclick="setLang('de')">
+          <svg class="flag-circle-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <clipPath id="clipDeCover"><circle cx="12" cy="12" r="12"/></clipPath>
+            <g clip-path="url(#clipDeCover)">
+              <rect width="24" height="8" fill="#1a1a1a"/>
+              <rect y="8" width="24" height="8" fill="#DD0000"/>
+              <rect y="16" width="24" height="8" fill="#FFCE00"/>
+            </g>
+          </svg>
+          <span>DE</span>
+        </button>
       </div>
     </nav>
 
@@ -1704,6 +1772,7 @@
       <div class="hero-content gold-frame-card">
 
         <h1 class="hero-title serif">Bar Es Cau</h1>
+        <div class="open-status" id="openStatus" role="status"></div>
         <p class="hero-tagline" data-i18n="heroBio">
           Variados tradicionales, pa amb oli, trampó, bocadillos recién hechos y hamburguesas. Para disfrutar aquí, recoger o a domicilio.
         </p>
@@ -1717,6 +1786,28 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
               </span>
               <span data-i18n="btnOpenMenu">Ver Carta y Pedir</span>
+            </span>
+          </button>
+
+          <!-- Camarero y cuenta: solo desde la placa de la mesa y con el restaurante abierto -->
+          <div class="service-row" id="serviceRow">
+            <button type="button" class="service-btn" onclick="openService('waiter')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18"/><path d="M5 18a7 7 0 0 1 14 0"/><path d="M12 11V8"/><path d="M10 8h4"/></svg>
+              <span data-i18n="callWaiter">Llamar al camarero</span>
+            </button>
+            <button type="button" class="service-btn" onclick="openService('bill')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v18l2.300-1.500L9.700 21l2.300-1.500 2.300 1.500 2.400-1.500L19 21V3z"/><path d="M9 8h6"/><path d="M9 12h6"/></svg>
+              <span data-i18n="askBill">Pedir la cuenta</span>
+            </button>
+          </div>
+
+          <!-- Reservar mesa -->
+          <button type="button" class="action-row-btn" onclick="openBooking()">
+            <span class="action-left">
+              <span class="action-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 10h18"/><path d="M8 2.5v4"/><path d="M16 2.5v4"/><path d="M9 15.500l2.200 2.200 4-4"/></svg>
+              </span>
+              <span data-i18n="btnBooking">Reservar Mesa</span>
             </span>
           </button>
 
@@ -1770,6 +1861,10 @@
     </header>
 
     <main class="main-wrap">
+      <!-- Eventos y menú del día (se rellenan desde CONFIG; vacíos, no ocupan sitio) -->
+      <div id="eventCards"></div>
+      <section class="gold-frame-card daily-card" id="dailyCard"></section>
+
       <!-- Galería de especialidades en cuadrícula completa (clic abre la Carta Digital) -->
       <div class="section-label-row">
         <h2 class="section-heading serif" data-i18n="galleryTitle">Nuestras Especialidades</h2>
@@ -1847,13 +1942,6 @@
           <span>ES</span>
         </button>
 
-        <span class="lang-swap-icon" aria-hidden="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M7 10l-4-4 4-4"/><path d="M3 6h18"/>
-            <path d="M17 14l4 4-4 4"/><path d="M21 18H3"/>
-          </svg>
-        </span>
-
         <button type="button" class="lang-capsule" data-lang-btn="en" onclick="setLang('en')">
           <svg class="flag-circle-svg" viewBox="0 0 24 24" aria-hidden="true">
             <clipPath id="clipEnMenu"><circle cx="12" cy="12" r="12"/></clipPath>
@@ -1866,6 +1954,18 @@
             </g>
           </svg>
           <span>EN</span>
+        </button>
+
+        <button type="button" class="lang-capsule" data-lang-btn="de" onclick="setLang('de')">
+          <svg class="flag-circle-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <clipPath id="clipDeMenu"><circle cx="12" cy="12" r="12"/></clipPath>
+            <g clip-path="url(#clipDeMenu)">
+              <rect width="24" height="8" fill="#1a1a1a"/>
+              <rect y="8" width="24" height="8" fill="#DD0000"/>
+              <rect y="16" width="24" height="8" fill="#FFCE00"/>
+            </g>
+          </svg>
+          <span>DE</span>
         </button>
       </div>
 
@@ -1886,6 +1986,7 @@
     <div class="allergen-backdrop" onclick="toggleAllergenPanel(false)"></div>
 
     <div class="main-wrap">
+      <p class="closed-note" role="status"></p>
       <!-- Listado continuo de la Carta por orden (sin buscador ni pestañas) -->
       <div id="menuSections"></div>
     </div>
@@ -1935,6 +2036,40 @@
         <button type="button" class="close-circle" onclick="toggleLegal(false)" aria-label="Cerrar">✕</button>
       </div>
       <p data-i18n="legalPending" style="color:var(--text-secondary);">Contenido pendiente.</p>
+    </div>
+  </div>
+
+  <!-- Reserva de mesa: día, hora y personas; se envía escrita por WhatsApp -->
+  <div class="overlay" id="bookingOverlay" onclick="if(event.target===this) closeBooking()">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bookingHeading">
+      <div class="sheet-top">
+        <h2 class="serif" id="bookingHeading" data-i18n="btnBooking" style="font-size:1.72rem; color:var(--gold-light);">Reservar Mesa</h2>
+        <button type="button" class="close-circle" onclick="closeBooking()" aria-label="Cerrar">✕</button>
+      </div>
+      <label class="booking-field">
+        <span class="booking-label" data-i18n="bookingDay">Día</span>
+        <select id="bookingDay" class="booking-select" onchange="renderBookingTimes()"></select>
+      </label>
+      <label class="booking-field">
+        <span class="booking-label" data-i18n="bookingTime">Hora</span>
+        <select id="bookingTime" class="booking-select" onchange="this.classList.remove('missing')"></select>
+        <span class="booking-missing" data-i18n="bookingMissing">Falta elegir la hora</span>
+      </label>
+      <div class="booking-field">
+        <span class="booking-label" data-i18n="bookingPeople">Personas</span>
+        <div class="booking-people">
+          <button type="button" class="step-sq-btn" aria-label="Restar" onclick="stepPeople(-1)">−</button>
+          <output id="bookingPeople">2</output>
+          <button type="button" class="step-sq-btn" aria-label="Sumar" onclick="stepPeople(1)">+</button>
+        </div>
+      </div>
+      <p class="booking-hint" data-i18n="bookingHint">Te confirmaremos la reserva por WhatsApp.</p>
+      <button type="button" class="cta-full cta-whatsapp" onclick="sendBooking()">
+        <svg width="21" height="21" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+          <path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.54 1.74 6.52L3 29l6.67-1.75A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.7c-2.02 0-4-.54-5.73-1.57l-.41-.24-3.96 1.04 1.06-3.86-.27-.43A10.66 10.66 0 0 1 5.3 16C5.3 10.1 10.1 5.3 16 5.3S26.7 10.1 26.7 16 21.9 26.7 16 26.7zm5.85-7.98c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.26-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.15-.15.32-.38.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.21 0-.56.08-.86.4-.3.32-1.13 1.1-1.13 2.69s1.16 3.12 1.32 3.34c.16.21 2.28 3.48 5.53 4.88.77.33 1.38.53 1.85.68.78.25 1.48.21 2.04.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.3-.21-.62-.37z"/>
+        </svg>
+        <span data-i18n="bookingSend">Reservar por WhatsApp</span>
+      </button>
     </div>
   </div>
 
@@ -2022,7 +2157,48 @@
         <strong class="serif" style="font-size:1.85rem; color:var(--gold-light);" id="sheetTotal">0,00 €</strong>
       </div>
 
-      <button type="button" class="cta-full cta-whatsapp" onclick="checkoutWhatsapp()">
+      <p class="closed-note" role="status"></p>
+      <button type="button" class="cta-full cta-whatsapp" id="sendOrderBtn" onclick="checkoutWhatsapp(false)">
+        <svg width="21" height="21" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+          <path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.54 1.74 6.52L3 29l6.67-1.75A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.7c-2.02 0-4-.54-5.73-1.57l-.41-.24-3.96 1.04 1.06-3.86-.27-.43A10.66 10.66 0 0 1 5.3 16C5.3 10.1 10.1 5.3 16 5.3S26.7 10.1 26.7 16 21.9 26.7 16 26.7zm5.85-7.98c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.26-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.15-.15.32-.38.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.21 0-.56.08-.86.4-.3.32-1.13 1.1-1.13 2.69s1.16 3.12 1.32 3.34c.16.21 2.28 3.48 5.53 4.88.77.33 1.38.53 1.85.68.78.25 1.48.21 2.04.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.3-.21-.62-.37z"/>
+        </svg>
+        <span data-i18n="sendWaOrder">Pedir por WhatsApp</span>
+      </button>
+      <button type="button" class="sheet-text-btn" id="emptyCartBtn" onclick="emptyCart()">Vaciar pedido</button>
+    </div>
+  </div>
+
+  <!-- Llamar al camarero / Pedir la cuenta -->
+  <div class="overlay" id="serviceOverlay" onclick="if(event.target===this) closeSheet('serviceOverlay')">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="serviceHeading">
+      <div class="sheet-top">
+        <h2 class="serif" id="serviceHeading" style="font-size:1.6rem; line-height:1.15; color:var(--gold-light);"></h2>
+        <button type="button" class="close-circle" onclick="closeSheet('serviceOverlay')" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="booking-field" id="serviceField">
+        <span class="booking-label" data-i18n="yourTable">¿En qué mesa estás?</span>
+        <div class="choice-chips" id="serviceTables"></div>
+        <span class="choice-missing" data-i18n="pickTable">Falta elegir la mesa</span>
+      </div>
+      <button type="button" class="cta-full cta-whatsapp" onclick="sendService()">
+        <svg width="21" height="21" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+          <path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.54 1.74 6.52L3 29l6.67-1.75A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.7c-2.02 0-4-.54-5.73-1.57l-.41-.24-3.96 1.04 1.06-3.86-.27-.43A10.66 10.66 0 0 1 5.3 16C5.3 10.1 10.1 5.3 16 5.3S26.7 10.1 26.7 16 21.9 26.7 16 26.7zm5.85-7.98c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.26-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.15-.15.32-.38.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.21 0-.56.08-.86.4-.3.32-1.13 1.1-1.13 2.69s1.16 3.12 1.32 3.34c.16.21 2.28 3.48 5.53 4.88.77.33 1.38.53 1.85.68.78.25 1.48.21 2.04.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.3-.21-.62-.37z"/>
+        </svg>
+        <span data-i18n="sendCall">Avisar por WhatsApp</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ¿Algo más? Aparece una sola vez, antes de enviar el pedido -->
+  <div class="overlay" id="moreOverlay" onclick="if(event.target===this) closeSheet('moreOverlay')">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="moreHeading">
+      <div class="sheet-top">
+        <h2 class="serif" id="moreHeading" data-i18n="moreTitle" style="font-size:1.72rem; color:var(--gold-light);">¿Algo más?</h2>
+        <button type="button" class="close-circle" onclick="closeSheet('moreOverlay')" aria-label="Cerrar">✕</button>
+      </div>
+      <p class="booking-label" id="moreQuestion"></p>
+      <div id="moreRows"></div>
+      <button type="button" class="cta-full cta-whatsapp" onclick="checkoutWhatsapp(true)">
         <svg width="21" height="21" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
           <path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.54 1.74 6.52L3 29l6.67-1.75A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.7c-2.02 0-4-.54-5.73-1.57l-.41-.24-3.96 1.04 1.06-3.86-.27-.43A10.66 10.66 0 0 1 5.3 16C5.3 10.1 10.1 5.3 16 5.3S26.7 10.1 26.7 16 21.9 26.7 16 26.7zm5.85-7.98c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.26-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.15-.15.32-.38.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.21 0-.56.08-.86.4-.3.32-1.13 1.1-1.13 2.69s1.16 3.12 1.32 3.34c.16.21 2.28 3.48 5.53 4.88.77.33 1.38.53 1.85.68.78.25 1.48.21 2.04.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.3-.21-.62-.37z"/>
         </svg>
@@ -2038,6 +2214,40 @@
       placeId: "ChIJaZ1rPglJlhIRVXGWaEU8epY",
       wifiSsid: "Bar_Es_Cau_Clientes",
       wifiPass: "escau2026",
+      // Clave del enlace de las placas (NFC y QR): pilmu.com/barescau/?m=7k4p. Sin ella no se puede pedir en mesa.
+      // Vacía (""): se puede pedir en mesa también desde el enlace público
+      tableKey: "7k4p",
+      // Horario, de domingo a sábado. Cada día, sus turnos; [] = cerrado. Ejemplo con dos turnos: [["13:00", "16:00"], ["20:00", "23:30"]]
+      hours: [[], [["05:00", "14:30"]], [["05:00", "14:30"]], [["05:00", "14:30"]], [["05:00", "14:30"]], [["05:00", "14:30"]], [["05:00", "14:30"]]],
+      // Festivos y vacaciones: ["2027-01-01", "2027-01-06"]
+      closedDates: [],
+      // Reservas: días que se ofrecen, minutos entre horas, minutos de antelación, última hora antes de cerrar y máximo de personas
+      booking: { days: 30, every: 30, ahead: 60, beforeClose: 30, maxPeople: 12 },
+      // Los platos se nombran por su id de la carta (v1, p11, h4...)
+      topDishes: ["v5", "p11", "h4"], // llevan la marca "Más pedido"
+      soldOut: ["v8"], // agotados hoy: se ven en gris y no se pueden pedir
+      suggestDrinks: ["d5", "d11", "d8"], // "¿Algo más?" si el pedido no lleva bebida
+      suggestFood: ["p11", "h4", "h5"], // "¿Algo más?" si solo lleva bebidas
+      // Menú del día. null = no hay. Cada plato es un id de la carta o uno propio con sus nombres y alérgenos
+      dailyMenu: {
+        price: 12.50,
+        note: { es: "Pan y bebida incluidos", en: "Bread and drink included", de: "Brot und Getränk inklusive" },
+        courses: [
+          { es: "Primero", en: "Starter", de: "Vorspeise", options: ["b1", "v5", "v3"] },
+          { es: "Segundo", en: "Main course", de: "Hauptgericht", options: ["v9", "v10", "v7"] },
+          { es: "Postre", en: "Dessert", de: "Nachspeise", options: [
+            { es: "Flan", en: "Crème caramel", de: "Karamellpudding", allergens: ["huevo", "lacteos"] },
+            { es: "Fruta del tiempo", en: "Seasonal fruit", de: "Obst der Saison", allergens: [] },
+            "d1"
+          ] }
+        ]
+      },
+      // Eventos: con weekday (0 domingo ... 6 sábado) se repite cada semana; con date: "2027-01-05" sale hasta que pasa. [] = ninguno
+      events: [
+        { weekday: 6, time: "12:00", es: "Vermut con música en directo", en: "Vermouth with live music", de: "Wermut mit Livemusik" }
+      ],
+      // Solo en la demo: ?h=abierto o ?h=cerrado enseñan la web abierta o cerrada a cualquier hora. En un cliente real, false
+      allowHoursTest: true,
       // Fotos del pase de la portada (las mismas de la carta). light: corrige la luz para que todas se vean igual de claras
       heroPhotos: [
         { src: "callos.jpg", light: 1.28 },
@@ -2052,6 +2262,40 @@
       es: {
         heroBio: "Variados tradicionales, pa amb oli, trampó, bocadillos recién hechos y hamburguesas. Para disfrutar aquí, recoger o a domicilio.",
         btnOpenMenu: "Ver Carta y Pedir",
+        openNow: "Abierto ahora",
+        closesAt: "Cerramos a las {time}",
+        closedNow: "Cerrado ahora",
+        opensAt: "Abrimos {day} a las {time}",
+        callWaiter: "Llamar al camarero",
+        askBill: "Pedir la cuenta",
+        yourTable: "¿En qué mesa estás?",
+        pickTable: "Falta elegir la mesa",
+        sendCall: "Avisar por WhatsApp",
+        topDish: "Más pedido",
+        soldOut: "Agotado",
+        moreTitle: "¿Algo más?",
+        moreDrink: "¿Te apetece algo de beber?",
+        moreFood: "¿Te apetece algo de comer?",
+        dailyTitle: "Menú del Día",
+        dailyAdd: "Añadir al pedido",
+        dailyMissing: "Falta elegir",
+        eventBook: "Reservar",
+        eventAt: "{day}, a las {time}",
+        btnBooking: "Reservar Mesa",
+        bookingDay: "Día",
+        bookingTime: "Hora",
+        bookingPeople: "Personas",
+        bookingPickTime: "Elige la hora",
+        bookingMissing: "Falta elegir la hora",
+        bookingHint: "Te confirmaremos la reserva por WhatsApp.",
+        bookingSend: "Reservar por WhatsApp",
+        closedNote: "Ahora estamos cerrados. Podrás pedir {day} a las {time}.",
+        closedNoteShort: "Ahora estamos cerrados.",
+        today: "hoy",
+        tomorrow: "mañana",
+        onDay: "el {day}",
+        emptyCart: "Vaciar pedido",
+        newOrder: "Empezar un pedido nuevo",
         btnWifi: "Wi-Fi Clientes",
         wifiNetLabel: "Red Wi-Fi",
         wifiPassLabel: "Contraseña",
@@ -2113,6 +2357,40 @@
       en: {
         heroBio: "Traditional Mallorcan tapas (variados), pa amb oli, trampó, freshly made sandwiches & burgers. Dine-in, takeaway or delivery.",
         btnOpenMenu: "View Menu & Order",
+        openNow: "Open now",
+        closesAt: "We close at {time}",
+        closedNow: "Closed now",
+        opensAt: "We open {day} at {time}",
+        callWaiter: "Call the waiter",
+        askBill: "Ask for the bill",
+        yourTable: "Which table are you at?",
+        pickTable: "Please choose your table",
+        sendCall: "Notify via WhatsApp",
+        topDish: "Popular",
+        soldOut: "Sold out",
+        moreTitle: "Anything else?",
+        moreDrink: "Would you like something to drink?",
+        moreFood: "Would you like something to eat?",
+        dailyTitle: "Menu of the Day",
+        dailyAdd: "Add to order",
+        dailyMissing: "Please choose",
+        eventBook: "Book",
+        eventAt: "{day}, at {time}",
+        btnBooking: "Book a Table",
+        bookingDay: "Day",
+        bookingTime: "Time",
+        bookingPeople: "People",
+        bookingPickTime: "Choose a time",
+        bookingMissing: "Please choose a time",
+        bookingHint: "We'll confirm your booking on WhatsApp.",
+        bookingSend: "Book via WhatsApp",
+        closedNote: "We're closed right now. You can order {day} at {time}.",
+        closedNoteShort: "We're closed right now.",
+        today: "today",
+        tomorrow: "tomorrow",
+        onDay: "on {day}",
+        emptyCart: "Clear order",
+        newOrder: "Start a new order",
         btnWifi: "Guest Wi-Fi",
         wifiNetLabel: "Wi-Fi Network",
         wifiPassLabel: "Password",
@@ -2170,6 +2448,92 @@
           "Ración": "Portion",
           "Copa": "Glass"
         }
+      },
+      de: {
+        heroBio: "Traditionelle mallorquinische Variados, Pa amb Oli, Trampó, frische Brötchen und Burger. Zum Hieressen, Mitnehmen oder Liefern.",
+        btnOpenMenu: "Speisekarte und Bestellen",
+        openNow: "Jetzt geöffnet",
+        closesAt: "Bis {time} Uhr",
+        closedNow: "Jetzt geschlossen",
+        opensAt: "Wir öffnen {day} um {time} Uhr",
+        callWaiter: "Kellner rufen",
+        askBill: "Rechnung bitte",
+        yourTable: "An welchem Tisch sitzen Sie?",
+        pickTable: "Bitte den Tisch wählen",
+        sendCall: "Per WhatsApp melden",
+        topDish: "Beliebt",
+        soldOut: "Ausverkauft",
+        moreTitle: "Noch etwas?",
+        moreDrink: "Möchten Sie etwas trinken?",
+        moreFood: "Möchten Sie etwas essen?",
+        dailyTitle: "Tagesmenü",
+        dailyAdd: "Zur Bestellung hinzufügen",
+        dailyMissing: "Bitte wählen",
+        eventBook: "Reservieren",
+        eventAt: "{day}, um {time} Uhr",
+        btnBooking: "Tisch reservieren",
+        bookingDay: "Tag",
+        bookingTime: "Uhrzeit",
+        bookingPeople: "Personen",
+        bookingPickTime: "Uhrzeit wählen",
+        bookingMissing: "Bitte eine Uhrzeit wählen",
+        bookingHint: "Wir bestätigen Ihre Reservierung per WhatsApp.",
+        bookingSend: "Per WhatsApp reservieren",
+        closedNote: "Wir haben gerade geschlossen. Bestellen können Sie {day} um {time} Uhr.",
+        closedNoteShort: "Wir haben gerade geschlossen.",
+        today: "heute",
+        tomorrow: "morgen",
+        onDay: "am {day}",
+        emptyCart: "Bestellung leeren",
+        newOrder: "Neue Bestellung beginnen",
+        btnWifi: "WLAN für Gäste",
+        wifiNetLabel: "WLAN-Netz",
+        wifiPassLabel: "Passwort",
+        wifiCopyBtn: "Passwort kopieren",
+        wifiCopiedBtn: "✓ Passwort kopiert!",
+        btnInstagram: "Unser Instagram",
+        btnReviews: 'Bewerten auf <span class="google-word"><span class="g-b">G</span><span class="g-r">O</span><span class="g-y">O</span><span class="g-b">G</span><span class="g-g">L</span><span class="g-r">E</span></span>',
+        galleryTitle: "Unsere Spezialitäten",
+        reviewTitle: "Bewertungen und Vorschläge",
+        reviewSubtitle: "Bewerten Sie uns auf Google oder schicken Sie uns einen Vorschlag per WhatsApp.",
+        reviewGoogleCardTitle: "Google-Bewertungen",
+        reviewSuggestionCardTitle: "Private Vorschläge",
+        reviewSuggestionCardHint: "Schreiben Sie uns direkt per WhatsApp",
+        suggestionWaText: "Hallo *Bar Es Cau*, ich schreibe Ihnen über die digitale Speisekarte und habe einen Vorschlag:\n\n",
+        legalTitle: "Impressum",
+        legalPending: "Inhalt folgt.",
+        footerSign: "Bar Es Cau · Ronda Felanitx, 65 · Interaktive digitale Speisekarte.",
+        backHome: "Zurück",
+        allergenPanelTitle: "Allergene",
+        allergenHint: "Tippen Sie an, was Sie nicht vertragen",
+        avoidPrefix: "Ohne ",
+        emptyMenu: "Mit den gewählten Allergenfiltern gibt es keine passenden Gerichte.",
+        productSingular: "1 Artikel",
+        productPlural: "{n} Artikel",
+        orderPillBtn: "Bestellung",
+        cartTitle: "Ihre Bestellung",
+        modeTable: "Am Tisch",
+        modePickup: "Zum Mitnehmen",
+        modeDelivery: "Lieferung",
+        tableChips: ["Tisch 1", "Tisch 2", "Tisch 3", "Tisch 4", "Tisch 5"],
+        deliveryChips: ["Manacor Zentrum", "Ronda Felanitx", "Gegend Na Camel·la"],
+        tablePlaceholder: "Tischnummer (z. B. Tisch 4)",
+        deliveryPlaceholder: "Vollständige Lieferadresse (Straße, Nr., Stock...)",
+        minOrderWarn: "Für die Lieferung von Variados gilt ein Mindestbestellwert von 15,00 € (Bestellungen bis 11:00 Uhr).",
+        notesPlaceholder: "Anmerkungen (z. B. Brot getoastet, ohne Zwiebeln...)",
+        modalAddHint: "Zur Bestellung hinzufügen:",
+        zoomPhotoHint: "Foto vergrößern",
+        estTotal: "Voraussichtliche Summe",
+        sendWaOrder: "Per WhatsApp bestellen",
+        sizes: {
+          "Mediano": "Mittel",
+          "Grande": "Groß",
+          "Unidad": "Stück",
+          "Entero": "Ganz",
+          "Medio": "Halb",
+          "Ración": "Portion",
+          "Copa": "Glas"
+        }
       }
     };
 
@@ -2179,84 +2543,98 @@
         id: "gluten",
         es: "Gluten",
         en: "Gluten",
+        de: "Gluten",
         svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V5"/><path d="M12 7c-2.5 0-4-1.5-4-3.5 2 0 4 1.2 4 3.5z"/><path d="M12 7c2.5 0 4-1.5 4-3.5-2 0-4 1.2-4 3.5z"/><path d="M12 11.5c-2.5 0-4-1.5-4-3.5 2 0 4 1.2 4 3.5z"/><path d="M12 11.5c2.5 0 4-1.5 4-3.5-2 0-4 1.2-4 3.5z"/><path d="M12 16c-2.5 0-4-1.5-4-3.5 2 0 4 1.2 4 3.5z"/><path d="M12 16c2.5 0 4-1.5 4-3.5-2 0-4 1.2-4 3.5z"/></svg>`
       },
       {
         id: "lacteos",
         es: "Lácteos",
         en: "Dairy",
+        de: "Milch",
         svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v3l-2.5 3.5A2 2 0 0 0 7 10.7V19a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-8.3a2 2 0 0 0-.5-1.2L14 6V3"/><path d="M7 14h10"/></svg>`
       },
       {
         id: "huevo",
         es: "Huevo",
         en: "Egg",
+        de: "Eier",
         svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3C8.2 3 5.5 9.2 5.5 14a6.5 6.5 0 0 0 13 0c0-4.8-2.7-11-6.5-11z"/></svg>`
       },
       {
         id: "pescado",
         es: "Pescado",
         en: "Fish",
+        de: "Fisch",
         svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12c3.5-4.5 9.5-4.5 13.5 0-4 4.5-10 4.5-13.5 0z"/><path d="M6.5 12L3 9v6l3.5-3z"/><circle cx="15.5" cy="11.5" r="0.8" fill="currentColor"/></svg>`
       },
       {
         id: "moluscos",
         es: "Moluscos",
         en: "Molluscs",
+        de: "Weichtiere",
         svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a5 5 0 0 0-5 5c0 2 1 3.5 2 4.5V19"/><path d="M12 4a5 5 0 0 1 5 5c0 2-1 3.5-2 4.5V19"/><path d="M7 15c-1.5 1-2 2.5-1.5 4"/><path d="M17 15c1.5 1 2 2.5 1.5 4"/><path d="M12 13v7"/></svg>`
       },
       {
         id: "sulfitos",
         es: "Sulfitos",
         en: "Sulphites",
+        de: "Sulfite",
         svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l1 6a5 5 0 0 1-10 0l1-6z"/><path d="M12 14v7"/><path d="M8 21h8"/><path d="M7.3 8h9.4"/></svg>`
       },
       {
         id: "crustaceos",
         es: "Crustáceos",
         en: "Crustaceans",
+        de: "Krebstiere",
         svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="14" rx="6" ry="4"/><path d="M6 12 3 8M18 12l3-4M7 17l-2 3M12 18v3M17 17l2 3M10 10V8M14 10V8"/></svg>`
       },
       {
         id: "cacahuetes",
         es: "Cacahuetes",
         en: "Peanuts",
+        de: "Erdnüsse",
         svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(45 12 12)"><path d="M12 2.5a4 4 0 0 0-4 4c0 1.8 1 2.8 1.5 3.5.4.6.5 1.3.5 2s-.1 1.4-.5 2C9 14.8 8 15.8 8 17.5a4 4 0 0 0 8 0c0-1.700-1-2.700-1.500-3.500-.4-.6-.5-1.300-.5-2s.1-1.400.5-2C15 9.300 16 8.300 16 6.500a4 4 0 0 0-4-4z"/></g></svg>`
       },
       {
         id: "soja",
         es: "Soja",
         en: "Soy",
+        de: "Soja",
         svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 10 10 5 19 5c0 9-5 14-14 14z"/><circle cx="9.500" cy="14.500" r="1.300"/><circle cx="12.500" cy="11.500" r="1.300"/><circle cx="15.500" cy="8.500" r="1.300"/></svg>`
       },
       {
         id: "frutos-cascara",
         es: "Frutos de cáscara",
         en: "Tree nuts",
+        de: "Schalenfrüchte",
         svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c4.500 0 8 3 8 7s-3.500 8-8 8-8-4-8-8 3.500-7 8-7z"/><path d="M12 5v15M12 5c0-1.500.800-2.500 2.500-3"/><path d="M8 9c1 2 1 5 0 8M16 9c-1 2-1 5 0 8"/></svg>`
       },
       {
         id: "apio",
         es: "Apio",
         en: "Celery",
+        de: "Sellerie",
         svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9M8 21c-1-5-1-9 1-13M16 21c1-5 1-9-1-13"/><path d="M12 9C10 8 9 6 9 4c2 0 3 2 3 5zM12 9c2-1 3-3 3-5-2 0-3 2-3 5z"/></svg>`
       },
       {
         id: "mostaza",
         es: "Mostaza",
         en: "Mustard",
+        de: "Senf",
         svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4v3l1.500 2v11a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2V8L10 6V3z"/><path d="M8.500 12h7M8.500 16h7"/></svg>`
       },
       {
         id: "sesamo",
         es: "Sésamo",
         en: "Sesame",
+        de: "Sesam",
         svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="8" cy="9" rx="2.500" ry="4" transform="rotate(-35 8 9)"/><ellipse cx="16" cy="9" rx="2.500" ry="4" transform="rotate(35 16 9)"/><ellipse cx="12" cy="17" rx="2.500" ry="4"/></svg>`
       },
       {
         id: "altramuces",
         es: "Altramuces",
         en: "Lupin",
+        de: "Lupinen",
         svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3"/><path d="M12 8C9.500 8 8 6.500 8 5c2 0 4 1 4 3zM12 8c2.500 0 4-1.500 4-3-2 0-4 1-4 3zM12 14c-2.500 0-4-1.500-4-3 2 0 4 1 4 3zM12 14c2.500 0 4-1.500 4-3-2 0-4 1-4 3zM12 20c-2.500 0-4-1.500-4-3 2 0 4 1 4 3zM12 20c2.500 0 4-1.500 4-3-2 0-4 1-4 3z"/></svg>`
       }
     ];
@@ -2279,12 +2657,12 @@
     }
 
     const GALLERY_ITEMS = [
-      { es: "Variado Completo con Ensaladilla", en: "Complete Variado with Russian Salad", url: "variado-ensaladilla.jpg" },
-      { es: "Pa amb Oli de Lomo, Queso y Trampó", en: "Pa amb Oli with Pork Loin, Cheese & Trampó", url: "pa-amb-oli-lomo-queso.jpg" },
-      { es: "Frito de Sepia Mallorquín", en: "Mallorcan Cuttlefish Frito", url: "frito-sepia.jpg" },
-      { es: "Variado de Albóndigas e Hígado", en: "Meatballs & Liver Variado", url: "variado-albondigas-higado.jpg" },
-      { es: "Pa amb Oli de Pinchos con Trampó", en: "Pa amb Oli with Marinated Skewers & Trampó", url: "pa-amb-oli-pinchos.jpg" },
-      { es: "Pa amb Oli de Atún y Trampó", en: "Tuna & Trampó Pa amb Oli", url: "pa-amb-oli-atun.jpg" }
+      { es: "Variado Completo con Ensaladilla", en: "Complete Variado with Russian Salad", de: "Variado mit russischem Salat", url: "variado-ensaladilla.jpg" },
+      { es: "Pa amb Oli de Lomo, Queso y Trampó", en: "Pa amb Oli with Pork Loin, Cheese & Trampó", de: "Pa amb Oli mit Schweinelende, Käse und Trampó", url: "pa-amb-oli-lomo-queso.jpg" },
+      { es: "Frito de Sepia Mallorquín", en: "Mallorcan Cuttlefish Frito", de: "Mallorquinische Sepia-Pfanne", url: "frito-sepia.jpg" },
+      { es: "Variado de Albóndigas e Hígado", en: "Meatballs & Liver Variado", de: "Variado mit Fleischbällchen und Leber", url: "variado-albondigas-higado.jpg" },
+      { es: "Pa amb Oli de Pinchos con Trampó", en: "Pa amb Oli with Marinated Skewers & Trampó", de: "Pa amb Oli mit Fleischspießen und Trampó", url: "pa-amb-oli-pinchos.jpg" },
+      { es: "Pa amb Oli de Atún y Trampó", en: "Tuna & Trampó Pa amb Oli", de: "Pa amb Oli mit Thunfisch und Trampó", url: "pa-amb-oli-atun.jpg" }
     ];
 
     const MENU_CATEGORIES = [
@@ -2292,106 +2670,116 @@
         id: "variados",
         navEs: "Variados",
         navEn: "Tapas",
+        navDe: "Variados",
         titleEs: "Variados",
         titleEn: "Traditional Mallorcan Tapas (Variados)",
+        titleDe: "Variados (mallorquinische Tapas)",
         items: [
-          { id: "v1", image: "caminantes.jpg", nameEs: "Caminantes", nameEn: "Caminantes (Braised Trotters)", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 6.00 }] },
-          { id: "v2", image: "lengua.jpg", nameEs: "Lengua", nameEn: "Braised Beef Tongue in Sauce", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
-          { id: "v3", image: "callos.jpg", nameEs: "Callos", nameEn: "Traditional Spanish Tripe Stew", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
-          { id: "v4", image: "freixura.jpg", nameEs: "Freixura", nameEn: "Mallorcan Lamb Offal Fry", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
-          { id: "v5", image: "frito-matanzas.jpg", nameEs: "Frito Matanzas", nameEn: "Traditional Mallorcan Pork Fry", allergens: [], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
-          { id: "v6", image: "variado-higado.jpg", nameEs: "Hígado", nameEn: "Pan-Seared Liver with Garlic & Parsley", allergens: [], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
-          { id: "v7", image: "variado-albondigas-higado.jpg", nameEs: "Albóndigas", nameEn: "Homemade Meatballs in Sauce", allergens: ["gluten", "huevo"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
-          { id: "v8", image: "frito-sepia.jpg", nameEs: "Sepia en salsa", nameEn: "Cuttlefish in Rich Sauce", allergens: ["moluscos", "sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
-          { id: "v9", image: "costilla-horno.jpg", nameEs: "Costilla al horno", nameEn: "Slow-Roasted Pork Ribs", allergens: [], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
-          { id: "v10", image: "variado-ensaladilla.jpg", nameEs: "Lomo en salsa con champiñones", nameEn: "Pork Loin in Mushroom Sauce", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
-          { id: "v11", image: "costilla-salsa.jpg", nameEs: "Costilla con salsa", nameEn: "Pork Ribs in Savory Sauce", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 2.50 }, { label: "Grande", amount: 5.00 }] }
+          { id: "v1", image: "caminantes.jpg", nameEs: "Caminantes", nameEn: "Caminantes (Braised Trotters)", nameDe: "Caminantes (geschmorte Schweinefüße)", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 6.00 }] },
+          { id: "v2", image: "lengua.jpg", nameEs: "Lengua", nameEn: "Braised Beef Tongue in Sauce", nameDe: "Rinderzunge in Sauce", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
+          { id: "v3", image: "callos.jpg", nameEs: "Callos", nameEn: "Traditional Spanish Tripe Stew", nameDe: "Callos (spanischer Kutteleintopf)", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
+          { id: "v4", image: "freixura.jpg", nameEs: "Freixura", nameEn: "Mallorcan Lamb Offal Fry", nameDe: "Freixura (mallorquinische Lamm-Innereien)", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
+          { id: "v5", image: "frito-matanzas.jpg", nameEs: "Frito Matanzas", nameEn: "Traditional Mallorcan Pork Fry", nameDe: "Frito Matanzas (mallorquinische Schweinepfanne)", allergens: [], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
+          { id: "v6", image: "variado-higado.jpg", nameEs: "Hígado", nameEn: "Pan-Seared Liver with Garlic & Parsley", nameDe: "Leber mit Knoblauch und Petersilie", allergens: [], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
+          { id: "v7", image: "variado-albondigas-higado.jpg", nameEs: "Albóndigas", nameEn: "Homemade Meatballs in Sauce", nameDe: "Hausgemachte Fleischbällchen in Sauce", allergens: ["gluten", "huevo"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
+          { id: "v8", image: "frito-sepia.jpg", nameEs: "Sepia en salsa", nameEn: "Cuttlefish in Rich Sauce", nameDe: "Sepia in Sauce", allergens: ["moluscos", "sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
+          { id: "v9", image: "costilla-horno.jpg", nameEs: "Costilla al horno", nameEn: "Slow-Roasted Pork Ribs", nameDe: "Schweinerippchen aus dem Ofen", allergens: [], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
+          { id: "v10", image: "variado-ensaladilla.jpg", nameEs: "Lomo en salsa con champiñones", nameEn: "Pork Loin in Mushroom Sauce", nameDe: "Schweinelende in Champignonsauce", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
+          { id: "v11", image: "costilla-salsa.jpg", nameEs: "Costilla con salsa", nameEn: "Pork Ribs in Savory Sauce", nameDe: "Schweinerippchen in Sauce", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 2.50 }, { label: "Grande", amount: 5.00 }] }
         ]
       },
       {
         id: "paamboli",
         navEs: "Pa amb oli",
         navEn: "Pa amb oli",
+        navDe: "Pa amb oli",
         titleEs: "Pa amb Oli",
         titleEn: "Mallorcan Bread with Olive Oil & Tomato (Pa amb Oli)",
+        titleDe: "Pa amb Oli (Brot mit Olivenöl und Tomate)",
         items: [
-          { id: "p1", image: "pa-amb-oli-jamon.jpg", nameEs: "Pa amb Oli Jamón", nameEn: "Pa amb Oli · Cured Ham", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.00 }] },
-          { id: "p2", image: "pa-amb-oli-queso.jpg", nameEs: "Pa amb Oli Queso", nameEn: "Pa amb Oli · Cheese", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.00 }] },
-          { id: "p3", image: "pa-amb-oli-atun.jpg", nameEs: "Pa amb Oli Atún", nameEn: "Pa amb Oli · Tuna", allergens: ["gluten", "pescado"], prices: [{ label: "Unidad", amount: 3.00 }] },
-          { id: "p4", image: "pa-amb-oli-sardinillas.jpg", nameEs: "Pa amb Oli Sardinillas picantes", nameEn: "Pa amb Oli · Spicy Baby Sardines", allergens: ["gluten", "pescado"], prices: [{ label: "Unidad", amount: 3.00 }] },
-          { id: "p5", image: "bocadillo-anchoas.jpg", nameEs: "Pa amb Oli Anchoas", nameEn: "Pa amb Oli · Anchovies", allergens: ["gluten", "pescado"], prices: [{ label: "Unidad", amount: 3.00 }] },
-          { id: "p6", image: "pa-amb-oli-anchoas-queso.jpg", nameEs: "Pa amb Oli Anchoas con queso", nameEn: "Pa amb Oli · Anchovies & Cheese", allergens: ["gluten", "pescado", "lacteos"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "p7", image: "pa-amb-oli-pollo.jpg", nameEs: "Pa amb Oli Pollo", nameEn: "Pa amb Oli · Grilled Chicken", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "p8", image: "pa-amb-oli-pollo-queso.jpg", nameEs: "Pa amb Oli Pollo queso", nameEn: "Pa amb Oli · Chicken & Cheese", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "p9", image: "pa-amb-oli-pollo-queso-bacon.jpg", nameEs: "Pa amb Oli Pollo queso bacon", nameEn: "Pa amb Oli · Chicken, Cheese & Bacon", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 4.00 }] },
-          { id: "p10", image: "pa-amb-oli-lomo.jpg", nameEs: "Pa amb Oli Lomo", nameEn: "Pa amb Oli · Pork Loin", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "p11", image: "pa-amb-oli-lomo-queso.jpg", nameEs: "Pa amb Oli Lomo queso", nameEn: "Pa amb Oli · Pork Loin & Cheese", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "p12", image: "pa-amb-oli-lomo-queso-bacon.jpg", nameEs: "Pa amb Oli Lomo queso bacon", nameEn: "Pa amb Oli · Pork Loin, Cheese & Bacon", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 4.00 }] },
-          { id: "p13", image: "pa-amb-oli-salchichas.jpg", nameEs: "Pa amb Oli Salchichas", nameEn: "Pa amb Oli · Sausages", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "p14", image: "pa-amb-oli-panceta.jpg", nameEs: "Pa amb Oli Panceta", nameEn: "Pa amb Oli · Crispy Pork Belly", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "p15", image: "pa-amb-oli-camaiot.jpg", nameEs: "Pa amb Oli Camaiot", nameEn: "Pa amb Oli · Traditional Mallorcan Camaiot", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "p16", image: "pa-amb-oli-tortilla.jpg", nameEs: "Pa amb Oli Tortilla", nameEn: "Pa amb Oli · Spanish Omelette", allergens: ["gluten", "huevo"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "p17", image: "pa-amb-oli-pinchos.jpg", nameEs: "Pa amb Oli Pinchos", nameEn: "Pa amb Oli · Marinated Pork Skewers", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] }
+          { id: "p1", image: "pa-amb-oli-jamon.jpg", nameEs: "Pa amb Oli Jamón", nameEn: "Pa amb Oli · Cured Ham", nameDe: "Pa amb Oli · Serrano-Schinken", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.00 }] },
+          { id: "p2", image: "pa-amb-oli-queso.jpg", nameEs: "Pa amb Oli Queso", nameEn: "Pa amb Oli · Cheese", nameDe: "Pa amb Oli · Käse", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.00 }] },
+          { id: "p3", image: "pa-amb-oli-atun.jpg", nameEs: "Pa amb Oli Atún", nameEn: "Pa amb Oli · Tuna", nameDe: "Pa amb Oli · Thunfisch", allergens: ["gluten", "pescado"], prices: [{ label: "Unidad", amount: 3.00 }] },
+          { id: "p4", image: "pa-amb-oli-sardinillas.jpg", nameEs: "Pa amb Oli Sardinillas picantes", nameEn: "Pa amb Oli · Spicy Baby Sardines", nameDe: "Pa amb Oli · Pikante Sardinen", allergens: ["gluten", "pescado"], prices: [{ label: "Unidad", amount: 3.00 }] },
+          { id: "p5", image: "bocadillo-anchoas.jpg", nameEs: "Pa amb Oli Anchoas", nameEn: "Pa amb Oli · Anchovies", nameDe: "Pa amb Oli · Sardellen", allergens: ["gluten", "pescado"], prices: [{ label: "Unidad", amount: 3.00 }] },
+          { id: "p6", image: "pa-amb-oli-anchoas-queso.jpg", nameEs: "Pa amb Oli Anchoas con queso", nameEn: "Pa amb Oli · Anchovies & Cheese", nameDe: "Pa amb Oli · Sardellen und Käse", allergens: ["gluten", "pescado", "lacteos"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "p7", image: "pa-amb-oli-pollo.jpg", nameEs: "Pa amb Oli Pollo", nameEn: "Pa amb Oli · Grilled Chicken", nameDe: "Pa amb Oli · Hähnchen", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "p8", image: "pa-amb-oli-pollo-queso.jpg", nameEs: "Pa amb Oli Pollo queso", nameEn: "Pa amb Oli · Chicken & Cheese", nameDe: "Pa amb Oli · Hähnchen und Käse", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "p9", image: "pa-amb-oli-pollo-queso-bacon.jpg", nameEs: "Pa amb Oli Pollo queso bacon", nameEn: "Pa amb Oli · Chicken, Cheese & Bacon", nameDe: "Pa amb Oli · Hähnchen, Käse und Bacon", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 4.00 }] },
+          { id: "p10", image: "pa-amb-oli-lomo.jpg", nameEs: "Pa amb Oli Lomo", nameEn: "Pa amb Oli · Pork Loin", nameDe: "Pa amb Oli · Schweinelende", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "p11", image: "pa-amb-oli-lomo-queso.jpg", nameEs: "Pa amb Oli Lomo queso", nameEn: "Pa amb Oli · Pork Loin & Cheese", nameDe: "Pa amb Oli · Schweinelende und Käse", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "p12", image: "pa-amb-oli-lomo-queso-bacon.jpg", nameEs: "Pa amb Oli Lomo queso bacon", nameEn: "Pa amb Oli · Pork Loin, Cheese & Bacon", nameDe: "Pa amb Oli · Schweinelende, Käse und Bacon", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 4.00 }] },
+          { id: "p13", image: "pa-amb-oli-salchichas.jpg", nameEs: "Pa amb Oli Salchichas", nameEn: "Pa amb Oli · Sausages", nameDe: "Pa amb Oli · Würstchen", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "p14", image: "pa-amb-oli-panceta.jpg", nameEs: "Pa amb Oli Panceta", nameEn: "Pa amb Oli · Crispy Pork Belly", nameDe: "Pa amb Oli · Knuspriger Schweinebauch", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "p15", image: "pa-amb-oli-camaiot.jpg", nameEs: "Pa amb Oli Camaiot", nameEn: "Pa amb Oli · Traditional Mallorcan Camaiot", nameDe: "Pa amb Oli · Camaiot (mallorquinische Wurst)", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "p16", image: "pa-amb-oli-tortilla.jpg", nameEs: "Pa amb Oli Tortilla", nameEn: "Pa amb Oli · Spanish Omelette", nameDe: "Pa amb Oli · Spanisches Omelett", allergens: ["gluten", "huevo"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "p17", image: "pa-amb-oli-pinchos.jpg", nameEs: "Pa amb Oli Pinchos", nameEn: "Pa amb Oli · Marinated Pork Skewers", nameDe: "Pa amb Oli · Marinierte Fleischspieße", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] }
         ]
       },
       {
         id: "bocadillos",
         navEs: "Bocadillos",
         navEn: "Sandwiches",
+        navDe: "Brötchen",
         titleEs: "Bocadillos y 1/2 Panecillos",
         titleEn: "Sandwiches & Half Rolls",
+        titleDe: "Brötchen und halbe Brötchen",
         items: [
-          { id: "b1", image: "trampo.jpg", nameEs: "Trampó", nameEn: "Trampó (Mallorcan Tomato & Pepper Salad)", allergens: [], prices: [{ label: "Unidad", amount: 1.50 }] },
-          { id: "b2", image: "panecillo-jamon.jpg", nameEs: "Panecillo tipo Jamón", nameEn: "Cured Ham Roll", allergens: ["gluten"], prices: [{ label: "Entero", amount: 3.00 }] },
-          { id: "b3", image: "panecillo-lomo.jpg", nameEs: "Panecillo tipo Lomo", nameEn: "Grilled Pork Loin Roll", allergens: ["gluten"], prices: [{ label: "Entero", amount: 3.50 }] },
-          { id: "b4", image: "panecillo-pollo.jpg", nameEs: "Panecillo tipo Pollo", nameEn: "Grilled Chicken Roll", allergens: ["gluten"], prices: [{ label: "Entero", amount: 3.50 }] },
-          { id: "b5", image: "panecillo-lomo-queso-bacon.jpg", nameEs: "Panecillo Lomo Queso-Bacon", nameEn: "Pork Loin, Cheese & Bacon Roll", allergens: ["gluten", "lacteos"], prices: [{ label: "Entero", amount: 3.80 }] },
-          { id: "b6", image: "panecillo-pollo-queso-bacon.jpg", nameEs: "Panecillo Pollo Queso-Bacon", nameEn: "Chicken, Cheese & Bacon Roll", allergens: ["gluten", "lacteos"], prices: [{ label: "Entero", amount: 3.80 }] },
-          { id: "b7", image: "panecillo-tortilla.jpg", nameEs: "Panecillo Tortilla", nameEn: "Spanish Omelette Roll", allergens: ["gluten", "huevo"], prices: [{ label: "Entero", amount: 3.50 }] },
-          { id: "b8", image: "panecillo-panceta.jpg", nameEs: "Panecillo Panceta", nameEn: "Crispy Pork Belly Roll", allergens: ["gluten"], prices: [{ label: "Entero", amount: 3.50 }] },
-          { id: "b9", image: "panecillo-pinchos.jpg", nameEs: "Panecillo Pinchos", nameEn: "Marinated Pork Skewers Roll", allergens: ["gluten"], prices: [{ label: "Entero", amount: 3.50 }] },
-          { id: "b10", image: "medio-panecillo-lomo.jpg", nameEs: "1/2 Panecillo Lomo", nameEn: "Half Pork Loin Roll", allergens: ["gluten"], prices: [{ label: "Medio", amount: 2.00 }] },
-          { id: "b11", image: "medio-panecillo-pollo.jpg", nameEs: "1/2 Panecillo Pollo", nameEn: "Half Chicken Roll", allergens: ["gluten"], prices: [{ label: "Medio", amount: 2.00 }] },
-          { id: "b12", image: "medio-panecillo-jamon.jpg", nameEs: "1/2 Panecillo tipo Jamón", nameEn: "Half Cured Ham Roll", allergens: ["gluten"], prices: [{ label: "Medio", amount: 1.50 }] }
+          { id: "b1", image: "trampo.jpg", nameEs: "Trampó", nameEn: "Trampó (Mallorcan Tomato & Pepper Salad)", nameDe: "Trampó (mallorquinischer Tomaten-Paprika-Salat)", allergens: [], prices: [{ label: "Unidad", amount: 1.50 }] },
+          { id: "b2", image: "panecillo-jamon.jpg", nameEs: "Panecillo tipo Jamón", nameEn: "Cured Ham Roll", nameDe: "Brötchen mit Serrano-Schinken", allergens: ["gluten"], prices: [{ label: "Entero", amount: 3.00 }] },
+          { id: "b3", image: "panecillo-lomo.jpg", nameEs: "Panecillo tipo Lomo", nameEn: "Grilled Pork Loin Roll", nameDe: "Brötchen mit Schweinelende", allergens: ["gluten"], prices: [{ label: "Entero", amount: 3.50 }] },
+          { id: "b4", image: "panecillo-pollo.jpg", nameEs: "Panecillo tipo Pollo", nameEn: "Grilled Chicken Roll", nameDe: "Brötchen mit Hähnchen", allergens: ["gluten"], prices: [{ label: "Entero", amount: 3.50 }] },
+          { id: "b5", image: "panecillo-lomo-queso-bacon.jpg", nameEs: "Panecillo Lomo Queso-Bacon", nameEn: "Pork Loin, Cheese & Bacon Roll", nameDe: "Brötchen mit Schweinelende, Käse und Bacon", allergens: ["gluten", "lacteos"], prices: [{ label: "Entero", amount: 3.80 }] },
+          { id: "b6", image: "panecillo-pollo-queso-bacon.jpg", nameEs: "Panecillo Pollo Queso-Bacon", nameEn: "Chicken, Cheese & Bacon Roll", nameDe: "Brötchen mit Hähnchen, Käse und Bacon", allergens: ["gluten", "lacteos"], prices: [{ label: "Entero", amount: 3.80 }] },
+          { id: "b7", image: "panecillo-tortilla.jpg", nameEs: "Panecillo Tortilla", nameEn: "Spanish Omelette Roll", nameDe: "Brötchen mit spanischem Omelett", allergens: ["gluten", "huevo"], prices: [{ label: "Entero", amount: 3.50 }] },
+          { id: "b8", image: "panecillo-panceta.jpg", nameEs: "Panecillo Panceta", nameEn: "Crispy Pork Belly Roll", nameDe: "Brötchen mit Schweinebauch", allergens: ["gluten"], prices: [{ label: "Entero", amount: 3.50 }] },
+          { id: "b9", image: "panecillo-pinchos.jpg", nameEs: "Panecillo Pinchos", nameEn: "Marinated Pork Skewers Roll", nameDe: "Brötchen mit marinierten Fleischspießen", allergens: ["gluten"], prices: [{ label: "Entero", amount: 3.50 }] },
+          { id: "b10", image: "medio-panecillo-lomo.jpg", nameEs: "1/2 Panecillo Lomo", nameEn: "Half Pork Loin Roll", nameDe: "Halbes Brötchen mit Schweinelende", allergens: ["gluten"], prices: [{ label: "Medio", amount: 2.00 }] },
+          { id: "b11", image: "medio-panecillo-pollo.jpg", nameEs: "1/2 Panecillo Pollo", nameEn: "Half Chicken Roll", nameDe: "Halbes Brötchen mit Hähnchen", allergens: ["gluten"], prices: [{ label: "Medio", amount: 2.00 }] },
+          { id: "b12", image: "medio-panecillo-jamon.jpg", nameEs: "1/2 Panecillo tipo Jamón", nameEn: "Half Cured Ham Roll", nameDe: "Halbes Brötchen mit Serrano-Schinken", allergens: ["gluten"], prices: [{ label: "Medio", amount: 1.50 }] }
         ]
       },
       {
         id: "hamburguesas",
         navEs: "Hamburguesas",
         navEn: "Burgers",
+        navDe: "Burger",
         titleEs: "Hamburguesas",
         titleEn: "Burgers",
+        titleDe: "Burger",
         items: [
-          { id: "h1", image: "hamburguesa.jpg", nameEs: "Hamburguesa", nameEn: "Classic Burger", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 2.50 }] },
-          { id: "h2", image: "hamburguesa-queso.jpg", nameEs: "Hamburguesa Queso", nameEn: "Cheeseburger", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.00 }] },
-          { id: "h3", image: "hamburguesa-queso-bacon.jpg", nameEs: "Hamburguesa Queso Bacon", nameEn: "Bacon Cheeseburger", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "h4", image: "hamburguesa-completa.jpg", nameEs: "Hamburguesa Completa", nameEn: "Full House Burger", descEs: "Con queso, bacon y huevo", descEn: "With cheese, bacon & fried egg", allergens: ["gluten", "lacteos", "huevo"], prices: [{ label: "Unidad", amount: 4.00 }] },
-          { id: "h5", image: "patatas.jpg", nameEs: "Patatas", nameEn: "French Fries", allergens: [], prices: [{ label: "Ración", amount: 1.50 }] }
+          { id: "h1", image: "hamburguesa.jpg", nameEs: "Hamburguesa", nameEn: "Classic Burger", nameDe: "Hamburger", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 2.50 }] },
+          { id: "h2", image: "hamburguesa-queso.jpg", nameEs: "Hamburguesa Queso", nameEn: "Cheeseburger", nameDe: "Cheeseburger", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.00 }] },
+          { id: "h3", image: "hamburguesa-queso-bacon.jpg", nameEs: "Hamburguesa Queso Bacon", nameEn: "Bacon Cheeseburger", nameDe: "Bacon-Cheeseburger", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "h4", image: "hamburguesa-completa.jpg", nameEs: "Hamburguesa Completa", nameEn: "Full House Burger", nameDe: "Hamburger Completa", descEs: "Con queso, bacon y huevo", descEn: "With cheese, bacon & fried egg", descDe: "Mit Käse, Bacon und Spiegelei", allergens: ["gluten", "lacteos", "huevo"], prices: [{ label: "Unidad", amount: 4.00 }] },
+          { id: "h5", image: "patatas.jpg", nameEs: "Patatas", nameEn: "French Fries", nameDe: "Pommes frites", allergens: [], prices: [{ label: "Ración", amount: 1.50 }] }
         ]
       },
       {
         id: "bebidas",
         navEs: "Bebidas",
         navEn: "Drinks",
+        navDe: "Getränke",
         subs: true, // sección con apartados: su propio título y, dentro, el de las copas
         titleEs: "Cafés, Refrescos y Cervezas",
         titleEn: "Coffee, Soft Drinks & Beer",
+        titleDe: "Kaffee, Erfrischungsgetränke und Bier",
         items: [
-          { id: "d1", image: "cafe.jpg", nameEs: "Café", nameEn: "Espresso Coffee", allergens: [], prices: [{ label: "Unidad", amount: 1.00 }] },
-          { id: "d2", image: "cafe-con-leche.jpg", nameEs: "Café con leche", nameEn: "White Coffee / Latte", allergens: ["lacteos"], prices: [{ label: "Unidad", amount: 1.30 }] },
-          { id: "d3", image: "cortado.jpg", nameEs: "Cortado", nameEn: "Cortado (Espresso with a dash of milk)", allergens: ["lacteos"], prices: [{ label: "Unidad", amount: 1.10 }] },
-          { id: "d4", image: "infusion.jpg", nameEs: "Infusiones", nameEn: "Herbal Teas", allergens: [], prices: [{ label: "Unidad", amount: 1.00 }] },
-          { id: "d5", image: "refresco.jpg", nameEs: "Refrescos", nameEn: "Soft Drinks", allergens: [], prices: [{ label: "Unidad", amount: 1.50 }] },
-          { id: "d6", image: "cerveza-pequena.jpg", nameEs: "Cerveza pequeña", nameEn: "Small Bottled Beer", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 1.30 }] },
-          { id: "d7", image: "cerveza-mediana.jpg", nameEs: "Cerveza mediana", nameEn: "Medium Bottled Beer", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 1.60 }] },
-          { id: "d8", image: "cana.jpg", nameEs: "Caña", nameEn: "Draft Beer (Small)", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 1.60 }] },
-          { id: "d9", image: "cana-grande.jpg", nameEs: "Caña grande", nameEn: "Draft Beer (Large)", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 2.60 }] },
-          { id: "d10", image: "shandi.jpg", nameEs: "Shandi grande", nameEn: "Large Lemon Shandy", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 2.00 }] },
-          { id: "d11", image: "agua.jpg", nameEs: "Agua", nameEn: "Still Water", allergens: [], prices: [{ label: "Unidad", amount: 1.00 }] },
-          { id: "d12", image: "agua-con-gas.jpg", nameEs: "Agua con gas", nameEn: "Sparkling Water", allergens: [], prices: [{ label: "Unidad", amount: 1.00 }] },
-          { id: "d13", image: "agua.jpg", nameEs: "San Narciso", nameEn: "San Narciso Mineral Water", allergens: [], prices: [{ label: "Unidad", amount: 1.30 }] },
-          { id: "d14", image: "zumo.jpg", nameEs: "Zumos", nameEn: "Fruit Juices", allergens: [], prices: [{ label: "Unidad", amount: 1.50 }] },
-          { id: "d15", image: "laccao.jpg", nameEs: "Laccao", nameEn: "Laccao (Mallorcan Chocolate Milk)", allergens: ["lacteos"], prices: [{ label: "Unidad", amount: 1.50 }] }
+          { id: "d1", image: "cafe.jpg", nameEs: "Café", nameEn: "Espresso Coffee", nameDe: "Espresso", allergens: [], prices: [{ label: "Unidad", amount: 1.00 }] },
+          { id: "d2", image: "cafe-con-leche.jpg", nameEs: "Café con leche", nameEn: "White Coffee / Latte", nameDe: "Milchkaffee", allergens: ["lacteos"], prices: [{ label: "Unidad", amount: 1.30 }] },
+          { id: "d3", image: "cortado.jpg", nameEs: "Cortado", nameEn: "Cortado (Espresso with a dash of milk)", nameDe: "Cortado (Espresso mit etwas Milch)", allergens: ["lacteos"], prices: [{ label: "Unidad", amount: 1.10 }] },
+          { id: "d4", image: "infusion.jpg", nameEs: "Infusiones", nameEn: "Herbal Teas", nameDe: "Kräutertees", allergens: [], prices: [{ label: "Unidad", amount: 1.00 }] },
+          { id: "d5", image: "refresco.jpg", nameEs: "Refrescos", nameEn: "Soft Drinks", nameDe: "Softdrinks", allergens: [], prices: [{ label: "Unidad", amount: 1.50 }] },
+          { id: "d6", image: "cerveza-pequena.jpg", nameEs: "Cerveza pequeña", nameEn: "Small Bottled Beer", nameDe: "Kleines Flaschenbier", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 1.30 }] },
+          { id: "d7", image: "cerveza-mediana.jpg", nameEs: "Cerveza mediana", nameEn: "Medium Bottled Beer", nameDe: "Mittleres Flaschenbier", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 1.60 }] },
+          { id: "d8", image: "cana.jpg", nameEs: "Caña", nameEn: "Draft Beer (Small)", nameDe: "Kleines Bier vom Fass", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 1.60 }] },
+          { id: "d9", image: "cana-grande.jpg", nameEs: "Caña grande", nameEn: "Draft Beer (Large)", nameDe: "Großes Bier vom Fass", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 2.60 }] },
+          { id: "d10", image: "shandi.jpg", nameEs: "Shandi grande", nameEn: "Large Lemon Shandy", nameDe: "Großes Radler", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 2.00 }] },
+          { id: "d11", image: "agua.jpg", nameEs: "Agua", nameEn: "Still Water", nameDe: "Stilles Wasser", allergens: [], prices: [{ label: "Unidad", amount: 1.00 }] },
+          { id: "d12", image: "agua-con-gas.jpg", nameEs: "Agua con gas", nameEn: "Sparkling Water", nameDe: "Wasser mit Kohlensäure", allergens: [], prices: [{ label: "Unidad", amount: 1.00 }] },
+          { id: "d13", image: "agua.jpg", nameEs: "San Narciso", nameEn: "San Narciso Mineral Water", nameDe: "Mineralwasser San Narciso", allergens: [], prices: [{ label: "Unidad", amount: 1.30 }] },
+          { id: "d14", image: "zumo.jpg", nameEs: "Zumos", nameEn: "Fruit Juices", nameDe: "Fruchtsäfte", allergens: [], prices: [{ label: "Unidad", amount: 1.50 }] },
+          { id: "d15", image: "laccao.jpg", nameEs: "Laccao", nameEn: "Laccao (Mallorcan Chocolate Milk)", nameDe: "Laccao (mallorquinischer Kakao)", allergens: ["lacteos"], prices: [{ label: "Unidad", amount: 1.50 }] }
         ]
       },
       {
@@ -2399,21 +2787,22 @@
         inside: "bebidas", // apartado dentro de Bebidas, sin botón propio
         titleEs: "Ponches, Copas y Combinados",
         titleEn: "Liqueurs, Spirits & Mixed Drinks",
+        titleDe: "Liköre, Spirituosen und Longdrinks",
         items: [
-          { id: "c1", image: "ponche.jpg", nameEs: "Ponche tipo Terry", nameEn: "Terry-style Spanish Brandy Punch", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.60 }] },
-          { id: "c2", image: "ponche.jpg", nameEs: "Ponche tipo Carlos", nameEn: "Carlos-style Brandy Punch", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.70 }] },
-          { id: "c3", image: "ponche.jpg", nameEs: "Ponche tipo Whisky", nameEn: "Whisky Punch", allergens: [], prices: [{ label: "Copa", amount: 2.00 }] },
-          { id: "c4", image: "brandy.jpg", nameEs: "Copa tipo Terry", nameEn: "Glass of Terry Brandy", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.30 }] },
-          { id: "c5", image: "hierbas.jpg", nameEs: "Copa Hierbas", nameEn: "Hierbas Mallorquinas (Local Herb Liqueur)", allergens: [], prices: [{ label: "Copa", amount: 1.30 }] },
-          { id: "c6", image: "brandy.jpg", nameEs: "Copa tipo Carlos", nameEn: "Glass of Carlos Brandy", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.40 }] },
-          { id: "c7", image: "whisky.jpg", nameEs: "Copa tipo Whisky", nameEn: "Glass of Whisky", allergens: [], prices: [{ label: "Copa", amount: 2.00 }] },
-          { id: "c8", image: "baileys.jpg", nameEs: "Copa Baileys", nameEn: "Glass of Baileys Irish Cream", allergens: ["lacteos"], prices: [{ label: "Copa", amount: 2.00 }] },
-          { id: "c9", image: "ron.jpg", nameEs: "Copa Barceló", nameEn: "Glass of Barceló Rum", allergens: [], prices: [{ label: "Copa", amount: 2.00 }] },
-          { id: "c10", image: "martini.jpg", nameEs: "Martini", nameEn: "Martini Vermouth", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.40 }] },
-          { id: "c11", image: "tio-pepe.jpg", nameEs: "Tío Pepe", nameEn: "Tío Pepe Dry Sherry", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.10 }] },
-          { id: "c12", image: "palo.jpg", nameEs: "Palo", nameEn: "Palo de Mallorca (Traditional Aperitif)", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.40 }] },
-          { id: "c13", image: "combinado.jpg", nameEs: "Combinado Bacardi / Gordon's / Vodka", nameEn: "Mixed Drink: Bacardi / Gordon's / Vodka", allergens: [], prices: [{ label: "Copa", amount: 4.00 }] },
-          { id: "c14", image: "combinado.jpg", nameEs: "Combinado Beefeater / Xoriguer / Whisky", nameEn: "Mixed Drink: Beefeater / Xoriguer Gin / Whisky", allergens: [], prices: [{ label: "Copa", amount: 4.50 }] }
+          { id: "c1", image: "ponche.jpg", nameEs: "Ponche tipo Terry", nameEn: "Terry-style Spanish Brandy Punch", nameDe: "Punsch mit Terry-Brandy", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.60 }] },
+          { id: "c2", image: "ponche.jpg", nameEs: "Ponche tipo Carlos", nameEn: "Carlos-style Brandy Punch", nameDe: "Punsch mit Carlos-Brandy", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.70 }] },
+          { id: "c3", image: "ponche.jpg", nameEs: "Ponche tipo Whisky", nameEn: "Whisky Punch", nameDe: "Whisky-Punsch", allergens: [], prices: [{ label: "Copa", amount: 2.00 }] },
+          { id: "c4", image: "brandy.jpg", nameEs: "Copa tipo Terry", nameEn: "Glass of Terry Brandy", nameDe: "Glas Terry-Brandy", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.30 }] },
+          { id: "c5", image: "hierbas.jpg", nameEs: "Copa Hierbas", nameEn: "Hierbas Mallorquinas (Local Herb Liqueur)", nameDe: "Hierbas (mallorquinischer Kräuterlikör)", allergens: [], prices: [{ label: "Copa", amount: 1.30 }] },
+          { id: "c6", image: "brandy.jpg", nameEs: "Copa tipo Carlos", nameEn: "Glass of Carlos Brandy", nameDe: "Glas Carlos-Brandy", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.40 }] },
+          { id: "c7", image: "whisky.jpg", nameEs: "Copa tipo Whisky", nameEn: "Glass of Whisky", nameDe: "Glas Whisky", allergens: [], prices: [{ label: "Copa", amount: 2.00 }] },
+          { id: "c8", image: "baileys.jpg", nameEs: "Copa Baileys", nameEn: "Glass of Baileys Irish Cream", nameDe: "Glas Baileys", allergens: ["lacteos"], prices: [{ label: "Copa", amount: 2.00 }] },
+          { id: "c9", image: "ron.jpg", nameEs: "Copa Barceló", nameEn: "Glass of Barceló Rum", nameDe: "Glas Barceló-Rum", allergens: [], prices: [{ label: "Copa", amount: 2.00 }] },
+          { id: "c10", image: "martini.jpg", nameEs: "Martini", nameEn: "Martini Vermouth", nameDe: "Martini", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.40 }] },
+          { id: "c11", image: "tio-pepe.jpg", nameEs: "Tío Pepe", nameEn: "Tío Pepe Dry Sherry", nameDe: "Tío Pepe (trockener Sherry)", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.10 }] },
+          { id: "c12", image: "palo.jpg", nameEs: "Palo", nameEn: "Palo de Mallorca (Traditional Aperitif)", nameDe: "Palo (mallorquinischer Aperitif)", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.40 }] },
+          { id: "c13", image: "combinado.jpg", nameEs: "Combinado Bacardi / Gordon's / Vodka", nameEn: "Mixed Drink: Bacardi / Gordon's / Vodka", nameDe: "Longdrink: Bacardi / Gordon's / Wodka", allergens: [], prices: [{ label: "Copa", amount: 4.00 }] },
+          { id: "c14", image: "combinado.jpg", nameEs: "Combinado Beefeater / Xoriguer / Whisky", nameEn: "Mixed Drink: Beefeater / Xoriguer Gin / Whisky", nameDe: "Longdrink: Beefeater / Xoriguer / Whisky", allergens: [], prices: [{ label: "Copa", amount: 4.50 }] }
         ]
       }
     ];
@@ -2421,8 +2810,440 @@
     let currentLang = "es";
     let excludedAllergens = [];
     let cart = [];
-    let deliveryMode = "table";
+    let orderSent = false;
     let activeDishModal = null;
+
+    // Texto de un plato o sección en el idioma elegido: tr(plato, "name")
+    function tr(obj, field) {
+      return obj[field + { es: "Es", en: "En", de: "De" }[currentLang]];
+    }
+
+    function findDish(itemId) {
+      for (const cat of MENU_CATEGORIES) {
+        const item = cat.items.find(i => i.id === itemId);
+        if (item) return { cat, item };
+      }
+      return null;
+    }
+
+    const isSoldOut = itemId => CONFIG.soldOut.includes(itemId);
+
+    function allergenIcons(ids) {
+      return (ids || []).map(alId => {
+        const info = ALLERGENS.find(a => a.id === alId);
+        return info ? `<span class="al-svg-badge" role="img" aria-label="${info[currentLang]}">${info.svg}</span>` : "";
+      }).join("");
+    }
+
+    function openSheet(id) { document.getElementById(id).classList.add("open"); }
+    function closeSheet(id) { document.getElementById(id).classList.remove("open"); }
+
+    // Memoria de la pestaña: dura mientras siga abierta, también al actualizar la página
+    const tabStore = {
+      get(key) { try { return sessionStorage.getItem("barescau-" + key); } catch (e) { return null; } },
+      set(key, value) { try { sessionStorage.setItem("barescau-" + key, value); } catch (e) {} }
+    };
+
+    // Lee la clave de la placa (?m=) y la quita de la barra de direcciones, para que al compartir la web no vaya incluida
+    (function readLink() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("m") === CONFIG.tableKey) tabStore.set("mesa", CONFIG.tableKey);
+      if (CONFIG.allowHoursTest && params.has("h")) tabStore.set("horario", params.get("h"));
+      if (params.has("m") || params.has("h")) {
+        params.delete("m");
+        params.delete("h");
+        const rest = params.toString();
+        try { history.replaceState(history.state, "", window.location.pathname + (rest ? "?" + rest : "") + window.location.hash); } catch (e) {}
+      }
+    })();
+    const canOrderAtTable = !CONFIG.tableKey || tabStore.get("mesa") === CONFIG.tableKey ||
+      new URLSearchParams(window.location.search).get("m") === CONFIG.tableKey;
+    // Quien entra desde la placa ya está en el restaurante: se le ofrece mesa o para llevar, no a domicilio
+    const canOrderDelivery = !CONFIG.tableKey || !canOrderAtTable;
+    let deliveryMode = canOrderAtTable ? "table" : "pickup";
+
+    // Horario: siempre con la hora de Mallorca, sea cual sea la del móvil
+    const madridFormat = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+    const toMinutes = hhmm => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));
+    const toClock = min => String(Math.floor(min / 60)).padStart(2, "0") + ":" + String(min % 60).padStart(2, "0");
+
+    // Hoy (como fecha sin hora, en UTC) y minutos transcurridos del día
+    function madridNow() {
+      const p = {};
+      madridFormat.formatToParts(new Date()).forEach(x => { p[x.type] = Number(x.value); });
+      return { day: Date.UTC(p.year, p.month - 1, p.day), min: p.hour * 60 + p.minute };
+    }
+
+    const addDays = (day, n) => day + n * 86400000;
+
+    // Turnos de un día en minutos; si un turno cierra pasada la medianoche, su final pasa de 1440
+    function shiftsOf(day) {
+      const date = new Date(day);
+      if (CONFIG.closedDates.includes(date.toISOString().slice(0, 10))) return [];
+      return CONFIG.hours[date.getUTCDay()].map(([from, to]) => {
+        const start = toMinutes(from), end = toMinutes(to);
+        return [start, end > start ? end : end + 1440];
+      });
+    }
+
+    // Minuto en que cierra el turno en curso, o null si no hay ninguno
+    function closingTime() {
+      const { day, min } = madridNow();
+      const today = shiftsOf(day).find(([a, b]) => min >= a && min < b);
+      const late = shiftsOf(addDays(day, -1)).find(([, b]) => min + 1440 < b);
+      return today ? today[1] % 1440 : late ? late[1] % 1440 : null;
+    }
+
+    function isOpenNow() {
+      const test = CONFIG.allowHoursTest && tabStore.get("horario");
+      if (test === "abierto") return true;
+      if (test === "cerrado") return false;
+      return closingTime() !== null;
+    }
+
+    const shortClock = min => toClock(min).replace(/^0/, "");
+
+    // Rellena {day} y {time} con la próxima apertura; null si no hay ninguna a la vista
+    function nextOpeningText(template) {
+      const t = I18N[currentLang];
+      const { day, min } = madridNow();
+      for (let i = 0; i <= 60; i++) {
+        const next = shiftsOf(addDays(day, i)).map(([a]) => a).filter(a => i > 0 || a > min).sort((a, b) => a - b)[0];
+        if (next === undefined) continue;
+        const when = i === 0 ? t.today : i === 1 ? t.tomorrow : t.onDay.replace("{day}", dayName(addDays(day, i), i < 7 ? { weekday: "long" } : { day: "numeric", month: "long" }));
+        return template.replace("{day}", when).replace("{time}", shortClock(next));
+      }
+      return null;
+    }
+
+    function dayName(day, options, lang = currentLang) {
+      return new Intl.DateTimeFormat({ es: "es-ES", en: "en-GB", de: "de-DE" }[lang], { timeZone: "UTC", ...options }).format(new Date(day));
+    }
+
+    function updateOpenState() {
+      const t = I18N[currentLang];
+      const closed = !isOpenNow();
+      document.body.classList.toggle("is-closed", closed);
+      const text = closed ? nextOpeningText(t.closedNote) || t.closedNoteShort : "";
+      const detail = closed ? nextOpeningText(t.opensAt) : closingTime() !== null ? t.closesAt.replace("{time}", shortClock(closingTime())) : null;
+      const status = (closed ? t.closedNow : t.openNow) + (detail ? " · " + detail : "");
+      const statusEl = document.getElementById("openStatus");
+      if (statusEl.textContent !== status) {
+        statusEl.textContent = status;
+        setHeroPhotosArea();
+      }
+      document.querySelectorAll(".closed-note").forEach(el => { if (el.textContent !== text) el.textContent = text; });
+      return !closed;
+    }
+
+    // Reservas por WhatsApp: día, hora y personas
+    let bookingPeople = 2;
+
+    // Horas que se pueden reservar un día: dentro del horario y, si es hoy, con la antelación mínima
+    function bookingTimes(day) {
+      const b = CONFIG.booking, now = madridNow();
+      const times = [];
+      shiftsOf(day).forEach(([start, end]) => {
+        for (let m = start; m <= end - b.beforeClose && m < 1440; m += b.every) {
+          if (day > now.day || m >= now.min + b.ahead) times.push(m);
+        }
+      });
+      return times;
+    }
+
+    // Desde un evento llega ya con su día y su hora
+    function openBooking(day, time) {
+      renderBooking();
+      const pick = (id, value) => {
+        const select = document.getElementById(id);
+        if (value && select.querySelector(`option[value="${value}"]`)) select.value = value;
+      };
+      pick("bookingDay", day);
+      renderBookingTimes();
+      pick("bookingTime", time);
+      document.getElementById("bookingOverlay").classList.add("open");
+    }
+
+    function closeBooking() {
+      document.getElementById("bookingOverlay").classList.remove("open");
+    }
+
+    function renderBooking() {
+      const select = document.getElementById("bookingDay");
+      const chosen = select.value;
+      const { day: today } = madridNow();
+      select.innerHTML = Array.from({ length: CONFIG.booking.days }, (_, i) => addDays(today, i))
+        .filter(day => bookingTimes(day).length)
+        .map(day => {
+          const name = dayName(day, { weekday: "long", day: "numeric", month: "long" });
+          return `<option value="${day}">${name.charAt(0).toUpperCase() + name.slice(1)}</option>`;
+        }).join("");
+      if (chosen && select.querySelector(`option[value="${chosen}"]`)) select.value = chosen;
+      document.getElementById("bookingPeople").textContent = bookingPeople;
+      renderBookingTimes();
+    }
+
+    function renderBookingTimes() {
+      const select = document.getElementById("bookingTime");
+      const chosen = select.value;
+      select.innerHTML = `<option value="">${I18N[currentLang].bookingPickTime}</option>` +
+        bookingTimes(Number(document.getElementById("bookingDay").value))
+          .map(m => `<option value="${toClock(m)}">${toClock(m)}</option>`).join("");
+      if (chosen && select.querySelector(`option[value="${chosen}"]`)) select.value = chosen;
+    }
+
+    function stepPeople(delta) {
+      bookingPeople = Math.min(CONFIG.booking.maxPeople, Math.max(1, bookingPeople + delta));
+      document.getElementById("bookingPeople").textContent = bookingPeople;
+    }
+
+    function sendBooking() {
+      const timeSelect = document.getElementById("bookingTime");
+      renderBooking(); // por si la hora elegida ya ha pasado
+      if (!timeSelect.value) {
+        timeSelect.classList.add("missing");
+        timeSelect.focus();
+        return;
+      }
+      const day = dayName(Number(document.getElementById("bookingDay").value), { weekday: "long", day: "numeric", month: "long" }, "es");
+      const text = `Hola *${CONFIG.name}*, me gustaría reservar una mesa:\n\n*Día:* ${day}\n*Hora:* ${timeSelect.value}\n*Personas:* ${bookingPeople}\n\n¿Me confirmáis la reserva?`;
+      window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    }
+
+    // Las mesas y zonas de los botones se traducen al cambiar de idioma y van siempre en español al restaurante
+    function translateChip(value, lang) {
+      for (const from of Object.keys(I18N)) {
+        for (const list of ["tableChips", "deliveryChips"]) {
+          const i = I18N[from][list].indexOf(value);
+          if (i !== -1) return I18N[lang][list][i];
+        }
+      }
+      return value;
+    }
+
+    // La mesa se recuerda en la pestaña: vale para el pedido, el camarero y la cuenta
+    const savedTable = () => translateChip(tabStore.get("numero-mesa") || "", currentLang);
+
+    let serviceKind = "waiter";
+
+    function openService(kind) {
+      serviceKind = kind;
+      document.getElementById("serviceField").classList.remove("missing");
+      renderService();
+      openSheet("serviceOverlay");
+    }
+
+    function renderService() {
+      const t = I18N[currentLang];
+      document.getElementById("serviceHeading").textContent = serviceKind === "bill" ? t.askBill : t.callWaiter;
+      document.getElementById("serviceTables").innerHTML = t.tableChips.map(label =>
+        `<button type="button" aria-pressed="${label === savedTable()}" onclick="pickServiceTable('${label}')">${label}</button>`).join("");
+    }
+
+    function pickServiceTable(label) {
+      tabStore.set("numero-mesa", label);
+      if (deliveryMode === "table") {
+        document.getElementById("locationDetailInput").value = label;
+        renderLocationSubpanel();
+        saveOrder();
+      }
+      document.getElementById("serviceField").classList.remove("missing");
+      renderService();
+    }
+
+    function sendService() {
+      const chosen = savedTable();
+      if (!I18N[currentLang].tableChips.includes(chosen)) {
+        document.getElementById("serviceField").classList.add("missing");
+        return;
+      }
+      const table = translateChip(chosen, "es");
+      const text = serviceKind === "bill"
+        ? `Hola *${CONFIG.name}*, ¿nos traéis la cuenta, por favor?\n\n*${table}*`
+        : `Hola *${CONFIG.name}*, ¿podéis venir a nuestra mesa, por favor?\n\n*${table}*`;
+      window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+      closeSheet("serviceOverlay");
+    }
+
+    // Menú del día
+    let dailyChoice = [];
+
+    // Un plato del menú, venga de la carta (id) o escrito solo para el menú
+    function dailyDish(option) {
+      if (typeof option !== "string") return { ...option, id: option.es.toLowerCase().normalize("NFD").replace(/[^a-z]+/g, "-") };
+      const { item } = findDish(option);
+      return { id: option, es: item.nameEs, en: item.nameEn, de: item.nameDe, allergens: item.allergens };
+    }
+
+    function renderDaily() {
+      const menu = CONFIG.dailyMenu;
+      const t = I18N[currentLang];
+      if (!menu) return;
+      document.getElementById("dailyCard").innerHTML = `
+        <h2 class="serif">${t.dailyTitle}</h2>
+        <div class="daily-price">${eur(menu.price)}</div>
+        ${menu.courses.map((course, c) => `
+          <div class="daily-course">
+            <h3>${course[currentLang]}</h3>
+            <div class="choice-chips">${course.options.map(dailyDish).map((d, i) =>
+              `<button type="button" aria-pressed="${dailyChoice[c] === i}" onclick="pickDaily(${c}, ${i})"><span>${d[currentLang]}</span>${allergenIcons(d.allergens)}</button>`).join("")}</div>
+            <span class="choice-missing">${t.dailyMissing}</span>
+          </div>`).join("")}
+        <p class="daily-note">${menu.note[currentLang]}</p>
+        <button type="button" class="cta-full cta-gold" onclick="addDailyMenu()">${t.dailyAdd}</button>`;
+    }
+
+    function pickDaily(course, option) {
+      dailyChoice[course] = option;
+      const field = document.querySelectorAll("#dailyCard .daily-course")[course];
+      field.classList.remove("missing");
+      field.querySelectorAll("button").forEach((btn, i) => btn.setAttribute("aria-pressed", i === option));
+    }
+
+    function addDailyMenu() {
+      const missing = [...document.querySelectorAll("#dailyCard .daily-course")].filter((field, c) => {
+        const empty = dailyChoice[c] === undefined;
+        field.classList.toggle("missing", empty);
+        return empty;
+      });
+      if (missing.length) {
+        missing[0].scrollIntoView({ block: "center" });
+        return;
+      }
+      const line = dailyLine(CONFIG.dailyMenu.courses.map((course, c) => dailyDish(course.options[dailyChoice[c]])), 1);
+      const found = cart.find(c => c.key === line.key);
+      if (found) found.qty += 1;
+      else cart.push(line);
+      dailyChoice = [];
+      renderDaily();
+      syncCartUI();
+    }
+
+    function dailyLine(dishes, qty) {
+      const names = lang => dishes.map(d => d[lang]).join(", ");
+      return {
+        key: "menu_" + dishes.map(d => d.id).join("."), catId: "menu",
+        nameEs: I18N.es.dailyTitle, nameEn: I18N.en.dailyTitle, nameDe: I18N.de.dailyTitle,
+        detailEs: names("es"), detailEn: names("en"), detailDe: names("de"),
+        sizeEs: "Unidad", price: CONFIG.dailyMenu.price, qty
+      };
+    }
+
+    // Menú guardado en la pestaña: solo vuelve si sus platos siguen en el menú de hoy
+    function dailyLineFromKey(key, qty) {
+      if (!CONFIG.dailyMenu) return null;
+      const ids = key.slice(5).split(".");
+      const dishes = CONFIG.dailyMenu.courses.map((course, c) => course.options.map(dailyDish).find(d => d.id === ids[c]));
+      return dishes.every(Boolean) ? dailyLine(dishes, qty) : null;
+    }
+
+    // Eventos: próxima fecha de cada uno; al tocarlo se abre la reserva con ese día y hora
+    function nextEventDay(event) {
+      const now = madridNow();
+      const isPast = day => day < now.day || (day === now.day && now.min >= toMinutes(event.time));
+      if (event.date) {
+        const day = Date.parse(event.date + "T00:00:00Z");
+        return isPast(day) ? null : day;
+      }
+      const day = addDays(now.day, (event.weekday - new Date(now.day).getUTCDay() + 7) % 7);
+      return isPast(day) ? addDays(day, 7) : day;
+    }
+
+    function renderEvents() {
+      const t = I18N[currentLang];
+      document.getElementById("eventCards").innerHTML = CONFIG.events
+        .map(event => ({ event, day: nextEventDay(event) }))
+        .filter(e => e.day !== null)
+        .sort((a, b) => a.day - b.day)
+        .map(({ event, day }) => {
+          const name = dayName(day, { weekday: "long", day: "numeric", month: "long" });
+          const when = t.eventAt.replace("{day}", name.charAt(0).toUpperCase() + name.slice(1)).replace("{time}", shortClock(toMinutes(event.time)));
+          return `<button type="button" class="event-card" onclick="openBooking(${day}, '${event.time}')"><strong>${event[currentLang]}</strong>${when}<u>${t.eventBook}</u></button>`;
+        }).join("");
+    }
+
+    // ¿Algo más?: bebidas si el pedido no lleva ninguna; comida si solo lleva bebidas. El menú del día ya incluye las dos cosas
+    let suggested = false;
+    let suggestions = [];
+
+    function pickSuggestions() {
+      const drinks = c => c.catId === "bebidas" || c.catId === "copas";
+      if (cart.some(c => c.catId === "menu")) return [];
+      const ids = !cart.some(drinks) ? CONFIG.suggestDrinks : cart.every(drinks) ? CONFIG.suggestFood : [];
+      return ids.filter(id => !isSoldOut(id) && !findDish(id).item.allergens.some(a => excludedAllergens.includes(a)));
+    }
+
+    function renderSuggestions() {
+      const t = I18N[currentLang];
+      if (!suggestions.length) return;
+      document.getElementById("moreQuestion").textContent = CONFIG.suggestDrinks.includes(suggestions[0]) ? t.moreDrink : t.moreFood;
+      document.getElementById("moreRows").innerHTML = suggestions.map(id => {
+        const { cat, item } = findDish(id);
+        const qty = getCartQty(`${id}_0`);
+        return `
+          <div class="more-row">
+            <img src="${item.image}" alt="" />
+            <span><strong>${tr(item, "name")}</strong><small>${eur(item.prices[0].amount)}</small></span>
+            <span class="qty-box">
+              ${qty ? `<button type="button" class="step-sq-btn" aria-label="Restar" onclick="stepQty('${id}_0', -1)">−</button><b>${qty}</b>` : ""}
+              <button type="button" class="step-sq-btn" aria-label="Sumar" onclick="addDish('${cat.id}', '${id}', 0)">+</button>
+            </span>
+          </div>`;
+      }).join("");
+    }
+
+    // El pedido se guarda en la pestaña (solo qué plato y cuántos: los precios salen siempre de la carta)
+    function saveOrder() {
+      tabStore.set("pedido", JSON.stringify({
+        items: cart.map(c => [c.key, c.qty]),
+        mode: deliveryMode,
+        place: document.getElementById("locationDetailInput").value,
+        notes: document.getElementById("orderExtraNotes").value,
+        sent: orderSent
+      }));
+    }
+
+    function restoreOrder() {
+      let saved = null;
+      try { saved = JSON.parse(tabStore.get("pedido")); } catch (e) {}
+      const mode = saved && (saved.mode !== "table" || canOrderAtTable) && (saved.mode !== "delivery" || canOrderDelivery) ? saved.mode : deliveryMode;
+      if (saved) {
+        saved.items.forEach(([key, qty]) => {
+          if (key.startsWith("menu_")) {
+            const line = dailyLineFromKey(key, qty);
+            if (line) cart.push(line);
+            return;
+          }
+          const [itemId, priceIdx] = key.split("_");
+          const dish = findDish(itemId);
+          if (dish && dish.item.prices[priceIdx] && !isSoldOut(itemId)) cart.push(cartLine(dish.cat.id, dish.item, Number(priceIdx), qty));
+        });
+        orderSent = saved.sent;
+        document.getElementById("orderExtraNotes").value = saved.notes;
+      }
+      document.getElementById("btnModeTable").style.display = canOrderAtTable ? "" : "none";
+      document.getElementById("btnModeDelivery").style.display = canOrderDelivery ? "" : "none";
+      document.getElementById("serviceRow").hidden = !canOrderAtTable;
+      setDeliveryMode(mode);
+      if (saved && mode === saved.mode) document.getElementById("locationDetailInput").value = saved.place;
+      saveOrder();
+    }
+
+    function cartLine(catId, item, priceIdx, qty) {
+      const p = item.prices[priceIdx];
+      return { key: `${item.id}_${priceIdx}`, catId, nameEs: item.nameEs, nameEn: item.nameEn, nameDe: item.nameDe, sizeEs: p.label, price: p.amount, qty };
+    }
+
+    function emptyCart() {
+      cart = [];
+      orderSent = false;
+      suggested = false;
+      closeSheet("moreOverlay");
+      document.getElementById("orderExtraNotes").value = "";
+      renderMenu();
+      syncCartUI();
+      closeCartSheet();
+    }
 
     function eur(n) {
       return n.toFixed(2).replace(".", ",") + " €";
@@ -2495,10 +3316,18 @@
 
       document.getElementById("orderExtraNotes").placeholder = t.notesPlaceholder;
 
+      const place = document.getElementById("locationDetailInput");
+      place.value = translateChip(place.value, lang);
+
       renderGallery();
+      renderEvents();
+      renderDaily();
+      renderService();
       renderAllergenPanel();
       renderMenu();
       renderLocationSubpanel();
+      renderBooking();
+      updateOpenState();
       syncCartUI();
       setHeroPhotosArea();
     }
@@ -2535,7 +3364,7 @@
     function renderGallery() {
       const strip = document.getElementById("galleryStrip");
       strip.innerHTML = GALLERY_ITEMS.map(g => {
-        const title = currentLang === "es" ? g.es : g.en;
+        const title = g[currentLang];
         return `
           <div class="photo-card" onclick="openMenuView()">
             <img src="${g.url}" alt="${title}" onerror="this.src=makeFallbackArt('${title.replace(/'/g, '')}')" />
@@ -2564,7 +3393,7 @@
       const grid = document.getElementById("allergenCirclesGrid");
       grid.innerHTML = ALLERGENS.map(a => {
         const isEx = excludedAllergens.includes(a.id);
-        const label = currentLang === "es" ? a.es : a.en;
+        const label = a[currentLang];
         return `
           <button type="button" class="al-circle-item ${isEx ? 'excluded' : ''}" onclick="toggleExcludeAllergen('${a.id}')">
             <span class="al-circle-ring">${a.svg}</span>
@@ -2577,7 +3406,7 @@
       tagsContainer.innerHTML = excludedAllergens.map(alId => {
         const info = ALLERGENS.find(a => a.id === alId);
         if (!info) return "";
-        const label = currentLang === "es" ? info.es : info.en;
+        const label = info[currentLang];
         return `
           <button type="button" class="active-al-pill" onclick="toggleExcludeAllergen('${alId}')">
             <span>${t.avoidPrefix}${label}</span>
@@ -2615,8 +3444,8 @@
         if (!items.length) return null;
 
         const rows = items.map(it => {
-          const title = currentLang === "es" ? it.nameEs : it.nameEn;
-          const desc = currentLang === "es" ? it.descEs : it.descEn;
+          const title = tr(it, "name");
+          const desc = tr(it, "desc");
           const rowHasQty = it.prices.some((_, idx) => getCartQty(`${it.id}_${idx}`) > 0);
 
           const btns = it.prices.map((p, idx) => {
@@ -2649,11 +3478,8 @@
             `;
           }).join("");
 
-          const alIcons = (it.allergens || []).map(alId => {
-            const info = ALLERGENS.find(a => a.id === alId);
-            const alName = info ? (currentLang === "es" ? info.es : info.en) : "";
-            return info ? `<span class="al-svg-badge" role="img" aria-label="${alName}">${info.svg}</span>` : "";
-          }).join("");
+          const alIcons = allergenIcons(it.allergens);
+          const soldOut = isSoldOut(it.id);
 
           const thumbHtml = it.image ? `
             <button
@@ -2664,6 +3490,7 @@
               title="${t.zoomPhotoHint}"
             >
               <img src="${it.image}" alt="${title.replace(/"/g, '&quot;')}" loading="lazy" onerror="this.src=makeFallbackArt('${title.replace(/'/g, '')}')" />
+              ${CONFIG.topDishes.includes(it.id) && !soldOut ? `<span class="top-badge">★ ${t.topDish}</span>` : ""}
               <span class="dish-thumb-zoom" aria-hidden="true">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
@@ -2674,7 +3501,7 @@
           ` : '';
 
           return `
-            <div class="dish-row ${rowHasQty ? 'has-qty' : ''} ${thumbHtml ? 'has-photo' : ''} ${it.prices.length === 1 ? 'one-price' : ''}">
+            <div class="dish-row ${soldOut ? 'sold-out' : ''} ${rowHasQty ? 'has-qty' : ''} ${thumbHtml ? 'has-photo' : ''} ${it.prices.length === 1 ? 'one-price' : ''}">
               ${thumbHtml}
               <div class="dish-meta">
                 <div class="dish-title-line">
@@ -2684,13 +3511,13 @@
               </div>
               <div class="dish-foot">
                 <div class="dish-als">${alIcons}</div>
-                <div class="price-pills">${btns}</div>
+                <div class="price-pills">${soldOut ? `<span class="sold-out-tag">${t.soldOut}</span>` : btns}</div>
               </div>
             </div>
           `;
         }).join("");
 
-        const title = currentLang === "es" ? cat.titleEs : cat.titleEn;
+        const title = tr(cat, "title");
         return { cat, title, rows };
       }).filter(Boolean);
 
@@ -2705,7 +3532,7 @@
         const group = parts.filter(p => p.cat.id === main.id || p.cat.inside === main.id);
         if (!group.length) return "";
         const header = main.subs
-          ? `<h3 class="menu-card-title serif">${currentLang === "es" ? main.navEs : main.navEn}</h3>`
+          ? `<h3 class="menu-card-title serif">${tr(main, "nav")}</h3>`
           : `<h3 class="menu-card-title serif">${group[0].title}</h3>`;
 
         return `
@@ -2732,7 +3559,7 @@
       const n = excludedAllergens.length;
       const markup = MENU_CATEGORIES
         .filter(cat => !cat.inside)
-        .map(cat => `<button type="button" data-sec="${cat.id}" onclick="goToSection('${cat.id}')" ${document.getElementById("sec-" + cat.id) ? "" : "disabled"}>${currentLang === "es" ? cat.navEs : cat.navEn}</button>`)
+        .map(cat => `<button type="button" data-sec="${cat.id}" onclick="goToSection('${cat.id}')" ${document.getElementById("sec-" + cat.id) ? "" : "disabled"}>${tr(cat, "nav")}</button>`)
         .join("") + `<button type="button" class="al-nav-btn ${open ? "open" : ""} ${n ? "has-filter" : ""}" aria-expanded="${open}" onclick="toggleAllergenPanel()">${I18N[currentLang].allergenPanelTitle}${n ? `<span class="al-nav-count">${n}</span>` : `<span class="al-nav-chevron" aria-hidden="true">${open ? "▲" : "▼"}</span>`}</button>`;
       if (nav.dataset.markup !== markup) {
         nav.dataset.markup = markup;
@@ -2786,9 +3613,9 @@
       const it = cat.items.find(i => i.id === activeDishModal.itemId);
       if (!it || !it.image) return;
 
-      const title = currentLang === "es" ? it.nameEs : it.nameEn;
-      const desc = currentLang === "es" ? it.descEs : it.descEn;
-      const catTitle = currentLang === "es" ? cat.titleEs : cat.titleEn;
+      const title = tr(it, "name");
+      const desc = tr(it, "desc");
+      const catTitle = tr(cat, "title");
 
       document.getElementById("dishModalCat").textContent = catTitle;
       document.getElementById("dishModalTitle").textContent = title;
@@ -2810,7 +3637,7 @@
       const alChips = (it.allergens || []).map(alId => {
         const info = ALLERGENS.find(a => a.id === alId);
         if (!info) return "";
-        const alName = currentLang === "es" ? info.es : info.en;
+        const alName = info[currentLang];
         return `<span class="dish-modal-al-chip">${info.svg}<span>${alName}</span></span>`;
       }).join("");
       alWrap.innerHTML = alChips;
@@ -2846,7 +3673,9 @@
         `;
       }).join("");
 
-      document.getElementById("dishModalPrices").innerHTML = btns;
+      const soldOut = isSoldOut(it.id);
+      document.getElementById("dishModalPrices").innerHTML = soldOut ? `<span class="sold-out-tag">${t.soldOut}</span>` : btns;
+      document.querySelector(".dish-modal-actions > span").style.display = soldOut ? "none" : "";
     }
 
     document.addEventListener("keydown", (e) => {
@@ -2857,23 +3686,15 @@
 
     // Carrito y pedido por WhatsApp
     function addDish(catId, itemId, priceIdx) {
+      if (isSoldOut(itemId)) return;
       const cat = MENU_CATEGORIES.find(c => c.id === catId);
       const item = cat.items.find(i => i.id === itemId);
-      const p = item.prices[priceIdx];
       const key = `${itemId}_${priceIdx}`;
       const found = cart.find(c => c.key === key);
       if (found) {
         found.qty += 1;
       } else {
-        cart.push({
-          key,
-          catId,
-          nameEs: item.nameEs,
-          nameEn: item.nameEn,
-          sizeEs: p.label,
-          price: p.amount,
-          qty: 1
-        });
+        cart.push(cartLine(catId, item, priceIdx, 1));
       }
       renderMenu();
       syncCartUI();
@@ -2886,7 +3707,7 @@
       if (cart[idx].qty <= 0) cart.splice(idx, 1);
       renderMenu();
       syncCartUI();
-      if (!cart.length) closeCartSheet();
+      if (!cart.length) emptyCart();
     }
 
     function syncCartUI() {
@@ -2902,13 +3723,13 @@
       document.getElementById("floatingCart").classList.toggle("visible", count > 0);
 
       document.getElementById("cartLinesContainer").innerHTML = cart.map(c => {
-        const displayTitle = currentLang === "es" ? c.nameEs : c.nameEn;
+        const displayTitle = tr(c, "name");
         const displaySize = t.sizes[c.sizeEs] || c.sizeEs;
         return `
           <div class="cart-row">
             <div>
               <strong>${displayTitle}</strong>
-              <div style="font-size:0.76rem; color:var(--text-secondary);">${c.sizeEs !== "Unidad" ? displaySize + " · " : ""}${eur(c.price)}</div>
+              <div style="font-size:0.76rem; color:var(--text-secondary);">${c.detailEs ? tr(c, "detail") + " · " : ""}${c.sizeEs !== "Unidad" ? displaySize + " · " : ""}${eur(c.price)}</div>
             </div>
             <div class="qty-box">
               <button type="button" class="step-sq-btn" onclick="stepQty('${c.key}', -1)">−</button>
@@ -2922,6 +3743,9 @@
       const hasVariados = cart.some(c => c.catId === "variados");
       document.getElementById("minOrderAlert").style.display =
         (deliveryMode === "delivery" && hasVariados && sum < 15) ? "block" : "none";
+      document.getElementById("emptyCartBtn").textContent = orderSent ? t.newOrder : t.emptyCart;
+      renderSuggestions();
+      saveOrder();
     }
 
     function setDeliveryMode(mode) {
@@ -2936,7 +3760,7 @@
         document.getElementById(m.btn).classList.toggle("selected", active);
         document.getElementById(m.badge).textContent = active ? "✓" : "";
       });
-      document.getElementById("locationDetailInput").value = "";
+      document.getElementById("locationDetailInput").value = mode === "table" ? savedTable() : "";
       renderLocationSubpanel();
       syncCartUI();
     }
@@ -2973,10 +3797,13 @@
     function selectQuickLocation(val) {
       const input = document.getElementById("locationDetailInput");
       input.value = val;
+      if (deliveryMode === "table") tabStore.set("numero-mesa", val);
       renderLocationSubpanel();
+      saveOrder();
     }
 
     function openCartSheet() {
+      updateOpenState();
       renderLocationSubpanel();
       syncCartUI();
       document.getElementById("cartOverlay").classList.add("open");
@@ -2986,10 +3813,24 @@
       document.getElementById("cartOverlay").classList.remove("open");
     }
 
-    function checkoutWhatsapp() {
+    function checkoutWhatsapp(fromSuggestions) {
       if (!cart.length) return;
+      if (!updateOpenState()) {
+        closeSheet("moreOverlay");
+        return;
+      }
+      if (!fromSuggestions && !suggested && !orderSent) {
+        suggested = true;
+        suggestions = pickSuggestions();
+        if (suggestions.length) {
+          renderSuggestions();
+          openSheet("moreOverlay");
+          return;
+        }
+      }
+      closeSheet("moreOverlay");
       const sum = cart.reduce((s, c) => s + c.qty * c.price, 0);
-      const locDetail = document.getElementById("locationDetailInput").value.trim();
+      const locDetail = translateChip(document.getElementById("locationDetailInput").value.trim(), "es");
       const notes = document.getElementById("orderExtraNotes").value.trim();
 
       let modeLabel = "En mesa (local)";
@@ -2998,7 +3839,7 @@
 
       let text = `Hola *${CONFIG.name}*, me gustaría hacer este pedido:\n\n`;
       cart.forEach(c => {
-        const tag = c.sizeEs !== "Unidad" ? ` (${c.sizeEs})` : "";
+        const tag = c.detailEs ? ` (${c.detailEs})` : c.sizeEs !== "Unidad" ? ` (${c.sizeEs})` : "";
         text += `• ${c.qty}x ${c.nameEs}${tag} — ${eur(c.qty * c.price)}\n`;
       });
       text += `\n*Total estimado:* ${eur(sum)}`;
@@ -3010,6 +3851,8 @@
       if (notes) text += `\n*Observaciones:* ${notes}`;
 
       window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+      orderSent = true;
+      syncCartUI();
     }
 
     // El pase de fotos llega justo hasta el botón de la carta, ocupe lo que ocupe el texto
@@ -3078,6 +3921,9 @@
     else window.addEventListener("load", startHeroPhotos);
 
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(() => {});
+    ["locationDetailInput", "orderExtraNotes"].forEach(id => document.getElementById(id).addEventListener("input", saveOrder));
+    setInterval(updateOpenState, 15000);
+    restoreOrder();
     setLang("es");
   </script>
 </body>
