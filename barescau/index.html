@@ -1710,6 +1710,7 @@
     .daily-course .choice-chips button { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 3px 7px; }
     .daily-course .al-svg-badge { width: 19px; height: 19px; }
     .daily-note { margin: 14px 0; color: var(--text-secondary); font-size: 0.86rem; }
+    .dish-num { color: var(--gold-light); font-weight: 800; font-variant-numeric: tabular-nums; }
     .hero-tagline { color: #e6e2d8; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 0, 0, 0.8); }
   </style>
 </head>
@@ -2665,6 +2666,8 @@
       { es: "Pa amb Oli de Atún y Trampó", en: "Tuna & Trampó Pa amb Oli", de: "Pa amb Oli mit Thunfisch und Trampó", url: "pa-amb-oli-atun.jpg" }
     ];
 
+    // num: número del plato, por secciones (101 Variados, 201 Pa amb oli, 301 Bocadillos, 401 Hamburguesas, 501 Bebidas y 551 Copas).
+    // Un plato nuevo coge el siguiente libre de su sección. Si se quita un plato, los demás conservan su número
     const MENU_CATEGORIES = [
       {
         id: "variados",
@@ -2675,17 +2678,17 @@
         titleEn: "Traditional Mallorcan Tapas (Variados)",
         titleDe: "Variados (mallorquinische Tapas)",
         items: [
-          { id: "v1", image: "caminantes.jpg", nameEs: "Caminantes", nameEn: "Caminantes (Braised Trotters)", nameDe: "Caminantes (geschmorte Schweinefüße)", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 6.00 }] },
-          { id: "v2", image: "lengua.jpg", nameEs: "Lengua", nameEn: "Braised Beef Tongue in Sauce", nameDe: "Rinderzunge in Sauce", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
-          { id: "v3", image: "callos.jpg", nameEs: "Callos", nameEn: "Traditional Spanish Tripe Stew", nameDe: "Callos (spanischer Kutteleintopf)", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
-          { id: "v4", image: "freixura.jpg", nameEs: "Freixura", nameEn: "Mallorcan Lamb Offal Fry", nameDe: "Freixura (mallorquinische Lamm-Innereien)", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
-          { id: "v5", image: "frito-matanzas.jpg", nameEs: "Frito Matanzas", nameEn: "Traditional Mallorcan Pork Fry", nameDe: "Frito Matanzas (mallorquinische Schweinepfanne)", allergens: [], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
-          { id: "v6", image: "variado-higado.jpg", nameEs: "Hígado", nameEn: "Pan-Seared Liver with Garlic & Parsley", nameDe: "Leber mit Knoblauch und Petersilie", allergens: [], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
-          { id: "v7", image: "variado-albondigas-higado.jpg", nameEs: "Albóndigas", nameEn: "Homemade Meatballs in Sauce", nameDe: "Hausgemachte Fleischbällchen in Sauce", allergens: ["gluten", "huevo"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
-          { id: "v8", image: "frito-sepia.jpg", nameEs: "Sepia en salsa", nameEn: "Cuttlefish in Rich Sauce", nameDe: "Sepia in Sauce", allergens: ["moluscos", "sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
-          { id: "v9", image: "costilla-horno.jpg", nameEs: "Costilla al horno", nameEn: "Slow-Roasted Pork Ribs", nameDe: "Schweinerippchen aus dem Ofen", allergens: [], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
-          { id: "v10", image: "variado-ensaladilla.jpg", nameEs: "Lomo en salsa con champiñones", nameEn: "Pork Loin in Mushroom Sauce", nameDe: "Schweinelende in Champignonsauce", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
-          { id: "v11", image: "costilla-salsa.jpg", nameEs: "Costilla con salsa", nameEn: "Pork Ribs in Savory Sauce", nameDe: "Schweinerippchen in Sauce", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 2.50 }, { label: "Grande", amount: 5.00 }] }
+          { id: "v1", num: 101, image: "caminantes.jpg", nameEs: "Caminantes", nameEn: "Caminantes (Braised Trotters)", nameDe: "Caminantes (geschmorte Schweinefüße)", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 6.00 }] },
+          { id: "v2", num: 102, image: "lengua.jpg", nameEs: "Lengua", nameEn: "Braised Beef Tongue in Sauce", nameDe: "Rinderzunge in Sauce", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
+          { id: "v3", num: 103, image: "callos.jpg", nameEs: "Callos", nameEn: "Traditional Spanish Tripe Stew", nameDe: "Callos (spanischer Kutteleintopf)", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
+          { id: "v4", num: 104, image: "freixura.jpg", nameEs: "Freixura", nameEn: "Mallorcan Lamb Offal Fry", nameDe: "Freixura (mallorquinische Lamm-Innereien)", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
+          { id: "v5", num: 105, image: "frito-matanzas.jpg", nameEs: "Frito Matanzas", nameEn: "Traditional Mallorcan Pork Fry", nameDe: "Frito Matanzas (mallorquinische Schweinepfanne)", allergens: [], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
+          { id: "v6", num: 106, image: "variado-higado.jpg", nameEs: "Hígado", nameEn: "Pan-Seared Liver with Garlic & Parsley", nameDe: "Leber mit Knoblauch und Petersilie", allergens: [], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
+          { id: "v7", num: 107, image: "variado-albondigas-higado.jpg", nameEs: "Albóndigas", nameEn: "Homemade Meatballs in Sauce", nameDe: "Hausgemachte Fleischbällchen in Sauce", allergens: ["gluten", "huevo"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
+          { id: "v8", num: 108, image: "frito-sepia.jpg", nameEs: "Sepia en salsa", nameEn: "Cuttlefish in Rich Sauce", nameDe: "Sepia in Sauce", allergens: ["moluscos", "sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
+          { id: "v9", num: 109, image: "costilla-horno.jpg", nameEs: "Costilla al horno", nameEn: "Slow-Roasted Pork Ribs", nameDe: "Schweinerippchen aus dem Ofen", allergens: [], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
+          { id: "v10", num: 110, image: "variado-ensaladilla.jpg", nameEs: "Lomo en salsa con champiñones", nameEn: "Pork Loin in Mushroom Sauce", nameDe: "Schweinelende in Champignonsauce", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 3.50 }, { label: "Grande", amount: 5.00 }] },
+          { id: "v11", num: 111, image: "costilla-salsa.jpg", nameEs: "Costilla con salsa", nameEn: "Pork Ribs in Savory Sauce", nameDe: "Schweinerippchen in Sauce", allergens: ["sulfitos"], prices: [{ label: "Mediano", amount: 2.50 }, { label: "Grande", amount: 5.00 }] }
         ]
       },
       {
@@ -2697,23 +2700,23 @@
         titleEn: "Mallorcan Bread with Olive Oil & Tomato (Pa amb Oli)",
         titleDe: "Pa amb Oli (Brot mit Olivenöl und Tomate)",
         items: [
-          { id: "p1", image: "pa-amb-oli-jamon.jpg", nameEs: "Pa amb Oli Jamón", nameEn: "Pa amb Oli · Cured Ham", nameDe: "Pa amb Oli · Serrano-Schinken", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.00 }] },
-          { id: "p2", image: "pa-amb-oli-queso.jpg", nameEs: "Pa amb Oli Queso", nameEn: "Pa amb Oli · Cheese", nameDe: "Pa amb Oli · Käse", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.00 }] },
-          { id: "p3", image: "pa-amb-oli-atun.jpg", nameEs: "Pa amb Oli Atún", nameEn: "Pa amb Oli · Tuna", nameDe: "Pa amb Oli · Thunfisch", allergens: ["gluten", "pescado"], prices: [{ label: "Unidad", amount: 3.00 }] },
-          { id: "p4", image: "pa-amb-oli-sardinillas.jpg", nameEs: "Pa amb Oli Sardinillas picantes", nameEn: "Pa amb Oli · Spicy Baby Sardines", nameDe: "Pa amb Oli · Pikante Sardinen", allergens: ["gluten", "pescado"], prices: [{ label: "Unidad", amount: 3.00 }] },
-          { id: "p5", image: "bocadillo-anchoas.jpg", nameEs: "Pa amb Oli Anchoas", nameEn: "Pa amb Oli · Anchovies", nameDe: "Pa amb Oli · Sardellen", allergens: ["gluten", "pescado"], prices: [{ label: "Unidad", amount: 3.00 }] },
-          { id: "p6", image: "pa-amb-oli-anchoas-queso.jpg", nameEs: "Pa amb Oli Anchoas con queso", nameEn: "Pa amb Oli · Anchovies & Cheese", nameDe: "Pa amb Oli · Sardellen und Käse", allergens: ["gluten", "pescado", "lacteos"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "p7", image: "pa-amb-oli-pollo.jpg", nameEs: "Pa amb Oli Pollo", nameEn: "Pa amb Oli · Grilled Chicken", nameDe: "Pa amb Oli · Hähnchen", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "p8", image: "pa-amb-oli-pollo-queso.jpg", nameEs: "Pa amb Oli Pollo queso", nameEn: "Pa amb Oli · Chicken & Cheese", nameDe: "Pa amb Oli · Hähnchen und Käse", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "p9", image: "pa-amb-oli-pollo-queso-bacon.jpg", nameEs: "Pa amb Oli Pollo queso bacon", nameEn: "Pa amb Oli · Chicken, Cheese & Bacon", nameDe: "Pa amb Oli · Hähnchen, Käse und Bacon", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 4.00 }] },
-          { id: "p10", image: "pa-amb-oli-lomo.jpg", nameEs: "Pa amb Oli Lomo", nameEn: "Pa amb Oli · Pork Loin", nameDe: "Pa amb Oli · Schweinelende", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "p11", image: "pa-amb-oli-lomo-queso.jpg", nameEs: "Pa amb Oli Lomo queso", nameEn: "Pa amb Oli · Pork Loin & Cheese", nameDe: "Pa amb Oli · Schweinelende und Käse", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "p12", image: "pa-amb-oli-lomo-queso-bacon.jpg", nameEs: "Pa amb Oli Lomo queso bacon", nameEn: "Pa amb Oli · Pork Loin, Cheese & Bacon", nameDe: "Pa amb Oli · Schweinelende, Käse und Bacon", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 4.00 }] },
-          { id: "p13", image: "pa-amb-oli-salchichas.jpg", nameEs: "Pa amb Oli Salchichas", nameEn: "Pa amb Oli · Sausages", nameDe: "Pa amb Oli · Würstchen", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "p14", image: "pa-amb-oli-panceta.jpg", nameEs: "Pa amb Oli Panceta", nameEn: "Pa amb Oli · Crispy Pork Belly", nameDe: "Pa amb Oli · Knuspriger Schweinebauch", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "p15", image: "pa-amb-oli-camaiot.jpg", nameEs: "Pa amb Oli Camaiot", nameEn: "Pa amb Oli · Traditional Mallorcan Camaiot", nameDe: "Pa amb Oli · Camaiot (mallorquinische Wurst)", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "p16", image: "pa-amb-oli-tortilla.jpg", nameEs: "Pa amb Oli Tortilla", nameEn: "Pa amb Oli · Spanish Omelette", nameDe: "Pa amb Oli · Spanisches Omelett", allergens: ["gluten", "huevo"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "p17", image: "pa-amb-oli-pinchos.jpg", nameEs: "Pa amb Oli Pinchos", nameEn: "Pa amb Oli · Marinated Pork Skewers", nameDe: "Pa amb Oli · Marinierte Fleischspieße", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] }
+          { id: "p1", num: 201, image: "pa-amb-oli-jamon.jpg", nameEs: "Pa amb Oli Jamón", nameEn: "Pa amb Oli · Cured Ham", nameDe: "Pa amb Oli · Serrano-Schinken", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.00 }] },
+          { id: "p2", num: 202, image: "pa-amb-oli-queso.jpg", nameEs: "Pa amb Oli Queso", nameEn: "Pa amb Oli · Cheese", nameDe: "Pa amb Oli · Käse", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.00 }] },
+          { id: "p3", num: 203, image: "pa-amb-oli-atun.jpg", nameEs: "Pa amb Oli Atún", nameEn: "Pa amb Oli · Tuna", nameDe: "Pa amb Oli · Thunfisch", allergens: ["gluten", "pescado"], prices: [{ label: "Unidad", amount: 3.00 }] },
+          { id: "p4", num: 204, image: "pa-amb-oli-sardinillas.jpg", nameEs: "Pa amb Oli Sardinillas picantes", nameEn: "Pa amb Oli · Spicy Baby Sardines", nameDe: "Pa amb Oli · Pikante Sardinen", allergens: ["gluten", "pescado"], prices: [{ label: "Unidad", amount: 3.00 }] },
+          { id: "p5", num: 205, image: "bocadillo-anchoas.jpg", nameEs: "Pa amb Oli Anchoas", nameEn: "Pa amb Oli · Anchovies", nameDe: "Pa amb Oli · Sardellen", allergens: ["gluten", "pescado"], prices: [{ label: "Unidad", amount: 3.00 }] },
+          { id: "p6", num: 206, image: "pa-amb-oli-anchoas-queso.jpg", nameEs: "Pa amb Oli Anchoas con queso", nameEn: "Pa amb Oli · Anchovies & Cheese", nameDe: "Pa amb Oli · Sardellen und Käse", allergens: ["gluten", "pescado", "lacteos"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "p7", num: 207, image: "pa-amb-oli-pollo.jpg", nameEs: "Pa amb Oli Pollo", nameEn: "Pa amb Oli · Grilled Chicken", nameDe: "Pa amb Oli · Hähnchen", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "p8", num: 208, image: "pa-amb-oli-pollo-queso.jpg", nameEs: "Pa amb Oli Pollo queso", nameEn: "Pa amb Oli · Chicken & Cheese", nameDe: "Pa amb Oli · Hähnchen und Käse", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "p9", num: 209, image: "pa-amb-oli-pollo-queso-bacon.jpg", nameEs: "Pa amb Oli Pollo queso bacon", nameEn: "Pa amb Oli · Chicken, Cheese & Bacon", nameDe: "Pa amb Oli · Hähnchen, Käse und Bacon", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 4.00 }] },
+          { id: "p10", num: 210, image: "pa-amb-oli-lomo.jpg", nameEs: "Pa amb Oli Lomo", nameEn: "Pa amb Oli · Pork Loin", nameDe: "Pa amb Oli · Schweinelende", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "p11", num: 211, image: "pa-amb-oli-lomo-queso.jpg", nameEs: "Pa amb Oli Lomo queso", nameEn: "Pa amb Oli · Pork Loin & Cheese", nameDe: "Pa amb Oli · Schweinelende und Käse", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "p12", num: 212, image: "pa-amb-oli-lomo-queso-bacon.jpg", nameEs: "Pa amb Oli Lomo queso bacon", nameEn: "Pa amb Oli · Pork Loin, Cheese & Bacon", nameDe: "Pa amb Oli · Schweinelende, Käse und Bacon", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 4.00 }] },
+          { id: "p13", num: 213, image: "pa-amb-oli-salchichas.jpg", nameEs: "Pa amb Oli Salchichas", nameEn: "Pa amb Oli · Sausages", nameDe: "Pa amb Oli · Würstchen", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "p14", num: 214, image: "pa-amb-oli-panceta.jpg", nameEs: "Pa amb Oli Panceta", nameEn: "Pa amb Oli · Crispy Pork Belly", nameDe: "Pa amb Oli · Knuspriger Schweinebauch", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "p15", num: 215, image: "pa-amb-oli-camaiot.jpg", nameEs: "Pa amb Oli Camaiot", nameEn: "Pa amb Oli · Traditional Mallorcan Camaiot", nameDe: "Pa amb Oli · Camaiot (mallorquinische Wurst)", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "p16", num: 216, image: "pa-amb-oli-tortilla.jpg", nameEs: "Pa amb Oli Tortilla", nameEn: "Pa amb Oli · Spanish Omelette", nameDe: "Pa amb Oli · Spanisches Omelett", allergens: ["gluten", "huevo"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "p17", num: 217, image: "pa-amb-oli-pinchos.jpg", nameEs: "Pa amb Oli Pinchos", nameEn: "Pa amb Oli · Marinated Pork Skewers", nameDe: "Pa amb Oli · Marinierte Fleischspieße", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 3.50 }] }
         ]
       },
       {
@@ -2725,18 +2728,18 @@
         titleEn: "Sandwiches & Half Rolls",
         titleDe: "Brötchen und halbe Brötchen",
         items: [
-          { id: "b1", image: "trampo.jpg", nameEs: "Trampó", nameEn: "Trampó (Mallorcan Tomato & Pepper Salad)", nameDe: "Trampó (mallorquinischer Tomaten-Paprika-Salat)", allergens: [], prices: [{ label: "Unidad", amount: 1.50 }] },
-          { id: "b2", image: "panecillo-jamon.jpg", nameEs: "Panecillo tipo Jamón", nameEn: "Cured Ham Roll", nameDe: "Brötchen mit Serrano-Schinken", allergens: ["gluten"], prices: [{ label: "Entero", amount: 3.00 }] },
-          { id: "b3", image: "panecillo-lomo.jpg", nameEs: "Panecillo tipo Lomo", nameEn: "Grilled Pork Loin Roll", nameDe: "Brötchen mit Schweinelende", allergens: ["gluten"], prices: [{ label: "Entero", amount: 3.50 }] },
-          { id: "b4", image: "panecillo-pollo.jpg", nameEs: "Panecillo tipo Pollo", nameEn: "Grilled Chicken Roll", nameDe: "Brötchen mit Hähnchen", allergens: ["gluten"], prices: [{ label: "Entero", amount: 3.50 }] },
-          { id: "b5", image: "panecillo-lomo-queso-bacon.jpg", nameEs: "Panecillo Lomo Queso-Bacon", nameEn: "Pork Loin, Cheese & Bacon Roll", nameDe: "Brötchen mit Schweinelende, Käse und Bacon", allergens: ["gluten", "lacteos"], prices: [{ label: "Entero", amount: 3.80 }] },
-          { id: "b6", image: "panecillo-pollo-queso-bacon.jpg", nameEs: "Panecillo Pollo Queso-Bacon", nameEn: "Chicken, Cheese & Bacon Roll", nameDe: "Brötchen mit Hähnchen, Käse und Bacon", allergens: ["gluten", "lacteos"], prices: [{ label: "Entero", amount: 3.80 }] },
-          { id: "b7", image: "panecillo-tortilla.jpg", nameEs: "Panecillo Tortilla", nameEn: "Spanish Omelette Roll", nameDe: "Brötchen mit spanischem Omelett", allergens: ["gluten", "huevo"], prices: [{ label: "Entero", amount: 3.50 }] },
-          { id: "b8", image: "panecillo-panceta.jpg", nameEs: "Panecillo Panceta", nameEn: "Crispy Pork Belly Roll", nameDe: "Brötchen mit Schweinebauch", allergens: ["gluten"], prices: [{ label: "Entero", amount: 3.50 }] },
-          { id: "b9", image: "panecillo-pinchos.jpg", nameEs: "Panecillo Pinchos", nameEn: "Marinated Pork Skewers Roll", nameDe: "Brötchen mit marinierten Fleischspießen", allergens: ["gluten"], prices: [{ label: "Entero", amount: 3.50 }] },
-          { id: "b10", image: "medio-panecillo-lomo.jpg", nameEs: "1/2 Panecillo Lomo", nameEn: "Half Pork Loin Roll", nameDe: "Halbes Brötchen mit Schweinelende", allergens: ["gluten"], prices: [{ label: "Medio", amount: 2.00 }] },
-          { id: "b11", image: "medio-panecillo-pollo.jpg", nameEs: "1/2 Panecillo Pollo", nameEn: "Half Chicken Roll", nameDe: "Halbes Brötchen mit Hähnchen", allergens: ["gluten"], prices: [{ label: "Medio", amount: 2.00 }] },
-          { id: "b12", image: "medio-panecillo-jamon.jpg", nameEs: "1/2 Panecillo tipo Jamón", nameEn: "Half Cured Ham Roll", nameDe: "Halbes Brötchen mit Serrano-Schinken", allergens: ["gluten"], prices: [{ label: "Medio", amount: 1.50 }] }
+          { id: "b1", num: 301, image: "trampo.jpg", nameEs: "Trampó", nameEn: "Trampó (Mallorcan Tomato & Pepper Salad)", nameDe: "Trampó (mallorquinischer Tomaten-Paprika-Salat)", allergens: [], prices: [{ label: "Unidad", amount: 1.50 }] },
+          { id: "b2", num: 302, image: "panecillo-jamon.jpg", nameEs: "Panecillo tipo Jamón", nameEn: "Cured Ham Roll", nameDe: "Brötchen mit Serrano-Schinken", allergens: ["gluten"], prices: [{ label: "Entero", amount: 3.00 }] },
+          { id: "b3", num: 303, image: "panecillo-lomo.jpg", nameEs: "Panecillo tipo Lomo", nameEn: "Grilled Pork Loin Roll", nameDe: "Brötchen mit Schweinelende", allergens: ["gluten"], prices: [{ label: "Entero", amount: 3.50 }] },
+          { id: "b4", num: 304, image: "panecillo-pollo.jpg", nameEs: "Panecillo tipo Pollo", nameEn: "Grilled Chicken Roll", nameDe: "Brötchen mit Hähnchen", allergens: ["gluten"], prices: [{ label: "Entero", amount: 3.50 }] },
+          { id: "b5", num: 305, image: "panecillo-lomo-queso-bacon.jpg", nameEs: "Panecillo Lomo Queso-Bacon", nameEn: "Pork Loin, Cheese & Bacon Roll", nameDe: "Brötchen mit Schweinelende, Käse und Bacon", allergens: ["gluten", "lacteos"], prices: [{ label: "Entero", amount: 3.80 }] },
+          { id: "b6", num: 306, image: "panecillo-pollo-queso-bacon.jpg", nameEs: "Panecillo Pollo Queso-Bacon", nameEn: "Chicken, Cheese & Bacon Roll", nameDe: "Brötchen mit Hähnchen, Käse und Bacon", allergens: ["gluten", "lacteos"], prices: [{ label: "Entero", amount: 3.80 }] },
+          { id: "b7", num: 307, image: "panecillo-tortilla.jpg", nameEs: "Panecillo Tortilla", nameEn: "Spanish Omelette Roll", nameDe: "Brötchen mit spanischem Omelett", allergens: ["gluten", "huevo"], prices: [{ label: "Entero", amount: 3.50 }] },
+          { id: "b8", num: 308, image: "panecillo-panceta.jpg", nameEs: "Panecillo Panceta", nameEn: "Crispy Pork Belly Roll", nameDe: "Brötchen mit Schweinebauch", allergens: ["gluten"], prices: [{ label: "Entero", amount: 3.50 }] },
+          { id: "b9", num: 309, image: "panecillo-pinchos.jpg", nameEs: "Panecillo Pinchos", nameEn: "Marinated Pork Skewers Roll", nameDe: "Brötchen mit marinierten Fleischspießen", allergens: ["gluten"], prices: [{ label: "Entero", amount: 3.50 }] },
+          { id: "b10", num: 310, image: "medio-panecillo-lomo.jpg", nameEs: "1/2 Panecillo Lomo", nameEn: "Half Pork Loin Roll", nameDe: "Halbes Brötchen mit Schweinelende", allergens: ["gluten"], prices: [{ label: "Medio", amount: 2.00 }] },
+          { id: "b11", num: 311, image: "medio-panecillo-pollo.jpg", nameEs: "1/2 Panecillo Pollo", nameEn: "Half Chicken Roll", nameDe: "Halbes Brötchen mit Hähnchen", allergens: ["gluten"], prices: [{ label: "Medio", amount: 2.00 }] },
+          { id: "b12", num: 312, image: "medio-panecillo-jamon.jpg", nameEs: "1/2 Panecillo tipo Jamón", nameEn: "Half Cured Ham Roll", nameDe: "Halbes Brötchen mit Serrano-Schinken", allergens: ["gluten"], prices: [{ label: "Medio", amount: 1.50 }] }
         ]
       },
       {
@@ -2748,11 +2751,11 @@
         titleEn: "Burgers",
         titleDe: "Burger",
         items: [
-          { id: "h1", image: "hamburguesa.jpg", nameEs: "Hamburguesa", nameEn: "Classic Burger", nameDe: "Hamburger", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 2.50 }] },
-          { id: "h2", image: "hamburguesa-queso.jpg", nameEs: "Hamburguesa Queso", nameEn: "Cheeseburger", nameDe: "Cheeseburger", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.00 }] },
-          { id: "h3", image: "hamburguesa-queso-bacon.jpg", nameEs: "Hamburguesa Queso Bacon", nameEn: "Bacon Cheeseburger", nameDe: "Bacon-Cheeseburger", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.50 }] },
-          { id: "h4", image: "hamburguesa-completa.jpg", nameEs: "Hamburguesa Completa", nameEn: "Full House Burger", nameDe: "Hamburger Completa", descEs: "Con queso, bacon y huevo", descEn: "With cheese, bacon & fried egg", descDe: "Mit Käse, Bacon und Spiegelei", allergens: ["gluten", "lacteos", "huevo"], prices: [{ label: "Unidad", amount: 4.00 }] },
-          { id: "h5", image: "patatas.jpg", nameEs: "Patatas", nameEn: "French Fries", nameDe: "Pommes frites", allergens: [], prices: [{ label: "Ración", amount: 1.50 }] }
+          { id: "h1", num: 401, image: "hamburguesa.jpg", nameEs: "Hamburguesa", nameEn: "Classic Burger", nameDe: "Hamburger", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 2.50 }] },
+          { id: "h2", num: 402, image: "hamburguesa-queso.jpg", nameEs: "Hamburguesa Queso", nameEn: "Cheeseburger", nameDe: "Cheeseburger", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.00 }] },
+          { id: "h3", num: 403, image: "hamburguesa-queso-bacon.jpg", nameEs: "Hamburguesa Queso Bacon", nameEn: "Bacon Cheeseburger", nameDe: "Bacon-Cheeseburger", allergens: ["gluten", "lacteos"], prices: [{ label: "Unidad", amount: 3.50 }] },
+          { id: "h4", num: 404, image: "hamburguesa-completa.jpg", nameEs: "Hamburguesa Completa", nameEn: "Full House Burger", nameDe: "Hamburger Completa", descEs: "Con queso, bacon y huevo", descEn: "With cheese, bacon & fried egg", descDe: "Mit Käse, Bacon und Spiegelei", allergens: ["gluten", "lacteos", "huevo"], prices: [{ label: "Unidad", amount: 4.00 }] },
+          { id: "h5", num: 405, image: "patatas.jpg", nameEs: "Patatas", nameEn: "French Fries", nameDe: "Pommes frites", allergens: [], prices: [{ label: "Ración", amount: 1.50 }] }
         ]
       },
       {
@@ -2765,21 +2768,21 @@
         titleEn: "Coffee, Soft Drinks & Beer",
         titleDe: "Kaffee, Erfrischungsgetränke und Bier",
         items: [
-          { id: "d1", image: "cafe.jpg", nameEs: "Café", nameEn: "Espresso Coffee", nameDe: "Espresso", allergens: [], prices: [{ label: "Unidad", amount: 1.00 }] },
-          { id: "d2", image: "cafe-con-leche.jpg", nameEs: "Café con leche", nameEn: "White Coffee / Latte", nameDe: "Milchkaffee", allergens: ["lacteos"], prices: [{ label: "Unidad", amount: 1.30 }] },
-          { id: "d3", image: "cortado.jpg", nameEs: "Cortado", nameEn: "Cortado (Espresso with a dash of milk)", nameDe: "Cortado (Espresso mit etwas Milch)", allergens: ["lacteos"], prices: [{ label: "Unidad", amount: 1.10 }] },
-          { id: "d4", image: "infusion.jpg", nameEs: "Infusiones", nameEn: "Herbal Teas", nameDe: "Kräutertees", allergens: [], prices: [{ label: "Unidad", amount: 1.00 }] },
-          { id: "d5", image: "refresco.jpg", nameEs: "Refrescos", nameEn: "Soft Drinks", nameDe: "Softdrinks", allergens: [], prices: [{ label: "Unidad", amount: 1.50 }] },
-          { id: "d6", image: "cerveza-pequena.jpg", nameEs: "Cerveza pequeña", nameEn: "Small Bottled Beer", nameDe: "Kleines Flaschenbier", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 1.30 }] },
-          { id: "d7", image: "cerveza-mediana.jpg", nameEs: "Cerveza mediana", nameEn: "Medium Bottled Beer", nameDe: "Mittleres Flaschenbier", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 1.60 }] },
-          { id: "d8", image: "cana.jpg", nameEs: "Caña", nameEn: "Draft Beer (Small)", nameDe: "Kleines Bier vom Fass", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 1.60 }] },
-          { id: "d9", image: "cana-grande.jpg", nameEs: "Caña grande", nameEn: "Draft Beer (Large)", nameDe: "Großes Bier vom Fass", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 2.60 }] },
-          { id: "d10", image: "shandi.jpg", nameEs: "Shandi grande", nameEn: "Large Lemon Shandy", nameDe: "Großes Radler", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 2.00 }] },
-          { id: "d11", image: "agua.jpg", nameEs: "Agua", nameEn: "Still Water", nameDe: "Stilles Wasser", allergens: [], prices: [{ label: "Unidad", amount: 1.00 }] },
-          { id: "d12", image: "agua-con-gas.jpg", nameEs: "Agua con gas", nameEn: "Sparkling Water", nameDe: "Wasser mit Kohlensäure", allergens: [], prices: [{ label: "Unidad", amount: 1.00 }] },
-          { id: "d13", image: "agua.jpg", nameEs: "San Narciso", nameEn: "San Narciso Mineral Water", nameDe: "Mineralwasser San Narciso", allergens: [], prices: [{ label: "Unidad", amount: 1.30 }] },
-          { id: "d14", image: "zumo.jpg", nameEs: "Zumos", nameEn: "Fruit Juices", nameDe: "Fruchtsäfte", allergens: [], prices: [{ label: "Unidad", amount: 1.50 }] },
-          { id: "d15", image: "laccao.jpg", nameEs: "Laccao", nameEn: "Laccao (Mallorcan Chocolate Milk)", nameDe: "Laccao (mallorquinischer Kakao)", allergens: ["lacteos"], prices: [{ label: "Unidad", amount: 1.50 }] }
+          { id: "d1", num: 501, image: "cafe.jpg", nameEs: "Café", nameEn: "Espresso Coffee", nameDe: "Espresso", allergens: [], prices: [{ label: "Unidad", amount: 1.00 }] },
+          { id: "d2", num: 502, image: "cafe-con-leche.jpg", nameEs: "Café con leche", nameEn: "White Coffee / Latte", nameDe: "Milchkaffee", allergens: ["lacteos"], prices: [{ label: "Unidad", amount: 1.30 }] },
+          { id: "d3", num: 503, image: "cortado.jpg", nameEs: "Cortado", nameEn: "Cortado (Espresso with a dash of milk)", nameDe: "Cortado (Espresso mit etwas Milch)", allergens: ["lacteos"], prices: [{ label: "Unidad", amount: 1.10 }] },
+          { id: "d4", num: 504, image: "infusion.jpg", nameEs: "Infusiones", nameEn: "Herbal Teas", nameDe: "Kräutertees", allergens: [], prices: [{ label: "Unidad", amount: 1.00 }] },
+          { id: "d5", num: 505, image: "refresco.jpg", nameEs: "Refrescos", nameEn: "Soft Drinks", nameDe: "Softdrinks", allergens: [], prices: [{ label: "Unidad", amount: 1.50 }] },
+          { id: "d6", num: 506, image: "cerveza-pequena.jpg", nameEs: "Cerveza pequeña", nameEn: "Small Bottled Beer", nameDe: "Kleines Flaschenbier", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 1.30 }] },
+          { id: "d7", num: 507, image: "cerveza-mediana.jpg", nameEs: "Cerveza mediana", nameEn: "Medium Bottled Beer", nameDe: "Mittleres Flaschenbier", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 1.60 }] },
+          { id: "d8", num: 508, image: "cana.jpg", nameEs: "Caña", nameEn: "Draft Beer (Small)", nameDe: "Kleines Bier vom Fass", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 1.60 }] },
+          { id: "d9", num: 509, image: "cana-grande.jpg", nameEs: "Caña grande", nameEn: "Draft Beer (Large)", nameDe: "Großes Bier vom Fass", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 2.60 }] },
+          { id: "d10", num: 510, image: "shandi.jpg", nameEs: "Shandi grande", nameEn: "Large Lemon Shandy", nameDe: "Großes Radler", allergens: ["gluten"], prices: [{ label: "Unidad", amount: 2.00 }] },
+          { id: "d11", num: 511, image: "agua.jpg", nameEs: "Agua", nameEn: "Still Water", nameDe: "Stilles Wasser", allergens: [], prices: [{ label: "Unidad", amount: 1.00 }] },
+          { id: "d12", num: 512, image: "agua-con-gas.jpg", nameEs: "Agua con gas", nameEn: "Sparkling Water", nameDe: "Wasser mit Kohlensäure", allergens: [], prices: [{ label: "Unidad", amount: 1.00 }] },
+          { id: "d13", num: 513, image: "agua.jpg", nameEs: "San Narciso", nameEn: "San Narciso Mineral Water", nameDe: "Mineralwasser San Narciso", allergens: [], prices: [{ label: "Unidad", amount: 1.30 }] },
+          { id: "d14", num: 514, image: "zumo.jpg", nameEs: "Zumos", nameEn: "Fruit Juices", nameDe: "Fruchtsäfte", allergens: [], prices: [{ label: "Unidad", amount: 1.50 }] },
+          { id: "d15", num: 515, image: "laccao.jpg", nameEs: "Laccao", nameEn: "Laccao (Mallorcan Chocolate Milk)", nameDe: "Laccao (mallorquinischer Kakao)", allergens: ["lacteos"], prices: [{ label: "Unidad", amount: 1.50 }] }
         ]
       },
       {
@@ -2789,20 +2792,20 @@
         titleEn: "Liqueurs, Spirits & Mixed Drinks",
         titleDe: "Liköre, Spirituosen und Longdrinks",
         items: [
-          { id: "c1", image: "ponche.jpg", nameEs: "Ponche tipo Terry", nameEn: "Terry-style Spanish Brandy Punch", nameDe: "Punsch mit Terry-Brandy", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.60 }] },
-          { id: "c2", image: "ponche.jpg", nameEs: "Ponche tipo Carlos", nameEn: "Carlos-style Brandy Punch", nameDe: "Punsch mit Carlos-Brandy", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.70 }] },
-          { id: "c3", image: "ponche.jpg", nameEs: "Ponche tipo Whisky", nameEn: "Whisky Punch", nameDe: "Whisky-Punsch", allergens: [], prices: [{ label: "Copa", amount: 2.00 }] },
-          { id: "c4", image: "brandy.jpg", nameEs: "Copa tipo Terry", nameEn: "Glass of Terry Brandy", nameDe: "Glas Terry-Brandy", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.30 }] },
-          { id: "c5", image: "hierbas.jpg", nameEs: "Copa Hierbas", nameEn: "Hierbas Mallorquinas (Local Herb Liqueur)", nameDe: "Hierbas (mallorquinischer Kräuterlikör)", allergens: [], prices: [{ label: "Copa", amount: 1.30 }] },
-          { id: "c6", image: "brandy.jpg", nameEs: "Copa tipo Carlos", nameEn: "Glass of Carlos Brandy", nameDe: "Glas Carlos-Brandy", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.40 }] },
-          { id: "c7", image: "whisky.jpg", nameEs: "Copa tipo Whisky", nameEn: "Glass of Whisky", nameDe: "Glas Whisky", allergens: [], prices: [{ label: "Copa", amount: 2.00 }] },
-          { id: "c8", image: "baileys.jpg", nameEs: "Copa Baileys", nameEn: "Glass of Baileys Irish Cream", nameDe: "Glas Baileys", allergens: ["lacteos"], prices: [{ label: "Copa", amount: 2.00 }] },
-          { id: "c9", image: "ron.jpg", nameEs: "Copa Barceló", nameEn: "Glass of Barceló Rum", nameDe: "Glas Barceló-Rum", allergens: [], prices: [{ label: "Copa", amount: 2.00 }] },
-          { id: "c10", image: "martini.jpg", nameEs: "Martini", nameEn: "Martini Vermouth", nameDe: "Martini", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.40 }] },
-          { id: "c11", image: "tio-pepe.jpg", nameEs: "Tío Pepe", nameEn: "Tío Pepe Dry Sherry", nameDe: "Tío Pepe (trockener Sherry)", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.10 }] },
-          { id: "c12", image: "palo.jpg", nameEs: "Palo", nameEn: "Palo de Mallorca (Traditional Aperitif)", nameDe: "Palo (mallorquinischer Aperitif)", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.40 }] },
-          { id: "c13", image: "combinado.jpg", nameEs: "Combinado Bacardi / Gordon's / Vodka", nameEn: "Mixed Drink: Bacardi / Gordon's / Vodka", nameDe: "Longdrink: Bacardi / Gordon's / Wodka", allergens: [], prices: [{ label: "Copa", amount: 4.00 }] },
-          { id: "c14", image: "combinado.jpg", nameEs: "Combinado Beefeater / Xoriguer / Whisky", nameEn: "Mixed Drink: Beefeater / Xoriguer Gin / Whisky", nameDe: "Longdrink: Beefeater / Xoriguer / Whisky", allergens: [], prices: [{ label: "Copa", amount: 4.50 }] }
+          { id: "c1", num: 551, image: "ponche.jpg", nameEs: "Ponche tipo Terry", nameEn: "Terry-style Spanish Brandy Punch", nameDe: "Punsch mit Terry-Brandy", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.60 }] },
+          { id: "c2", num: 552, image: "ponche.jpg", nameEs: "Ponche tipo Carlos", nameEn: "Carlos-style Brandy Punch", nameDe: "Punsch mit Carlos-Brandy", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.70 }] },
+          { id: "c3", num: 553, image: "ponche.jpg", nameEs: "Ponche tipo Whisky", nameEn: "Whisky Punch", nameDe: "Whisky-Punsch", allergens: [], prices: [{ label: "Copa", amount: 2.00 }] },
+          { id: "c4", num: 554, image: "brandy.jpg", nameEs: "Copa tipo Terry", nameEn: "Glass of Terry Brandy", nameDe: "Glas Terry-Brandy", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.30 }] },
+          { id: "c5", num: 555, image: "hierbas.jpg", nameEs: "Copa Hierbas", nameEn: "Hierbas Mallorquinas (Local Herb Liqueur)", nameDe: "Hierbas (mallorquinischer Kräuterlikör)", allergens: [], prices: [{ label: "Copa", amount: 1.30 }] },
+          { id: "c6", num: 556, image: "brandy.jpg", nameEs: "Copa tipo Carlos", nameEn: "Glass of Carlos Brandy", nameDe: "Glas Carlos-Brandy", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.40 }] },
+          { id: "c7", num: 557, image: "whisky.jpg", nameEs: "Copa tipo Whisky", nameEn: "Glass of Whisky", nameDe: "Glas Whisky", allergens: [], prices: [{ label: "Copa", amount: 2.00 }] },
+          { id: "c8", num: 558, image: "baileys.jpg", nameEs: "Copa Baileys", nameEn: "Glass of Baileys Irish Cream", nameDe: "Glas Baileys", allergens: ["lacteos"], prices: [{ label: "Copa", amount: 2.00 }] },
+          { id: "c9", num: 559, image: "ron.jpg", nameEs: "Copa Barceló", nameEn: "Glass of Barceló Rum", nameDe: "Glas Barceló-Rum", allergens: [], prices: [{ label: "Copa", amount: 2.00 }] },
+          { id: "c10", num: 560, image: "martini.jpg", nameEs: "Martini", nameEn: "Martini Vermouth", nameDe: "Martini", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.40 }] },
+          { id: "c11", num: 561, image: "tio-pepe.jpg", nameEs: "Tío Pepe", nameEn: "Tío Pepe Dry Sherry", nameDe: "Tío Pepe (trockener Sherry)", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.10 }] },
+          { id: "c12", num: 562, image: "palo.jpg", nameEs: "Palo", nameEn: "Palo de Mallorca (Traditional Aperitif)", nameDe: "Palo (mallorquinischer Aperitif)", allergens: ["sulfitos"], prices: [{ label: "Copa", amount: 1.40 }] },
+          { id: "c13", num: 563, image: "combinado.jpg", nameEs: "Combinado Bacardi / Gordon's / Vodka", nameEn: "Mixed Drink: Bacardi / Gordon's / Vodka", nameDe: "Longdrink: Bacardi / Gordon's / Wodka", allergens: [], prices: [{ label: "Copa", amount: 4.00 }] },
+          { id: "c14", num: 564, image: "combinado.jpg", nameEs: "Combinado Beefeater / Xoriguer / Whisky", nameEn: "Mixed Drink: Beefeater / Xoriguer Gin / Whisky", nameDe: "Longdrink: Beefeater / Xoriguer / Whisky", allergens: [], prices: [{ label: "Copa", amount: 4.50 }] }
         ]
       }
     ];
@@ -3183,7 +3186,7 @@
         return `
           <div class="more-row">
             <img src="${item.image}" alt="" />
-            <span><strong>${tr(item, "name")}</strong><small>${eur(item.prices[0].amount)}</small></span>
+            <span><strong>${dishNum(item)}${tr(item, "name")}</strong><small>${eur(item.prices[0].amount)}</small></span>
             <span class="qty-box">
               ${qty ? `<button type="button" class="step-sq-btn" aria-label="Restar" onclick="stepQty('${id}_0', -1)">−</button><b>${qty}</b>` : ""}
               <button type="button" class="step-sq-btn" aria-label="Sumar" onclick="addDish('${cat.id}', '${id}', 0)">+</button>
@@ -3231,7 +3234,7 @@
 
     function cartLine(catId, item, priceIdx, qty) {
       const p = item.prices[priceIdx];
-      return { key: `${item.id}_${priceIdx}`, catId, nameEs: item.nameEs, nameEn: item.nameEn, nameDe: item.nameDe, sizeEs: p.label, price: p.amount, qty };
+      return { key: `${item.id}_${priceIdx}`, catId, num: item.num, nameEs: item.nameEs, nameEn: item.nameEn, nameDe: item.nameDe, sizeEs: p.label, price: p.amount, qty };
     }
 
     function emptyCart() {
@@ -3426,6 +3429,11 @@
       renderMenu();
     }
 
+    // Número del plato delante del nombre (el menú del día no lleva)
+    function dishNum(dish) {
+      return dish.num ? `<span class="dish-num">${dish.num}</span> · ` : "";
+    }
+
     function getCartQty(key) {
       const found = cart.find(c => c.key === key);
       return found ? found.qty : 0;
@@ -3505,7 +3513,7 @@
               ${thumbHtml}
               <div class="dish-meta">
                 <div class="dish-title-line">
-                  <span class="dish-title">${title}</span>
+                  <span class="dish-title">${dishNum(it)}${title}</span>
                 </div>
                 ${desc ? `<div class="dish-sub">${desc}</div>` : ''}
               </div>
@@ -3618,7 +3626,7 @@
       const catTitle = tr(cat, "title");
 
       document.getElementById("dishModalCat").textContent = catTitle;
-      document.getElementById("dishModalTitle").textContent = title;
+      document.getElementById("dishModalTitle").innerHTML = dishNum(it) + title;
 
       const imgEl = document.getElementById("dishModalImg");
       imgEl.onerror = () => { imgEl.src = makeFallbackArt(title); };
@@ -3728,7 +3736,7 @@
         return `
           <div class="cart-row">
             <div>
-              <strong>${displayTitle}</strong>
+              <strong>${dishNum(c)}${displayTitle}</strong>
               <div style="font-size:0.76rem; color:var(--text-secondary);">${c.detailEs ? tr(c, "detail") + " · " : ""}${c.sizeEs !== "Unidad" ? displaySize + " · " : ""}${eur(c.price)}</div>
             </div>
             <div class="qty-box">
@@ -3840,7 +3848,7 @@
       let text = `Hola *${CONFIG.name}*, me gustaría hacer este pedido:\n\n`;
       cart.forEach(c => {
         const tag = c.detailEs ? ` (${c.detailEs})` : c.sizeEs !== "Unidad" ? ` (${c.sizeEs})` : "";
-        text += `• ${c.qty}x ${c.nameEs}${tag} — ${eur(c.qty * c.price)}\n`;
+        text += `• ${c.qty}x ${c.num ? `*${c.num}* · ` : ""}${c.nameEs}${tag} — ${eur(c.qty * c.price)}\n`;
       });
       text += `\n*Total estimado:* ${eur(sum)}`;
       text += `\n*Modalidad:* ${modeLabel}`;
