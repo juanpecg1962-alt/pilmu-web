@@ -3,15 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>pilmu · Carta digital, reseñas y Wi-Fi con una placa NFC en cada mesa</title>
-<meta name="description" content="Una web personalizada para tu bar, restaurante o cafetería, accesible desde una placa NFC y QR en cada mesa: carta digital, reseñas en Google, Wi-Fi, Instagram y pedidos por WhatsApp opcionales.">
+<title>pilmu · Tu restaurante o cafetería, en el móvil de tus clientes</title>
+<meta name="description" content="Tu propia web para el móvil, desde una placa NFC y QR en cada mesa: carta con fotos y alérgenos, pedidos y reservas por WhatsApp, reseñas en Google, Wi-Fi e Instagram. Lo hacemos todo nosotros.">
+<!-- Quitar esta línea cuando la web deba salir en Google -->
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#0d140f">
 
 <!-- Vista previa al compartir el enlace (WhatsApp, Instagram…) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pilmu.com/">
-<meta property="og:title" content="pilmu · Tu bar o restaurante, siempre conectado">
-<meta property="og:description" content="Carta digital, reseñas, Wi-Fi e Instagram desde una placa NFC en cada mesa.">
+<meta property="og:title" content="Tu restaurante o cafetería, en el móvil de tus clientes">
+<meta property="og:description" content="Carta, pedidos, reservas, reseñas, Wi-Fi e Instagram desde una placa en cada mesa.">
 <meta property="og:image" content="https://pilmu.com/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,6 +27,7 @@
 
 <link rel="preload" href="fonts/playfair-display-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/portada-fondo.webp" as="image">
 <style>
 @font-face{font-family:"Playfair Display";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/playfair-display-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Playfair Display";font-style:italic;font-weight:600;font-display:swap;src:url(fonts/playfair-display-latin-600-italic.woff2) format("woff2")}
@@ -34,126 +37,241 @@
 
 :root{
   --bg:#0d140f; --bg2:#121c15; --panel:#18241b; --line:#2f3e31;
-  --text:#f4f1e8; --muted:#b9c3b7; --sage:#b9d995; --gold:#c7a46d;
-  --wa:#25D366; --col:600px;
+  --text:#f4f1e8; --muted:#b9c3b7; --sage:#b9d995; --gold:#c7a46d; --cream:#f4f1e8; --ink:#142016;
+  --wa:#25D366; --head:62px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-align:center}
+html{scroll-behavior:smooth;scroll-padding-top:var(--head)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-align:center;overflow-x:clip}
 a{color:inherit}
 img{display:block;max-width:100%;height:auto}
-.wrap{width:min(var(--col),100% - 32px);margin-inline:auto}
+.wrap{width:min(600px,100% - 32px);margin-inline:auto}
+html[lang=es] .l-en,html[lang=en] .l-es{display:none}
 
 /* Cabecera */
 header{position:sticky;top:0;z-index:10;background:#0b110dee;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #ffffff14}
-header .wrap{height:62px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.brand{font:700 28px/1 "DM Sans",sans-serif;letter-spacing:-1.5px;text-decoration:none}
+header .wrap{height:var(--head);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font:700 28px/1 "DM Sans",sans-serif;letter-spacing:-1.5px;text-decoration:none;padding:8px 0}
 .brand span{color:var(--sage)}
 .tools{display:flex;align-items:center;gap:8px}
 .lang{display:flex;border:1px solid #4d5c4b;border-radius:999px;overflow:hidden}
-.lang button{all:unset;cursor:pointer;padding:7px 10px;font-size:13px;font-weight:700;letter-spacing:.5px;color:#b9c3b7}
-.lang button[aria-pressed="true"]{background:var(--sage);color:#142016}
+.lang button{all:unset;cursor:pointer;box-sizing:border-box;min-width:42px;height:42px;text-align:center;padding:0 10px;font-size:13px;font-weight:700;letter-spacing:.5px;color:#b9c3b7}
+.lang button[aria-pressed="true"]{background:var(--sage);color:var(--ink)}
 .lang button:focus-visible{outline:2px solid var(--text);outline-offset:-2px}
 
 /* Botones */
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px 22px;border-radius:12px;background:var(--sage);color:#142016;font-weight:700;font-size:17px;text-decoration:none;transition:transform .15s,background .15s}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:420px;margin-inline:auto;min-height:56px;padding:14px 22px;border-radius:999px;background:var(--sage);color:var(--ink);font-weight:700;font-size:17px;text-decoration:none;transition:transform .15s,background .15s}
 .btn:hover{background:#cfe5b3}
-.btn:active{transform:scale(.98)}
+.btn:active{transform:scale(.97)}
 .btn svg{width:22px;height:22px;flex:none}
-.btn.ghost{background:transparent;color:var(--text);border:1px solid #6f7d6c}
 .btn.wa{background:var(--wa);color:#08260f}
-.btn.small{width:auto;padding:8px 12px;font-size:14px;border-radius:999px;gap:6px}
+.btn.ig{margin-top:14px;color:#fff;background:linear-gradient(100deg,#6a35c9,#b3267f 48%,#c43a2c)}
+.btn.ig:hover{background:linear-gradient(100deg,#7a45d9,#c3368f 48%,#d44a3c)}
+.btn.wa:hover{background:#43e07f}
+.btn.small{width:auto;min-height:44px;margin:0;padding:8px 14px;font-size:14px;gap:6px}
 .btn.small svg{width:18px;height:18px}
-.btns{display:grid;gap:12px;margin-top:26px}
+.link{display:inline-block;padding:14px 10px;margin-top:6px;color:#dde4da;font-weight:500;text-underline-offset:5px;text-decoration-color:var(--sage)}
 
-/* Secciones: foto arriba, texto debajo, todo centrado */
-section{padding:44px 0;border-bottom:1px solid var(--line)}
-section:nth-of-type(even){background:var(--bg2)}
-.photo{width:100%;border-radius:16px;border:1px solid #3d4c3e;box-shadow:0 18px 40px #0008;margin:0 auto 26px;object-fit:cover}
-.eyebrow{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--sage);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
-.eyebrow:before,.eyebrow:after{content:"";width:24px;height:1px;background:var(--gold);flex:none}
-h1,h2,h3{margin:0;line-height:1.12}
-h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;letter-spacing:-.5px;text-wrap:balance}
-h1{font-size:clamp(38px,10vw,56px);margin:14px 0 16px}
-h2{font-size:clamp(30px,8vw,42px);margin:12px 0 14px}
-h1 em,h2 em{color:var(--sage);font-style:italic}
-p{margin:0 auto 14px;color:var(--muted);max-width:34em;text-wrap:pretty}
+/* Textos */
+section{padding:26px 0;position:relative}
+h1,h2,h3{margin:0;line-height:1.1;font-family:"Playfair Display",Georgia,serif;font-weight:600;letter-spacing:-.5px;text-wrap:balance}
+h1{font-size:clamp(35px,10vw,60px)}
+h2{font-size:clamp(34px,9.4vw,54px)}
+h1 em,h2 em{color:var(--sage);font-style:italic;display:inline-block;text-wrap:balance}
+p{margin:16px auto 0;color:var(--muted);max-width:30em;text-wrap:balance}
 .lead{font-size:19px;color:#d3dbd0}
+p.small{font-size:15px;color:#a3aea1}
 
-/* Portada */
-.hero{padding-top:20px}
-.hero .photo{aspect-ratio:9/5}
-.checks{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.checks li{display:inline-flex;gap:8px;align-items:center;color:#dde4da;background:#18241b;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:16px}
-.checks li:before{content:"✓";color:var(--sage);font-weight:700}
+/* Aparecer al bajar */
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
 
-/* Servicios */
-.services{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
-.service{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 18px 20px;position:relative}
-.service .ico{width:56px;height:56px;margin:0 auto 12px;border-radius:14px;background:#223225;border:1px solid #445543;display:grid;place-items:center}
-.service .ico svg{width:30px;height:30px}
-.service h3{font:700 19px/1.3 "DM Sans",sans-serif;margin:0 0 6px}
-.service p{margin:0 auto;font-size:16px}
-.service.optional{border-color:#7f9566;background:linear-gradient(160deg,#243425,#18241b)}
-.tag{display:inline-block;margin-bottom:10px;padding:3px 10px;border-radius:999px;background:var(--sage);color:#142016;font-size:12px;font-weight:700;letter-spacing:.5px}
-.note{margin-top:18px;padding:16px;border-top:2px solid var(--gold);background:#141f17;border-radius:0 0 12px 12px;font-size:16px;max-width:none}
-.note strong{color:var(--text)}
+/* 1. Portada: el móvil se acerca a la placa, se enciende y abre la carta */
+.hero{padding:0 0 6px}
+.scene{position:relative;height:max(62vw,min(41svh,340px));overflow:hidden}
+.scene:after{content:"";position:absolute;inset:auto 0 0;height:56px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.pic{position:absolute;left:50%;top:0;height:100%;aspect-ratio:936/502;transform:translateX(-54.8%)}
+.pic img,.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.pic svg{overflow:visible}
+.enter{animation:enter 1.5s cubic-bezier(.2,.8,.2,1) both}
+.lean{transform-origin:690px 450px;animation:lean 14s cubic-bezier(.45,0,.2,1) 1.2s infinite both}
+.off{fill:#070a08;opacity:0;animation:off 14s 1.2s infinite both}
+.nfc circle{fill:none;stroke:var(--sage);stroke-width:5;opacity:0;transform-box:fill-box;transform-origin:center;animation:nfc 14s ease-out 1.2s infinite both}
+.nfc circle+circle{animation-delay:1.55s}.nfc circle+circle+circle{animation-delay:1.9s}
+.press{fill:var(--sage);opacity:0;transform-box:fill-box;transform-origin:center;animation:press 14s ease-out 1.2s infinite both}
+.menu{opacity:0;animation:menu 14s cubic-bezier(.2,.7,.2,1) 1.2s infinite both}
+.mlong{animation:mlong 14s ease-in-out 1.2s infinite both}
+@keyframes enter{0%{transform:translate(300px,30px)}100%{transform:none}}
+@keyframes lean{0%,3%{transform:none}11%,19%{transform:translate(-58px,-6px) rotate(-7deg)}28%,100%{transform:none}}
+.candle{mix-blend-mode:screen;animation:candle 3.4s ease-in-out infinite}
+@keyframes off{0%,16%{opacity:.97}20%,95%{opacity:0}100%{opacity:.97}}
+@keyframes nfc{0%,9%{transform:scale(.6);opacity:0}11%{opacity:1}21%,100%{transform:scale(2.6);opacity:0}}
+@keyframes press{0%,34%{transform:scale(.3);opacity:0}36%{opacity:.85}42%,100%{transform:scale(2.4);opacity:0}}
+@keyframes menu{0%,40%{transform:translateY(60px);opacity:0}44%,90%{transform:none;opacity:1}94%,100%{transform:none;opacity:0}}
+@keyframes mlong{0%,48%{transform:none}60%,63%{transform:translateY(-330px)}76%,82%{transform:translateY(-690px)}90%,100%{transform:translateY(-690px)}}
+@keyframes candle{0%,100%{opacity:.35}22%{opacity:.75}40%{opacity:.45}63%{opacity:.9}80%{opacity:.5}}
+.hero .wrap{position:relative;z-index:5;margin-top:-6px}
+.hero .lead{margin-bottom:0}
 
-/* Pasos */
-.step{margin-top:36px}
-.step:first-of-type{margin-top:26px}
-.step .photo{aspect-ratio:4/3;margin-bottom:18px}
-.step-num{display:inline-block;color:#142016;background:var(--sage);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;letter-spacing:1.5px}
-.step h3{font:600 26px/1.2 "Playfair Display",serif;margin:10px 0 8px}
+/* Separador: línea de luz con destellos */
+.sep{position:relative;height:76px;width:min(100%,760px);margin:0 auto;overflow:hidden;--g:#e9c878}
+.sep i,.sep svg{position:absolute;display:block}
+.ray{left:6%;right:6%;top:50%;height:1px;background:linear-gradient(90deg,#0000,#b9d99566 18%,var(--g) 42%,#fffbe8 50%,var(--g) 58%,#b9d99566 82%,#0000)}
+.ray:after{content:"";position:absolute;inset:1px 12% auto;height:26px;background:radial-gradient(ellipse 50% 100% at 50% 0,#e9c87838,#0000)}
+.halo{left:50%;top:50%;width:300px;height:54px;margin:-27px -150px;background:radial-gradient(closest-side,#fff3c899,#e9c87833 38%,#0000);animation:halo 4.2s ease-in-out infinite}
+.glint{left:0;top:50%;width:120px;height:3px;margin-top:-1px;border-radius:3px;background:linear-gradient(90deg,#0000,#fff,#0000);filter:drop-shadow(0 0 6px #ffe9a8);opacity:0;animation:glint 5.2s cubic-bezier(.45,0,.3,1) infinite}
+.sep svg{left:50%;top:50%;width:120px;height:60px;margin:-30px -60px;fill:#fff8dc;filter:drop-shadow(0 0 7px #ffdf8e)}
+.sep path{transform-box:fill-box;transform-origin:center}
+.sep path:first-child{animation:star1 4.2s ease-in-out infinite}
+.sep path+path{animation:star2 3.1s ease-in-out infinite}
+.sep path+path+path{animation-delay:1.4s}
+.js .sep .ray{transform:scaleX(0);transition:transform 1.3s cubic-bezier(.2,.7,.2,1)}
+.js .sep.in .ray{transform:none}
+@keyframes halo{0%,100%{transform:scale(.7);opacity:.5}50%{transform:scale(1.1);opacity:1}}
+@keyframes glint{0%{transform:translateX(0);opacity:0}15%,55%{opacity:1}70%,100%{transform:translateX(min(calc(100vw - 120px),640px));opacity:0}}
+@keyframes star1{0%,100%{transform:scale(.62)}50%{transform:none}}
+@keyframes star2{0%,100%{opacity:.1;transform:scale(.4)}50%{opacity:1;transform:none}}
 
-/* Carta */
-.food{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
-.dish{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.dish img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.dish div{padding:12px 10px 14px}
-.dish h3{font:700 16px/1.25 "DM Sans",sans-serif}
-.dish p{margin:4px auto 0;font-size:14px;line-height:1.4}
-.dish .price{display:block;margin-top:8px;color:var(--sage);font-weight:700;font-size:16px}
-.small{font-size:14px;color:#8e9b8c;margin-top:14px}
+/* 2. El móvil que cambia al bajar */
+#web{padding:0;background:var(--bg);height:calc(100svh + 210svh)}
+.stage{position:sticky;top:var(--head);height:calc(100svh - var(--head));min-height:480px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.2svh,22px);padding:12px 12px 16px;overflow:hidden}
+.tabs{display:flex;justify-content:center;gap:clamp(0px,.6vw,4px);max-width:100%}
+.tabs button,.period button{all:unset;box-sizing:border-box;cursor:pointer;white-space:nowrap;min-height:44px;padding:9px clamp(7px,2.3vw,16px);border-radius:999px;color:#b9c3b7;font-size:clamp(13px,3.6vw,16px);font-weight:700;line-height:26px;transition:background .3s,color .3s}
+.tabs button[aria-selected=true],.period button[aria-pressed=true]{background:var(--sage);color:var(--ink)}
+.tabs button:focus-visible,.period button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.caps{display:grid;align-items:center}
+.cap{grid-area:1/1;font-size:clamp(25px,min(7.4vw,4.4svh),42px);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .35s,transform .45s,visibility .35s}
+.cap em{display:block}
+.cap.on{opacity:1;visibility:visible;transform:none;transition-delay:.12s}
+.device{position:relative;flex:0 1 660px;min-height:0;aspect-ratio:390/845}
+.phone{position:absolute;inset:0;border:8px solid #050706;outline:1px solid #7d8b76;border-radius:38px;overflow:hidden;background:#08090d;box-shadow:0 30px 70px #000a,0 0 110px #b9d9952e}
+.scr{position:absolute;inset:0 0 auto;aspect-ratio:390/845;opacity:0;visibility:hidden;transform:translateY(7%);transition:opacity .45s,transform .55s cubic-bezier(.2,.7,.2,1),visibility .45s}
+.scr.on{opacity:1;visibility:visible;transform:none}
+.scr img{position:absolute;left:0;top:0;width:100%}
+.tap{position:absolute;border-radius:14px;opacity:0}
+.scr.on .tap{animation:tap 1.8s ease-out .6s infinite}
+@keyframes tap{0%{opacity:1;box-shadow:0 0 0 0 #b9d995dd}100%{opacity:0;box-shadow:0 0 0 18px #b9d99500}}
+.toast{position:absolute;left:50%;width:max-content;max-width:88vw;display:flex;align-items:center;gap:11px;text-align:left;padding:11px 18px 11px 12px;border-radius:18px;background:var(--cream);color:var(--ink);box-shadow:0 18px 40px #000b;opacity:0;visibility:hidden;transform:translate(-50%,24px) scale(.9);transition:opacity .3s,transform .3s,visibility .3s}
+.live .toast.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .4s .75s,transform .6s cubic-bezier(.2,1.5,.4,1) .75s,visibility 0s .75s}
+.toast strong,.toast small{display:block;line-height:1.3;white-space:nowrap}
+.toast strong{font-size:15px}.toast small{font-size:14px;color:#47543f}
+.ic{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--wa);color:#fff;flex:none}
+.ic svg{width:24px;height:24px}
+.toast.stars{padding:13px 16px;gap:4px;color:#f5b301}
+.toast.stars svg{width:30px;height:30px}
+.live .toast.stars.on svg{animation:star .5s both}
+.toast.stars svg:nth-child(1){animation-delay:1s}.toast.stars svg:nth-child(2){animation-delay:1.13s}.toast.stars svg:nth-child(3){animation-delay:1.26s}.toast.stars svg:nth-child(4){animation-delay:1.39s}.toast.stars svg:nth-child(5){animation-delay:1.52s}
+@keyframes star{0%{transform:scale(0) rotate(-40deg)}60%{transform:scale(1.35)}100%{transform:none}}
 
-/* Precios */
-.plan{margin:26px auto 0;max-width:440px;background:linear-gradient(170deg,#243425,#17221a);border:1px solid #7f9566;border-radius:20px;padding:28px 22px 24px;box-shadow:0 18px 40px #0007}
-.plan-name{font:700 22px/1 "DM Sans",sans-serif;letter-spacing:-1px;color:var(--sage)}
-.plan-price{margin:14px 0 4px;display:flex;align-items:baseline;justify-content:center;gap:4px}
-.plan-price .amount{font:600 60px/1 "Playfair Display",serif}
+/* 3. La carta */
+#carta{overflow:hidden}
+.cell{position:relative;width:min(86vw,370px);height:min(76svh,720px);min-height:430px;margin:30px auto 0}
+.glass{position:absolute;inset:0;display:flex;flex-direction:column;border:9px solid #050706;outline:1px solid #7d8b76;border-radius:44px;overflow:hidden;background:#0a0a0f;box-shadow:0 30px 70px #000a,0 0 110px #b9d9952e}
+.mbar{flex:none;padding:16px 10px 10px;background:#0a0a0f;border-bottom:1px solid #ffffff12}
+.mtabs{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.mtabs button{all:unset;box-sizing:border-box;cursor:pointer;min-height:40px;display:grid;place-items:center;border:1px solid #57503a;border-radius:999px;background:#17171f;color:#f4f1e8;font-size:14px;font-weight:700;transition:background .3s,color .3s}
+.mtabs button.on{background:linear-gradient(#f3d680,#d9b24c);color:#1a1509;border-color:#f3d680}
+.mtabs button:focus-visible,.mscroll:focus-visible{outline:2px solid var(--text);outline-offset:-3px}
+.mscroll{flex:1;min-height:0;overflow-y:auto;position:relative;padding:12px 8px 26px;scrollbar-width:thin;scrollbar-color:#8a7440 transparent;-webkit-overflow-scrolling:touch}
+.ms{padding:16px 8px 10px;border:1px solid #3a3529;border-radius:20px;background:#12121a}
+.ms+.ms{margin-top:14px}
+.ms h3{font-size:25px;color:#f3d680;padding-bottom:10px;margin:0 0 10px;border-bottom:1px solid #3a3529}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mg article{display:flex;flex-direction:column;align-items:center;border:2px solid #b8974a;border-radius:15px;overflow:hidden;background:#1d1d27;padding-bottom:10px}
+.mg img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.mg h4{margin:9px 6px 0;font:700 15px/1.25 "DM Sans",sans-serif;text-wrap:balance}
+.al{display:flex;gap:5px;margin:auto 0 8px;padding-top:8px;min-height:32px}
+.al svg{width:24px;height:24px;padding:4px;border:1px solid #7a6737;border-radius:50%;color:#f3d680;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mg b{min-width:84px;padding:4px 10px;border:1px solid #7a6737;border-radius:10px;font-size:16px}
+.hint{position:absolute;left:50%;bottom:34px;width:58px;height:58px;margin-left:-29px;display:grid;place-items:center;border-radius:50%;background:var(--sage);color:var(--ink);box-shadow:0 10px 30px #000b;pointer-events:none;transition:opacity .4s;animation:hint 1.8s ease-in-out infinite}
+.hint svg{width:28px}
+.cell.mine .hint{opacity:0}
+@keyframes hint{0%,100%{transform:translateY(-7px)}50%{transform:translateY(7px)}}
+#carta .small{margin-top:20px}
+
+/* Vídeo */
+#video h2 em{display:block}
+#video{overflow:hidden;padding-bottom:0}
+#video video{display:block;width:min(100%,680px,max(68svh,430px));height:auto;aspect-ratio:4/5;margin:6px auto -34px;background:var(--bg);-webkit-mask:linear-gradient(#0000,#000 12%,#000 88%,#0000);mask:linear-gradient(#0000,#000 12%,#000 88%,#0000)}
+@media (min-width:681px){#video video{-webkit-mask:linear-gradient(#0000,#000 12%,#000 88%,#0000),linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(#0000,#000 12%,#000 88%,#0000),linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask-composite:intersect}}
+
+/* 4. Frases */
+#nosotros{padding-bottom:10px}
+.ba{position:relative;width:min(100%,560px,max(66svh,390px));aspect-ratio:4/5;margin:26px auto 24px;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;--x:50%}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.line{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:var(--sage);box-shadow:0 0 26px #b9d995aa}
+.line svg{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;padding:13px;border-radius:50%;background:var(--sage);color:var(--ink);box-shadow:0 8px 26px #000a}
+.ba input{position:absolute;opacity:0;pointer-events:none;inset:auto 0 0;width:100%}
+.ba:has(input:focus-visible) .line svg{outline:3px solid var(--text);outline-offset:3px}
+@media (min-width:600px){.ba{border-radius:30px}}
+
+
+/* 6. Precios */
+.period{display:inline-flex;gap:4px;margin-top:26px;padding:4px;border:1px solid #4d5c4b;border-radius:999px}
+.period button{padding-inline:22px;font-size:16px}
+#precios:not(.year) .y,#precios.year .m{display:none}
+.plan{margin:22px auto 0;max-width:440px;background:linear-gradient(170deg,#243425,#17221a);border:1px solid #55694a;border-radius:26px;padding:32px 22px 26px}
+.plan+.plan{border-color:var(--sage);margin-top:16px}
+.plan-name{font:700 21px/1.25 "DM Sans",sans-serif;letter-spacing:-.3px;color:var(--sage)}
+.plan-price{margin:12px 0 0;display:flex;align-items:baseline;justify-content:center;gap:4px;animation:pop .45s}
+.plan-price .amount{font:600 66px/1 "Playfair Display",serif;font-variant-numeric:lining-nums}
 .plan-price .per{font-size:20px;color:var(--muted)}
-.plan-setup{color:#d3dbd0;font-size:16px}
-.plan-setup strong{color:var(--text)}
-.plan-list{list-style:none;padding:20px 0 0;margin:20px 0 22px;border-top:1px solid #3f513f;display:grid;gap:10px}
-.plan-list li{color:#dde4da;font-size:16px}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}}
+.plan-list{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:8px}
+.plan-list li{color:#dde4da;font-size:16px;text-wrap:balance}
 .plan-list li:before{content:"✓";color:var(--sage);font-weight:700;margin-right:8px}
+.setup{font-size:20px;color:#dde4da;margin:24px auto 34px}
+.setup strong{color:var(--text)}
+.photo{width:100%;border-radius:26px;aspect-ratio:1;object-fit:cover;margin-bottom:34px}
+.sub{font-size:clamp(28px,7.6vw,38px)}
+.plates{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 0}
+.plates div{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 6px}
+.plates dt{order:2;color:#dde4da;font-size:15px;line-height:1.35;text-wrap:balance}
+.plates dd{margin:0 0 6px;color:var(--sage);font:600 30px/1 "Playfair Display",serif;font-variant-numeric:lining-nums}
 
-/* Preguntas */
-.faq{margin-top:22px;text-align:center}
+/* 7. Preguntas */
+#preguntas{background:none}
+.faq{margin-top:26px}
 details{border-bottom:1px solid var(--line);padding:18px 0}
 details:first-of-type{border-top:1px solid var(--line)}
-summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none;display:block;padding:0 8px}
+summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none;display:block;position:relative;padding:8px 34px;text-wrap:balance}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"+";display:inline-block;margin-left:10px;color:var(--sage);font-size:22px;line-height:1;font-weight:400;vertical-align:-1px}
-details[open] summary:after{content:"−"}
+summary:after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);color:var(--sage);font-size:26px;line-height:1;font-weight:400;transition:transform .3s}
+details[open] summary:after{transform:translateY(-50%) rotate(45deg)}
 details p{margin:10px auto 0}
 
-/* Contacto */
-.cta{background:linear-gradient(160deg,#263a29,#142016)!important}
-
-/* Pie */
-footer{padding:30px 0 40px;color:#8e9b8c;font-size:14px}
+/* 8. Contacto y pie */
+#contacto{padding:30px 0 64px;background:radial-gradient(ellipse 90% 80% at 50% 100%,#35583c,var(--bg) 75%)}
+#contacto h2{font-size:clamp(40px,11.6vw,70px)}
+#contacto .btn{margin-top:32px}
+footer{padding:34px 0 40px;color:#a3aea1;font-size:15px;border-top:1px solid var(--line)}
 footer .brand{display:inline-block;font-size:26px;margin-bottom:10px}
-footer a{color:#b9c3b7}
-footer details{border:0!important;padding:10px 0;margin-top:6px}
-footer details summary{font-size:15px;font-weight:500;color:#b9c3b7}
-footer details summary:after{font-size:18px}
-footer details p{font-size:14px;color:#a3aea1}
+footer a{color:#dde4da;display:inline-block;padding:10px 0}
+footer details{border:0!important;padding:6px 0}
+footer details summary{display:inline-block;font-size:15px;font-weight:500;color:#dde4da;padding:10px 26px}
+footer details summary:after{font-size:18px;right:4px}
+footer details p{font-size:15px}
 
 @media (min-width:700px){
-  section{padding:64px 0}
-  .btns{grid-template-columns:1fr 1fr}
-  .food{grid-template-columns:1fr 1fr 1fr}
+  section{padding:36px 0}
+  .hero .btn{max-width:320px}
+  .hero .wrap{width:min(820px,100% - 32px)}
+  .hero h1{font-size:clamp(40px,7.4svh,60px)}
+  .hero h1 em{display:block}
+  .scene{height:min(50svh,440px);width:min(100%,calc(min(50svh,440px)*1.8645));margin:18px auto 14px;border-radius:26px}
+  .scene:after{display:none}
+  .pic{transform:translateX(-50%)}
+}
+@media (hover:hover) and (pointer:fine){}
+@media (max-height:680px) and (max-width:699px){.hero .lead{font-size:17px;margin-bottom:18px}h1{font-size:clamp(32px,9.2vw,40px)}}
+/* Móvil tumbado: el móvil no se queda fijo */
+@media (max-height:520px){#web{height:auto;padding:50px 0}.stage{position:static;height:auto}.device{flex:none;height:480px}}
+/* Animaciones apagadas en el dispositivo: todo se ve, quieto */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .scr.on .tap{opacity:1;box-shadow:0 0 0 3px var(--sage)}
 }
 </style>
 </head>
@@ -162,6 +280,7 @@ footer details p{font-size:14px;color:#a3aea1}
 <!--
   IDIOMAS: el texto en español está escrito normal; la traducción al inglés va en
   el atributo data-en de cada elemento. Para cambiar un texto, cambia los dos.
+  Las pantallas del móvil son imágenes: assets/p-...-es.webp y assets/p-...-en.webp
 -->
 
 <header>
@@ -172,10 +291,6 @@ footer details p{font-size:14px;color:#a3aea1}
         <button type="button" data-lang="es" aria-pressed="true">ES</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
-      <a class="btn wa small js-wa" href="#">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2.1 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>
-        <span data-en="Contact">Contactar</span>
-      </a>
     </div>
   </div>
 </header>
@@ -184,195 +299,205 @@ footer details p{font-size:14px;color:#a3aea1}
 
 <!-- 1. PORTADA -->
 <section class="hero" id="inicio">
-  <div class="wrap">
-    <img class="photo" src="assets/placa-movil.webp" width="936" height="520" alt="Placa pilmu con NFC y QR junto a un móvil que muestra la web de un restaurante" data-en-alt="pilmu plate with NFC and QR next to a phone showing a restaurant website">
-    <div class="eyebrow" data-en="For bars, restaurants and cafés">Para bares, restaurantes y cafeterías</div>
-    <h1 data-en="Your bar or restaurant, <em>always connected.</em>">Tu bar o restaurante, <em>siempre conectado.</em></h1>
-    <p class="lead" data-en="A custom website for your business, opened from an NFC plate on every table.">Una web personalizada para tu negocio, accesible desde una placa NFC en cada mesa.</p>
-    <ul class="checks">
-      <li data-en="Digital menu">Carta digital</li>
-      <li data-en="Google reviews">Reseñas en Google</li>
-      <li data-en="Wi-Fi in one tap">Wi-Fi en un toque</li>
-      <li data-en="Your Instagram">Tu Instagram</li>
-    </ul>
-    <div class="btns">
-      <a class="btn" href="#como-funciona" data-en="See how it works ↓">Descubre cómo funciona ↓</a>
-      <a class="btn ghost" href="#contacto" data-en="Ask for information">Solicita información</a>
+  <div class="scene" role="img" aria-label="Placa pilmu con NFC y QR junto a un móvil que muestra la web de un restaurante" data-en-label="pilmu plate with NFC and QR next to a phone showing a restaurant website">
+    <div class="pic">
+      <img src="assets/portada-fondo.webp" width="936" height="502" fetchpriority="high" alt="">
+      <svg viewBox="0 0 936 502" aria-hidden="true">
+        <defs>
+          <radialGradient id="vela"><stop stop-color="#ffb347" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+          <clipPath id="pant"><path d="M625 37 815 31 779 400Q776 428 750 435L588 427Q565 424 567 398Z"/></clipPath>
+        </defs>
+        <circle class="candle" cx="64" cy="300" r="120" fill="url(#vela)"/>
+        <g class="enter"><g class="lean">
+          <image href="assets/portada-movil.webp" x="548" width="288" height="462"/>
+          <circle class="press" cx="735" cy="220" r="20"/>
+          <g clip-path="url(#pant)"><g class="menu"><g transform="matrix(.51 .0025 -.0622 .506 617.5 32.1)">
+            <rect x="-40" y="-20" width="480" height="860" fill="#0b0b0e"/>
+            <image class="mlong" data-m="carta" width="400" height="1482"/>
+            <image data-m="barra" width="400" height="145"/>
+          </g></g></g>
+          <path class="off" d="M640 15 805 7Q820 9 819 30L782 404Q778 436 750 441L588 432Q560 426 563 398L618 38Q624 17 640 15Z"/>
+        </g></g>
+        <g class="nfc"><circle cx="313" cy="210" r="46"/><circle cx="313" cy="210" r="46"/><circle cx="313" cy="210" r="46"/></g>
+      </svg>
     </div>
   </div>
-</section>
-
-<!-- 2. QUÉ INCLUYE -->
-<section id="servicios">
   <div class="wrap">
-    <div class="eyebrow" data-en="All connected">Todo conectado</div>
-    <h2 data-en="Your business essentials, <em>in a single website.</em>">Los servicios esenciales de tu negocio, <em>en una sola web.</em></h2>
-    <p data-en="A custom website so your customers find everything they need during their visit.">Una web personalizada para que tus clientes encuentren lo que necesitan durante su visita.</p>
-    <ul class="services">
-      <li class="service">
-        <div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#b9d995" stroke-width="3" stroke-linecap="round"><path d="M12 5v13M19 5v13M12 12h7M15.5 18v25M33 5c-5 8-5 16 0 20v18"/></svg></div>
-        <h3 data-en="Digital menu">Carta digital</h3>
-        <p data-en="Dishes, descriptions, prices and photos in a visual menu that is easy to browse.">Platos, descripciones, precios y fotografías en una carta visual y fácil de consultar.</p>
-      </li>
-      <li class="service">
-        <div class="ico"><svg viewBox="0 0 48 48"><path fill="#4285F4" d="M44 24c0-1.3-.1-2.6-.4-3.9H24v7.7h11.3a9.5 9.5 0 0 1-4.2 6.2v5.1h6.8C41.9 35.4 44 30.2 44 24z"/><path fill="#34A853" d="M24 44c5.5 0 10.2-1.8 13.9-4.9l-6.8-5.1c-1.9 1.3-4.2 2-7.1 2-5.4 0-10-3.7-11.6-8.6H5.3v5.4A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.4 27.4a12 12 0 0 1 0-6.8v-5.4H5.3a20 20 0 0 0 0 17.6z"/><path fill="#EA4335" d="M24 12c3 0 5.8 1.1 7.9 3.2l5.9-5.9C34.2 6.1 29.5 4 24 4A20 20 0 0 0 5.3 15.2l7.1 5.4C14 15.7 18.6 12 24 12z"/></svg></div>
-        <h3 data-en="Review page">Página de reseñas</h3>
-        <p data-en="A direct link to your business review page on Google, so customers can share their experience.">Acceso directo a la página de opiniones de tu negocio en Google para que tus clientes compartan su experiencia.</p>
-      </li>
-      <li class="service">
-        <div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#b9d995" stroke-width="4" stroke-linecap="round"><path d="M5 17Q24 0 43 17M12 24q12-11 24 0M19 31q5-5 10 0M24 39h.1"/></svg></div>
-        <h3 data-en="Wi-Fi access">Acceso al Wi-Fi</h3>
-        <p data-en="Network and password in one tap, with no need to ask or spell it out.">La red y la contraseña a un toque, sin tener que preguntar ni deletrearla.</p>
-      </li>
-      <li class="service">
-        <div class="ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ffdc80"/><stop offset=".45" stop-color="#f56040"/><stop offset=".75" stop-color="#c13584"/><stop offset="1" stop-color="#5851db"/></linearGradient></defs><rect x="5" y="5" width="38" height="38" rx="11" fill="none" stroke="url(#ig)" stroke-width="4"/><circle cx="24" cy="24" r="9" fill="none" stroke="url(#ig)" stroke-width="4"/><circle cx="35" cy="13" r="2.5" fill="#f56040"/></svg></div>
-        <h3>Instagram</h3>
-        <p data-en="A link to your profile so customers can discover it and follow you.">Enlace a tu perfil para que tus clientes puedan conocerlo y seguirte.</p>
-      </li>
-      <li class="service optional">
-        <span class="tag" data-en="OPTIONAL">OPCIONAL</span>
-        <div class="ico"><svg viewBox="0 0 48 48"><path fill="#25D366" d="M24 4a19 19 0 0 0-16 29l-3 11 11-3A19 19 0 1 0 24 4z"/><path fill="#fff" d="M17 14c-1 0-2 1-2 3 0 6 7 14 14 15 2 0 4-2 4-4l-5-3-3 3c-3-1-5-3-6-6l2-2-2-5z"/></svg></div>
-        <h3 data-en="WhatsApp orders">Pedidos por WhatsApp</h3>
-        <p data-en="Customers choose from the menu and send you the order by WhatsApp, if your business wants it.">El cliente elige en la carta y te envía el pedido por WhatsApp, si tu negocio lo desea.</p>
-      </li>
-    </ul>
-    <p class="note" data-en="<strong>WhatsApp is optional.</strong> The digital menu, the review page, Wi-Fi access and the Instagram link are the core features."><strong>WhatsApp es opcional.</strong> La carta digital, la página de reseñas, el acceso al Wi-Fi y el enlace a Instagram son las funciones básicas.</p>
+    <h1 data-en="Your restaurant or café, <em>on your customers' phones.</em>">Tu restaurante o cafetería, <em>en el móvil de tus clientes.</em></h1>
+    <p class="lead" data-en="They tap the plate on the table and your website opens. Nothing to download.">Acercan el móvil a la placa de la mesa y se abre tu web. Sin descargar nada.</p>
   </div>
 </section>
 
-<!-- 3. CÓMO FUNCIONA -->
-<section id="como-funciona">
+<div class="sep" aria-hidden="true"><i class="ray"></i><i class="glint"></i><i class="halo"></i><svg viewBox="-60 -30 120 60"><path d="M0-27Q1-1.600 22 0 1 1.600 0 27-1 1.600-22 0-1-1.600 0-27Z"/><path d="M-40-16Q-39.400-9.600-33-9-39.400-8.400-40-2-40.600-8.400-47-9-40.600-9.600-40-16Z"/><path d="M39 4Q39.500 9.500 45 10 39.500 10.500 39 16 38.500 10.500 33 10 38.500 9.500 39 4Z"/></svg></div>
+
+<!-- 2. DEL PAPEL AL MÓVIL: la línea se mueve sola; también se puede arrastrar -->
+<section id="nosotros">
   <div class="wrap">
-    <div class="eyebrow" data-en="Simple for everyone">Sencillo para todos</div>
-    <h2 data-en="How <em>pilmu</em> works.">Cómo funciona <em>pilmu.</em></h2>
-    <p data-en="A plate on every table opens the door to your venue's website.">Una placa en cada mesa abre la puerta a la web de tu establecimiento.</p>
-
-    <article class="step">
-      <img class="photo" src="assets/acerca-movil.webp" width="1080" height="810" loading="lazy" alt="Mano acercando un móvil a una placa con NFC y código QR, junto a un café" data-en-alt="Hand holding a phone over a plate with NFC and a QR code, next to a coffee">
-      <span class="step-num" data-en="STEP 01">PASO 01</span>
-      <h3 data-en="Tap or scan">Acerca o escanea</h3>
-      <p data-en="The customer holds their phone near the NFC plate or scans the QR code.">El cliente acerca su móvil a la placa NFC o escanea el código QR.</p>
-    </article>
-
-    <article class="step">
-      <img class="photo" src="assets/carta-movil-jamon.webp" width="1080" height="810" loading="lazy" alt="Móvil mostrando una carta digital junto a un plato de pan con tomate, jamón y queso" data-en-alt="Phone showing a digital menu next to a plate of bread with tomato, ham and cheese">
-      <span class="step-num" data-en="STEP 02">PASO 02</span>
-      <h3 data-en="Your website opens">Se abre tu web</h3>
-      <p data-en="Your business website appears in the phone's browser, with no app to install.">Aparece la web de tu negocio en el navegador del móvil, sin instalar ninguna aplicación.</p>
-    </article>
-
-    <article class="step">
-      <img class="photo" src="assets/pedido-whatsapp.webp" width="468" height="260" loading="lazy" alt="Móvil con la web de un restaurante: carta, reseñas, Wi-Fi, Instagram y pedido por WhatsApp" data-en-alt="Phone with a restaurant website: menu, reviews, Wi-Fi, Instagram and WhatsApp order">
-      <span class="step-num" data-en="STEP 03">PASO 03</span>
-      <h3 data-en="They choose what they need">Elige lo que necesita</h3>
-      <p data-en="They browse the menu, leave a review, connect to the Wi-Fi or follow you on Instagram.">Consulta la carta, deja su reseña, se conecta al Wi-Fi o te sigue en Instagram.</p>
-    </article>
+    <h2 class="rv" data-en="Give us your menu. <em>We give you this.</em>">Nos das tu carta. <em>Te la devolvemos así.</em></h2>
+  </div>
+  <div class="ba" id="ba">
+    <img class="l-es" src="assets/digital-es.webp" loading="lazy" alt="La misma carta en el móvil, con fotos, precios y alérgenos"><img class="l-en" src="assets/digital-en.webp" loading="lazy" alt="The same menu on a phone, with photos, prices and allergens">
+    <div class="old"><img class="l-es" src="assets/papel-es.webp" loading="lazy" alt="Carta de papel arrugada, con precios tachados a bolígrafo"><img class="l-en" src="assets/papel-en.webp" loading="lazy" alt="Creased paper menu with prices crossed out in pen"></div>
+    <div class="line" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></div>
+    <input type="range" id="bar" min="0" max="100" value="50" aria-label="Comparar la carta de papel y la del móvil" data-en-label="Compare the paper menu and the phone menu">
+  </div>
+  <div class="wrap">
+    <p class="lead rv" data-en="A price changes? Message us and we update it.">¿Cambia un precio? Nos escribes y lo cambiamos.</p>
   </div>
 </section>
 
-<!-- 4. CARTA DIGITAL -->
+<div class="sep" aria-hidden="true"><i class="ray"></i><i class="glint"></i><i class="halo"></i><svg viewBox="-60 -30 120 60"><path d="M0-27Q1-1.600 22 0 1 1.600 0 27-1 1.600-22 0-1-1.600 0-27Z"/><path d="M-40-16Q-39.400-9.600-33-9-39.400-8.400-40-2-40.600-8.400-47-9-40.600-9.600-40-16Z"/><path d="M39 4Q39.500 9.500 45 10 39.500 10.500 39 16 38.500 10.500 33 10 38.500 9.500 39 4Z"/></svg></div>
+
+<!-- 3. VÍDEO: arranca solo al llegar a él -->
+<section id="video">
+  <div class="wrap">
+    <h2 class="rv" data-en="They see it. They order it. <em>They rate it.</em>">Lo ven. Lo piden. <em>Lo valoran.</em></h2>
+  </div>
+  <video id="v" src="assets/mesa.mp4" poster="assets/mesa.webp" width="864" height="1080" muted loop playsinline preload="none" aria-label="Los platos salen de la pantalla del móvil, dan una vuelta y se convierten en un pedido por WhatsApp y una reseña de cinco estrellas" data-en-label="The dishes come out of the phone screen, circle around it and become a WhatsApp order and a five-star review"></video>
+</section>
+
+<div class="sep" aria-hidden="true"><i class="ray"></i><i class="glint"></i><i class="halo"></i><svg viewBox="-60 -30 120 60"><path d="M0-27Q1-1.600 22 0 1 1.600 0 27-1 1.600-22 0-1-1.600 0-27Z"/><path d="M-40-16Q-39.400-9.600-33-9-39.400-8.400-40-2-40.600-8.400-47-9-40.600-9.600-40-16Z"/><path d="M39 4Q39.500 9.500 45 10 39.500 10.500 39 16 38.500 10.500 33 10 38.500 9.500 39 4Z"/></svg></div>
+
+<!-- 4. LA CARTA: se desplaza dentro del móvil. Para cambiar un plato, cambia su línea -->
 <section id="carta">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="al-gluten" viewBox="0 0 24 24"><path d="M12 21V5"/><path d="M12 7c-2.5 0-4-1.5-4-3.5 2 0 4 1.2 4 3.5z"/><path d="M12 7c2.5 0 4-1.5 4-3.5-2 0-4 1.2-4 3.5z"/><path d="M12 11.5c-2.5 0-4-1.5-4-3.5 2 0 4 1.2 4 3.5z"/><path d="M12 11.5c2.5 0 4-1.5 4-3.5-2 0-4 1.2-4 3.5z"/><path d="M12 16c-2.5 0-4-1.5-4-3.5 2 0 4 1.2 4 3.5z"/><path d="M12 16c2.5 0 4-1.5 4-3.5-2 0-4 1.2-4 3.5z"/></symbol><symbol id="al-lacteos" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v3l-2.5 3.5A2 2 0 0 0 7 10.7V19a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-8.3a2 2 0 0 0-.5-1.2L14 6V3"/><path d="M7 14h10"/></symbol><symbol id="al-huevo" viewBox="0 0 24 24"><path d="M12 3C8.2 3 5.5 9.2 5.5 14a6.5 6.5 0 0 0 13 0c0-4.8-2.7-11-6.5-11z"/></symbol><symbol id="al-pescado" viewBox="0 0 24 24"><path d="M6.5 12c3.5-4.5 9.5-4.5 13.5 0-4 4.5-10 4.5-13.5 0z"/><path d="M6.5 12L3 9v6l3.5-3z"/><circle cx="15.5" cy="11.5" r="0.8" fill="currentColor"/></symbol><symbol id="al-moluscos" viewBox="0 0 24 24"><path d="M12 4a5 5 0 0 0-5 5c0 2 1 3.5 2 4.5V19"/><path d="M12 4a5 5 0 0 1 5 5c0 2-1 3.5-2 4.5V19"/><path d="M7 15c-1.5 1-2 2.5-1.5 4"/><path d="M17 15c1.5 1 2 2.5 1.5 4"/><path d="M12 13v7"/></symbol></svg>
   <div class="wrap">
-    <img class="photo" src="assets/carta-mesa.webp" width="1080" height="586" loading="lazy" alt="Móvil con una carta digital llena de fotos de platos sobre la mesa de un restaurante" data-en-alt="Phone with a digital menu full of dish photos on a restaurant table">
-    <div class="eyebrow" data-en="Digital menu">Carta digital</div>
-    <h2 data-en="A menu that <em>whets the appetite.</em>">Una carta que <em>entra por los ojos.</em></h2>
-    <p data-en="Show your dishes with photos, descriptions and prices. A tidy menu that is easy to browse on any phone, in several languages and with allergen information.">Presenta tus platos con fotografías, descripciones y precios. Una carta ordenada y cómoda de consultar desde cualquier móvil, en varios idiomas y con la información de alérgenos.</p>
-
-    <div class="food">
-      <article class="dish"><img src="assets/plato-tapas.webp" width="720" height="540" loading="lazy" alt="Plato con albóndigas, ensaladilla y patatas bravas" data-en-alt="Plate with meatballs, Russian salad and patatas bravas"><div><h3 data-en="Tapas platter">Variado de tapas</h3><p data-en="Meatballs, Russian salad and bravas">Albóndigas, ensaladilla y bravas</p><span class="price">9,50 €</span></div></article>
-      <article class="dish"><img src="assets/hamburguesa.webp" width="720" height="540" loading="lazy" alt="Hamburguesa con queso y patatas fritas" data-en-alt="Cheeseburger with fries"><div><h3 data-en="Classic burger">Hamburguesa completa</h3><p data-en="With cheese and fries">Con queso y patatas</p><span class="price">10,90 €</span></div></article>
-      <article class="dish"><img src="assets/bravas.webp" width="236" height="139" loading="lazy" alt="Patatas bravas"><div><h3>Patatas bravas</h3><p data-en="With our special sauce">Con nuestra salsa especial</p><span class="price">5,50 €</span></div></article>
-      <article class="dish"><img src="assets/calamares.webp" width="235" height="139" loading="lazy" alt="Calamares a la andaluza" data-en-alt="Fried squid rings"><div><h3 data-en="Fried squid">Calamares a la andaluza</h3><p data-en="Crispy and freshly made">Crujientes y recién hechos</p><span class="price">8,90 €</span></div></article>
-      <article class="dish"><img src="assets/croquetas.webp" width="235" height="139" loading="lazy" alt="Croquetas caseras" data-en-alt="Homemade croquettes"><div><h3 data-en="Homemade croquettes">Croquetas caseras</h3><p data-en="A traditional recipe">Una receta tradicional</p><span class="price">7,50 €</span></div></article>
-      <article class="dish"><img src="assets/padron.webp" width="232" height="139" loading="lazy" alt="Pimientos de Padrón" data-en-alt="Padrón peppers"><div><h3 data-en="Padrón peppers">Pimientos de Padrón</h3><p data-en="With sea salt">Con sal marina</p><span class="price">6,50 €</span></div></article>
+    <h2 class="rv" data-en="A menu that <em>whets the appetite.</em>">Una carta que <em>entra por los ojos.</em></h2>
+    <p class="lead rv" data-en="With photos, prices and allergens. Scroll it up and down.">Con fotos, precios y alérgenos. Muévela arriba y abajo.</p>
+    <div class="cell">
+      <div class="glass">
+        <div class="mbar"><div class="mtabs"><button type="button" data-n="0" data-en="To share" class=on>Para compartir</button><button type="button" data-n="1" data-en="Pa amb oli">Pa amb oli</button><button type="button" data-n="2" data-en="Mains">Principales</button><button type="button" data-n="3" data-en="Drinks">Bebidas</button></div></div>
+        <div class="mscroll" tabindex="0" role="region" aria-label="Carta de ejemplo" data-en-label="Sample menu">
+          <div class="ms"><h3 data-en="To share">Para compartir</h3><div class="mg">
+            <article><img src="assets/c-tapas.webp" width="400" height="296" loading="lazy" alt=""><h4 data-en="Tapas platter">Variado de tapas</h4><p class="al"><svg role="img" aria-label="gluten" data-en-label="gluten"><use href="#al-gluten"/></svg><svg role="img" aria-label="huevo" data-en-label="egg"><use href="#al-huevo"/></svg></p><b>9,50 €</b></article>
+            <article><img src="assets/c-calamares.webp" width="400" height="296" loading="lazy" alt=""><h4 data-en="Fried squid rings">Calamares a la andaluza</h4><p class="al"><svg role="img" aria-label="gluten" data-en-label="gluten"><use href="#al-gluten"/></svg><svg role="img" aria-label="moluscos" data-en-label="molluscs"><use href="#al-moluscos"/></svg></p><b>8,90 €</b></article>
+            <article><img src="assets/c-croquetas.webp" width="400" height="296" loading="lazy" alt=""><h4 data-en="Homemade croquettes">Croquetas caseras</h4><p class="al"><svg role="img" aria-label="gluten" data-en-label="gluten"><use href="#al-gluten"/></svg><svg role="img" aria-label="lácteos" data-en-label="dairy"><use href="#al-lacteos"/></svg><svg role="img" aria-label="huevo" data-en-label="egg"><use href="#al-huevo"/></svg></p><b>7,50 €</b></article>
+            <article><img src="assets/c-padron.webp" width="400" height="296" loading="lazy" alt=""><h4 data-en="Padrón peppers">Pimientos de Padrón</h4><p class="al"></p><b>6,50 €</b></article>
+          </div></div>
+          <div class="ms"><h3 data-en="Pa amb oli">Pa amb oli</h3><div class="mg">
+            <article><img src="assets/c-jamon.webp" width="400" height="296" loading="lazy" alt=""><h4 data-en="Cured ham">Jamón</h4><p class="al"><svg role="img" aria-label="gluten" data-en-label="gluten"><use href="#al-gluten"/></svg></p><b>6,50 €</b></article>
+            <article><img src="assets/c-queso.webp" width="400" height="296" loading="lazy" alt=""><h4 data-en="Cheese">Queso</h4><p class="al"><svg role="img" aria-label="gluten" data-en-label="gluten"><use href="#al-gluten"/></svg><svg role="img" aria-label="lácteos" data-en-label="dairy"><use href="#al-lacteos"/></svg></p><b>5,90 €</b></article>
+            <article><img src="assets/c-atun.webp" width="400" height="296" loading="lazy" alt=""><h4 data-en="Tuna">Atún</h4><p class="al"><svg role="img" aria-label="gluten" data-en-label="gluten"><use href="#al-gluten"/></svg><svg role="img" aria-label="pescado" data-en-label="fish"><use href="#al-pescado"/></svg></p><b>6,20 €</b></article>
+            <article><img src="assets/c-lomo.webp" width="400" height="296" loading="lazy" alt=""><h4 data-en="Pork loin">Lomo</h4><p class="al"><svg role="img" aria-label="gluten" data-en-label="gluten"><use href="#al-gluten"/></svg></p><b>6,90 €</b></article>
+          </div></div>
+          <div class="ms"><h3 data-en="Mains">Principales</h3><div class="mg">
+            <article><img src="assets/c-completa.webp" width="400" height="296" loading="lazy" alt=""><h4 data-en="Full house burger">Hamburguesa completa</h4><p class="al"><svg role="img" aria-label="gluten" data-en-label="gluten"><use href="#al-gluten"/></svg><svg role="img" aria-label="lácteos" data-en-label="dairy"><use href="#al-lacteos"/></svg><svg role="img" aria-label="huevo" data-en-label="egg"><use href="#al-huevo"/></svg></p><b>10,90 €</b></article>
+            <article><img src="assets/c-bacon.webp" width="400" height="296" loading="lazy" alt=""><h4 data-en="Cheese and bacon burger">Hamburguesa con queso y bacon</h4><p class="al"><svg role="img" aria-label="gluten" data-en-label="gluten"><use href="#al-gluten"/></svg><svg role="img" aria-label="lácteos" data-en-label="dairy"><use href="#al-lacteos"/></svg></p><b>9,90 €</b></article>
+            <article><img src="assets/c-costilla.webp" width="400" height="296" loading="lazy" alt=""><h4 data-en="Oven-baked ribs">Costilla al horno</h4><p class="al"></p><b>11,90 €</b></article>
+            <article><img src="assets/c-frito.webp" width="400" height="296" loading="lazy" alt=""><h4 data-en="Mallorcan fry-up">Frito mallorquín</h4><p class="al"></p><b>8,50 €</b></article>
+          </div></div>
+          <div class="ms"><h3 data-en="Drinks">Bebidas</h3><div class="mg">
+            <article><img src="assets/c-cafe.webp" width="400" height="296" loading="lazy" alt=""><h4 data-en="Latte">Café con leche</h4><p class="al"><svg role="img" aria-label="lácteos" data-en-label="dairy"><use href="#al-lacteos"/></svg></p><b>1,80 €</b></article>
+            <article><img src="assets/c-zumo.webp" width="400" height="296" loading="lazy" alt=""><h4 data-en="Orange juice">Zumo de naranja</h4><p class="al"></p><b>2,50 €</b></article>
+            <article><img src="assets/c-cana.webp" width="400" height="296" loading="lazy" alt=""><h4 data-en="Draught beer">Caña</h4><p class="al"><svg role="img" aria-label="gluten" data-en-label="gluten"><use href="#al-gluten"/></svg></p><b>2,20 €</b></article>
+            <article><img src="assets/c-agua.webp" width="400" height="296" loading="lazy" alt=""><h4 data-en="Water">Agua</h4><p class="al"></p><b>1,50 €</b></article>
+          </div></div>
+        </div>
+      </div>
+      <div class="hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 8l5-5 5 5M7 16l5 5 5-5"/></svg></div>
     </div>
     <p class="small" data-en="Sample dishes and prices.">Platos y precios de ejemplo.</p>
   </div>
 </section>
 
-<!-- 5. RESEÑAS -->
-<section id="resenas">
-  <div class="wrap">
-    <img class="photo" src="assets/resena-google.webp" width="1060" height="552" loading="lazy" alt="Móvil con la pantalla de reseñas de Google y cinco estrellas" data-en-alt="Phone showing the Google review screen with five stars">
-    <div class="eyebrow" data-en="Google reviews">Reseñas en Google</div>
-    <h2 data-en="Let your customers <em>share their experience.</em>">Que tus clientes <em>cuenten su experiencia.</em></h2>
-    <p data-en="One button takes them straight to your business review page on Google. It takes the customer a minute, and it helps more people find you.">Un botón lleva directamente a la página para dejar la reseña de tu negocio en Google. Al cliente le cuesta un minuto, y a ti te ayuda a que más gente te encuentre.</p>
-  </div>
-</section>
+<div class="sep" aria-hidden="true"><i class="ray"></i><i class="glint"></i><i class="halo"></i><svg viewBox="-60 -30 120 60"><path d="M0-27Q1-1.600 22 0 1 1.600 0 27-1 1.600-22 0-1-1.600 0-27Z"/><path d="M-40-16Q-39.400-9.600-33-9-39.400-8.400-40-2-40.600-8.400-47-9-40.600-9.600-40-16Z"/><path d="M39 4Q39.500 9.500 45 10 39.500 10.500 39 16 38.500 10.500 33 10 38.500 9.500 39 4Z"/></svg></div>
 
-<!-- 6. LA PLACA -->
-<section id="placa">
-  <div class="wrap">
-    <img class="photo" src="assets/placa-dorada.webp" width="793" height="802" loading="lazy" alt="Placa de mesa con código QR e iconos de reseña, carta y Wi-Fi" data-en-alt="Table plate with a QR code and icons for review, menu and Wi-Fi">
-    <div class="eyebrow" data-en="One plate per table">Una placa por mesa</div>
-    <h2 data-en="Two ways in. <em>One single plate.</em>">Dos formas de acceder. <em>Una sola placa.</em></h2>
-    <p data-en="The plate has an NFC tag and a QR code. Customers can tap their phone or scan the code to open your website.">La placa lleva una etiqueta NFC y un código QR. El cliente puede acercar el móvil o escanear el código para entrar en tu web.</p>
-    <ul class="checks">
-      <li data-en="One plate per table">Una placa por mesa</li>
-      <li data-en="NFC and QR together">NFC y QR juntos</li>
-      <li data-en="No apps to install">Sin aplicaciones</li>
-      <li data-en="Custom design">Diseño personalizado</li>
-    </ul>
-  </div>
-</section>
-
-<!-- 7. PRECIOS -->
-<section id="precios">
-  <div class="wrap">
-    <div class="eyebrow" data-en="Pricing">Precios</div>
-    <h2 data-en="One clear price, <em>no surprises.</em>">Un precio claro, <em>sin sorpresas.</em></h2>
-    <p data-en="Everything your business needs on a single plan.">Todo lo que necesita tu negocio en un solo plan.</p>
-    <div class="plan">
-      <div class="plan-name">pilmu</div>
-      <div class="plan-price"><span class="amount" data-en="€18">18 €</span><span class="per" data-en="/month">/mes</span></div>
-      <div class="plan-setup" data-en="+ <strong>€100</strong> setup fee (one-time payment)">+ <strong>100 €</strong> de alta (pago único)</div>
-      <ul class="plan-list">
-        <li data-en="Custom website design and setup">Diseño y puesta en marcha de tu web</li>
-        <li data-en="Digital menu with photos, languages and allergens">Carta digital con fotos, idiomas y alérgenos</li>
-        <li data-en="Google review page">Página de reseñas en Google</li>
-        <li data-en="Wi-Fi access for customers">Acceso al Wi-Fi para clientes</li>
-        <li data-en="Link to your Instagram">Enlace a tu Instagram</li>
-        <li data-en="Website hosting">Alojamiento de la web</li>
-        <li data-en="Menu updates whenever you need them">Cambios en la carta cuando los necesites</li>
-      </ul>
-      <a class="btn js-wa" href="#" data-en="Ask for information">Solicita información</a>
+<!-- 5. LA WEB FUNCIONANDO: cambia de pantalla al bajar o al tocar -->
+<section id="web">
+  <div class="stage">
+    <div class="tabs" role="tablist" aria-label="Qué incluye" data-en-label="What it includes">
+        <button type="button" role="tab" id="t-pedido" aria-controls="s-pedido" aria-selected="true" data-en="Orders">Pedidos</button>
+        <button type="button" role="tab" id="t-reserva" aria-controls="s-reserva" aria-selected="false" data-en="Bookings">Reservas</button>
+        <button type="button" role="tab" id="t-resena" aria-controls="s-resena" aria-selected="false" data-en="Review">Reseña</button>
+        <button type="button" role="tab" id="t-wifi" aria-controls="s-wifi" aria-selected="false" data-en="Wi-Fi">Wi-Fi</button>
+    </div>
+    <div class="caps">
+        <h2 class="cap on" data-k="pedido" data-en="Orders, straight <em>to your WhatsApp.</em>">Los pedidos, directos <em>a tu WhatsApp.</em></h2>
+        <h2 class="cap" data-k="reserva" data-en="They pick day and time. <em>You confirm.</em>">Eligen día y hora. <em>Tú confirmas.</em></h2>
+        <h2 class="cap" data-k="resena" data-en="The Google review, <em>before they leave.</em>">La reseña en Google, <em>antes de irse.</em></h2>
+        <h2 class="cap" data-k="wifi" data-en="The Wi-Fi, <em>without asking anyone.</em>">El Wi-Fi, <em>sin preguntar a nadie.</em></h2>
+    </div>
+    <div class="device">
+      <div class="phone">
+          <div class="scr on" id="s-pedido" role="tabpanel" aria-labelledby="t-pedido"><img class="l-es" src="assets/p-pedido-es.webp" loading="lazy" alt="Pedido de la mesa 4 listo para enviar por WhatsApp"><img class="l-en" src="assets/p-pedido-en.webp" loading="lazy" alt="Order from table 4 ready to send by WhatsApp"><i class="tap" style="left:7.4%;top:92.5%;width:85.1%;height:5.6%"></i></div>
+          <div class="scr" id="s-reserva" role="tabpanel" aria-labelledby="t-reserva"><img class="l-es" src="assets/p-reserva-es.webp" loading="lazy" alt="Reserva de mesa por WhatsApp"><img class="l-en" src="assets/p-reserva-en.webp" loading="lazy" alt="Table booking by WhatsApp"><i class="tap" style="left:7.4%;top:90.3%;width:85.1%;height:5.6%"></i></div>
+          <div class="scr" id="s-resena" role="tabpanel" aria-labelledby="t-resena"><img class="l-es" src="assets/p-inicio-es.webp" loading="lazy" alt="Web con el botón de reseña en Google"><img class="l-en" src="assets/p-inicio-en.webp" loading="lazy" alt="Website with the Google review button"><i class="tap" style="left:7.4%;top:30.9%;width:85.1%;height:7.6%"></i></div>
+          <div class="scr" id="s-wifi" role="tabpanel" aria-labelledby="t-wifi"><img class="l-es" src="assets/p-wifi-es.webp" loading="lazy" alt="Contraseña del Wi-Fi copiada con un toque"><img class="l-en" src="assets/p-wifi-en.webp" loading="lazy" alt="Wi-Fi password copied in one tap"><i class="tap" style="left:11.8%;top:66.7%;width:76.4%;height:5.4%"></i></div>
+      </div>
+        <div class="toast" data-k="pedido" style="top:25%"><b class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2.1 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg></b><span><strong data-en="New order · Table 4">Nuevo pedido · Mesa 4</strong><small data-en="Squid, croquettes · €16.40">Calamares, croquetas · 16,40 €</small></span></div>
+        <div class="toast" data-k="reserva" style="top:20%"><b class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2.1 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg></b><span><strong data-en="New booking">Nueva reserva</strong><small data-en="2 people · 28 December">2 personas · 28 de diciembre</small></span></div>
+        <div class="toast stars" data-k="resena" style="top:62%"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.400 9.500l6.700-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.400 9.500l6.700-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.400 9.500l6.700-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.400 9.500l6.700-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.400 9.500l6.700-.9z"/></svg></div>
     </div>
   </div>
 </section>
 
-<!-- 8. PREGUNTAS FRECUENTES -->
+<div class="sep" aria-hidden="true"><i class="ray"></i><i class="glint"></i><i class="halo"></i><svg viewBox="-60 -30 120 60"><path d="M0-27Q1-1.600 22 0 1 1.600 0 27-1 1.600-22 0-1-1.600 0-27Z"/><path d="M-40-16Q-39.400-9.600-33-9-39.400-8.400-40-2-40.600-8.400-47-9-40.600-9.600-40-16Z"/><path d="M39 4Q39.500 9.500 45 10 39.500 10.500 39 16 38.500 10.500 33 10 38.500 9.500 39 4Z"/></svg></div>
+
+<!-- 6. PRECIOS -->
+<section id="precios">
+  <div class="wrap">
+    <h2 class="rv" data-en="Clear prices, <em>no surprises.</em>">Precios claros, <em>sin sorpresas.</em></h2>
+    <div class="period" role="group" aria-label="Forma de pago" data-en-label="Payment period">
+      <button type="button" data-p="m" aria-pressed="true" data-en="Monthly">Al mes</button>
+      <button type="button" data-p="y" aria-pressed="false" data-en="Yearly">Al año</button>
+    </div>
+    <div class="plan rv">
+      <h3 class="plan-name" data-en="Mini website">Mini web</h3>
+      <div class="plan-price m"><span class="amount" data-en="€18">18 €</span><span class="per" data-en="/month">/mes</span></div>
+      <div class="plan-price y"><span class="amount" data-en="€180">180 €</span><span class="per" data-en="/year">/año</span></div>
+      <ul class="plan-list">
+        <li data-en="Menu with photos, languages and allergens">Carta con fotos, idiomas y alérgenos</li>
+        <li data-en="Reviews, Wi-Fi and Instagram">Reseñas, Wi-Fi e Instagram</li>
+        <li data-en="Hosting, and dish and price changes">Alojamiento y cambios de platos y precios</li>
+      </ul>
+      <a class="btn js-wa" href="https://wa.me/34611054510" data-en="Ask for information">Solicita información</a>
+    </div>
+    <div class="plan rv">
+      <h3 class="plan-name" data-en="Mini website with orders and bookings">Mini web con pedidos y reservas</h3>
+      <div class="plan-price m"><span class="amount" data-en="€24">24 €</span><span class="per" data-en="/month">/mes</span></div>
+      <div class="plan-price y"><span class="amount" data-en="€240">240 €</span><span class="per" data-en="/year">/año</span></div>
+      <ul class="plan-list">
+        <li data-en="Everything in the mini website">Todo lo de la mini web</li>
+        <li data-en="WhatsApp orders and bookings">Pedidos y reservas por WhatsApp</li>
+        <li data-en="Turn on only what you use">Activas solo lo que uses</li>
+      </ul>
+      <a class="btn js-wa" href="https://wa.me/34611054510" data-en="Ask for information">Solicita información</a>
+    </div>
+    <p class="setup rv" data-en="Setup: <strong>€100</strong>, one-time payment.">Alta: <strong>100 €</strong>, un solo pago.</p>
+    <img class="photo rv" src="assets/mesa-placa.webp" width="1080" height="1080" loading="lazy" alt="Placa negra y dorada de pilmu en la mesa de un restaurante, junto a una copa de vino" data-en-alt="Black and gold pilmu plate on a restaurant table, next to a glass of wine">
+    <h3 class="sub rv" data-en="The plates, separately">Las placas, aparte</h3>
+    <dl class="plates rv">
+      <div><dt data-en="Stuck to the table">Pegada en la mesa</dt><dd data-en="€12">12 €</dd></div>
+      <div><dt data-en="Standing, two sides">De pie, dos caras</dt><dd data-en="€15">15 €</dd></div>
+      <div><dt data-en="Large, 10&nbsp;×&nbsp;15&nbsp;cm">Grande, 10&nbsp;×&nbsp;15&nbsp;cm</dt><dd data-en="€25">25 €</dd></div>
+    </dl>
+    <p class="small" data-en="Price per plate, cheaper in packs of 5 or 10.<br>Prices do not include VAT.">Precio por unidad, más baratas en packs de 5 o 10.<br>Precios sin IVA.</p>
+  </div>
+</section>
+
+<div class="sep" aria-hidden="true"><i class="ray"></i><i class="glint"></i><i class="halo"></i><svg viewBox="-60 -30 120 60"><path d="M0-27Q1-1.600 22 0 1 1.600 0 27-1 1.600-22 0-1-1.600 0-27Z"/><path d="M-40-16Q-39.400-9.600-33-9-39.400-8.400-40-2-40.600-8.400-47-9-40.600-9.600-40-16Z"/><path d="M39 4Q39.500 9.500 45 10 39.500 10.500 39 16 38.500 10.500 33 10 38.500 9.500 39 4Z"/></svg></div>
+
+<!-- 7. PREGUNTAS FRECUENTES -->
 <section id="preguntas">
   <div class="wrap">
-    <div class="eyebrow" data-en="FAQ">Preguntas frecuentes</div>
     <h2 data-en="What you need <em>to know.</em>">Lo que necesitas <em>saber.</em></h2>
     <div class="faq">
-      <details><summary data-en="How do customers open the website?">¿Cómo acceden los clientes a la web?</summary><p data-en="By holding their phone near the NFC plate or scanning the QR code on the same plate.">Acercando el móvil a la placa NFC o escaneando el código QR de la misma placa.</p></details>
-      <details><summary data-en="Do they need to install an app?">¿Necesitan instalar una aplicación?</summary><p data-en="No. The website opens straight in the phone's browser.">No. La web se abre directamente en el navegador del teléfono.</p></details>
       <details><summary data-en="What if the phone has no NFC?">¿Y si el móvil no tiene NFC?</summary><p data-en="They just scan the QR code with the camera. It works on any phone.">Basta con escanear el código QR con la cámara. Funciona en cualquier móvil.</p></details>
-      <details><summary data-en="What does the website include?">¿Qué incluye la web?</summary><p data-en="The digital menu, your business review page, Wi-Fi access and the Instagram link. WhatsApp orders are optional.">La carta digital, la página de reseñas de tu negocio, el acceso al Wi-Fi y el enlace a Instagram. Los pedidos por WhatsApp son opcionales.</p></details>
       <details><summary data-en="Can it carry my business branding?">¿Se puede poner la imagen de mi negocio?</summary><p data-en="Yes. The website is adapted to the look, information and menu of each venue.">Sí. La web se adapta a la imagen, la información y la carta de cada establecimiento.</p></details>
       <details><summary data-en="Can the menu be in several languages?">¿La carta puede estar en varios idiomas?</summary><p data-en="Yes. Customers choose their language and see the translated menu.">Sí. El cliente elige el idioma y ve la carta traducida.</p></details>
     </div>
   </div>
 </section>
 
-<!-- 9. CONTACTO -->
-<section class="cta" id="contacto">
+<div class="sep" aria-hidden="true"><i class="ray"></i><i class="glint"></i><i class="halo"></i><svg viewBox="-60 -30 120 60"><path d="M0-27Q1-1.600 22 0 1 1.600 0 27-1 1.600-22 0-1-1.600 0-27Z"/><path d="M-40-16Q-39.400-9.600-33-9-39.400-8.400-40-2-40.600-8.400-47-9-40.600-9.600-40-16Z"/><path d="M39 4Q39.500 9.500 45 10 39.500 10.500 39 16 38.500 10.500 33 10 38.500 9.500 39 4Z"/></svg></div>
+
+<!-- 8. CONTACTO -->
+<section id="contacto">
   <div class="wrap">
-    <img class="photo" src="assets/atril-carta.webp" width="596" height="799" loading="lazy" alt="Atril con código QR y móvil con la carta digital en la mesa de un restaurante" data-en-alt="Table stand with a QR code and a phone with the digital menu in a restaurant" style="max-width:420px">
-    <div class="eyebrow" data-en="Let's talk">Hablemos</div>
-    <h2 data-en="One plate on every table. <em>Your whole business at your customers' fingertips.</em>">Una placa en cada mesa. <em>Todo tu negocio al alcance de tus clientes.</em></h2>
-    <p data-en="Tell us about your business and we'll explain how we set it up.">Cuéntanos qué negocio tienes y te explicamos cómo lo montamos.</p>
-    <div class="btns">
-      <a class="btn wa js-wa" href="#">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2.1 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>
-        <span data-en="Message us on WhatsApp">Escríbenos por WhatsApp</span>
-      </a>
-      <a class="btn ghost" href="https://www.instagram.com/pilmu2026">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-        <span data-en="Follow us on Instagram">Síguenos en Instagram</span>
-      </a>
-    </div>
+    <h2 class="rv" data-en="Shall we <em>talk?</em>">¿<em>Hablamos?</em></h2>
+    <p class="lead rv" data-en="Tell us about your business. We are from Manacor and we come in person.">Cuéntanos qué negocio tienes. Somos de Manacor y vamos en persona.</p>
+    <a class="btn wa js-wa" href="https://wa.me/34611054510"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2.1 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg><span data-en="Message us on WhatsApp">Escríbenos por WhatsApp</span></a>
+    <a class="btn ig" href="https://www.instagram.com/pilmu.official"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.500"/><circle cx="12" cy="12" r="4.200"/><path d="M17.200 6.800h.01" stroke-width="2.600"/></svg><span data-en="Follow us on Instagram">Síguenos en Instagram</span></a>
   </div>
 </section>
 
@@ -381,12 +506,12 @@ footer details p{font-size:14px;color:#a3aea1}
 <footer>
   <div class="wrap">
     <a class="brand" href="#inicio">pilmu<span>.</span></a>
-    <div data-en="Digital solutions for bars, restaurants and cafés">Soluciones digitales para bares, restaurantes y cafeterías</div>
-    <div>WhatsApp <a href="https://wa.me/34665075934">665 07 59 34</a> · <a href="https://www.instagram.com/pilmu2026">@pilmu2026</a></div>
+    <div data-en="Websites for restaurants and cafés · Manacor">Web para restaurantes y cafeterías · Manacor</div>
+    <div><span data-en="WhatsApp only:">Solo WhatsApp:</span> <a href="https://wa.me/34611054510">611 05 45 10</a> · <a href="https://www.instagram.com/pilmu.official">@pilmu.official</a></div>
     <details>
       <summary data-en="Legal notice">Aviso legal</summary>
-      <!-- RELLENAR ANTES DE PUBLICAR: sustituye lo que está entre corchetes (en los dos idiomas) -->
-      <p data-en="Owner: [NAME AND SURNAME]<br>Tax ID (NIF): [NIF]<br>Address: [ADDRESS, MANACOR]<br>Email: [EMAIL]">Titular: [NOMBRE Y APELLIDOS]<br>NIF: [NIF]<br>Domicilio: [DIRECCIÓN, MANACOR]<br>Correo electrónico: [CORREO]</p>
+      <!-- PENDIENTE: poner aquí titular, NIF, domicilio y correo con el alta de autónomo -->
+      <p data-en="Content pending.">Contenido pendiente.</p>
       <p data-en="This website only provides information about pilmu's services. It does not use cookies. If you contact us by WhatsApp, your details are only used to reply to you.">Esta web solo informa de los servicios de pilmu. No usa cookies. Si contactas por WhatsApp, tus datos solo se usan para responderte.</p>
     </details>
     <div style="margin-top:12px">© <span id="y">2026</span> pilmu</div>
@@ -395,15 +520,15 @@ footer details p{font-size:14px;color:#a3aea1}
 
 <script>
 (function(){
-  var WA = 'https://wa.me/34665075934?text=';
+  var WA = 'https://wa.me/34611054510?text=';
   var MSG = {
     es: 'Hola, me gustaría recibir información sobre pilmu',
     en: "Hi, I'd like some information about pilmu"
   };
   var META = {
     es: {title: document.title, desc: document.querySelector('meta[name=description]').content},
-    en: {title: 'pilmu · Digital menu, reviews and Wi-Fi with an NFC plate on every table',
-         desc: 'A custom website for your bar, restaurant or café, opened from an NFC and QR plate on every table: digital menu, Google reviews, Wi-Fi, Instagram and optional WhatsApp orders.'}
+    en: {title: 'pilmu · Your restaurant or café, on your customers\' phones',
+         desc: 'Your own mobile website, opened from an NFC and QR plate on every table: menu with photos and allergens, WhatsApp orders and bookings, Google reviews, Wi-Fi and Instagram. We do it all for you.'}
   };
   var texts = document.querySelectorAll('[data-en]');
   var alts = document.querySelectorAll('[data-en-alt]');
@@ -415,23 +540,133 @@ footer details p{font-size:14px;color:#a3aea1}
     document.documentElement.lang = lang;
     texts.forEach(function(el){ el.innerHTML = el.getAttribute('data-' + lang); });
     alts.forEach(function(el){ el.alt = el.getAttribute('data-' + lang + '-alt'); });
+    document.querySelectorAll('[data-en-label]').forEach(function(el){ if (!el.dataset.esLabel) el.dataset.esLabel = el.getAttribute('aria-label'); el.setAttribute('aria-label', el.dataset[lang + 'Label']); });
     document.querySelectorAll('.js-wa').forEach(function(a){ a.href = WA + encodeURIComponent(MSG[lang]); });
     document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.lang === lang); });
     document.title = META[lang].title;
     document.querySelector('meta[name=description]').content = META[lang].desc;
-    try { localStorage.setItem('pilmu-lang', lang); } catch(e) {}
   }
 
   document.querySelectorAll('.lang button').forEach(function(b){
-    b.addEventListener('click', function(){ setLang(b.dataset.lang); });
+    b.addEventListener('click', function(){ setLang(b.dataset.lang); try { localStorage.setItem('pilmu-lang', b.dataset.lang); } catch(e) {} });
   });
 
-  // Idioma inicial: ?lang=en en el enlace > el que eligió antes > español
-  var start = 'es';
+  // Idioma inicial: ?lang=en en el enlace > el que eligió antes > el del móvil (español o catalán: español; otro: inglés)
+  var start = /^(es|ca|gl|eu)\b/i.test(navigator.language || 'es') ? 'es' : 'en';
   var q = new URLSearchParams(location.search).get('lang');
   if (q) start = q;
-  else { try { start = localStorage.getItem('pilmu-lang') || 'es'; } catch(e) {} }
+  else { try { start = localStorage.getItem('pilmu-lang') || start; } catch(e) {} }
   setLang(start);
+
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var low = matchMedia('(max-height: 520px)');
+  var $ = function(s){ return document.querySelector(s); }, $$ = function(s){ return [].slice.call(document.querySelectorAll(s)); };
+
+  // Aparecer al bajar
+  if ('IntersectionObserver' in window && !still) {
+    document.documentElement.classList.add('js');
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold: .2});
+    $$('.rv, .sep').forEach(function(el){ io.observe(el); });
+  }
+
+  // El móvil: cada tramo de la sección enseña una pantalla
+  var web = $('#web'), stage = $('.stage'), tabs = $$('.tabs button'), cur = -1;
+  function show(i){
+    if (i === cur) return;
+    cur = i;
+    var key = tabs[i].id.slice(2);
+    tabs.forEach(function(t, n){ t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; });
+    $$('.scr').forEach(function(s){ s.classList.toggle('on', s.id === 's-' + key); });
+    $$('.cap, .toast').forEach(function(c){ c.classList.toggle('on', c.dataset.k === key); });
+  }
+  function go(i){
+    if (low.matches) return show(i);
+    var top = web.getBoundingClientRect().top + scrollY - 62, room = web.offsetHeight - stage.offsetHeight;
+    scrollTo({top: top + room * (i + .5) / tabs.length, behavior: 'instant'});
+    show(i);
+  }
+  tabs.forEach(function(t, n){
+    t.addEventListener('click', function(){ go(n); });
+    t.addEventListener('keydown', function(e){
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); go((n + d + tabs.length) % tabs.length); tabs[cur].focus(); }
+    });
+  });
+
+  var wait = false;
+  function onScroll(){
+    wait = false;
+    web.classList.toggle('live', web.getBoundingClientRect().top < innerHeight * .45);
+    if (!low.matches) {
+      var r = web.getBoundingClientRect(), p = (62 - r.top) / (web.offsetHeight - stage.offsetHeight);
+      show(Math.max(0, Math.min(tabs.length - 1, Math.floor(p * tabs.length))));
+    }
+  }
+  addEventListener('scroll', function(){ if (!wait) { wait = true; requestAnimationFrame(onScroll); } }, {passive: true});
+  addEventListener('resize', onScroll);
+  show(0); onScroll();
+
+  // Pantallas de la carta en la portada, en el idioma elegido
+  function pics(){ $$('[data-m]').forEach(function(i){ i.setAttribute('href', 'assets/m-' + i.dataset.m + '-' + document.documentElement.lang + '.webp'); }); }
+  pics(); new MutationObserver(pics).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+
+  // La carta: se mueve sola despacio; en cuanto la tocas, la llevas tú
+  var cell = $('.cell'), menu = $('.mscroll'), mt = $$('.mtabs button'), ms = $$('.ms'), seen = false, t0 = 0, last = 0;
+  function mark(){
+    var n = 0, y = menu.scrollTop + menu.clientHeight * .4;
+    ms.forEach(function(m, i){ if (m.offsetTop <= y) n = i; });
+    if (menu.scrollTop + menu.clientHeight > menu.scrollHeight - 4) n = ms.length - 1;
+    mt.forEach(function(b, i){ b.classList.toggle('on', i === n); });
+  }
+  function mine(){ cell.classList.add('mine'); }
+  function roll(now){
+    if (!seen || cell.classList.contains('mine')) return;
+    t0 += Math.min(50, now - (last || now)); last = now;
+    menu.scrollTop = (1 - Math.cos(t0 / 26000 * 2 * Math.PI)) / 2 * (menu.scrollHeight - menu.clientHeight);
+    requestAnimationFrame(roll);
+  }
+  menu.addEventListener('scroll', mark, {passive: true});
+  ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function(ev){ menu.addEventListener(ev, mine, {passive: true}); });
+  mt.forEach(function(b, i){ b.addEventListener('click', function(){ mine(); menu.scrollTo({top: ms[i].offsetTop - 10, behavior: still ? 'auto' : 'smooth'}); }); });
+  if ('IntersectionObserver' in window && !still) new IntersectionObserver(function(es){
+    var on = es[0].isIntersecting; if (on && !seen) { seen = true; last = 0; requestAnimationFrame(roll); } seen = on;
+  }, {threshold: .45}).observe(cell);
+
+  // Vídeo: arranca solo al llegar a él y se para al pasar de largo; un toque lo para o lo sigue
+  var v = $('#v'), stopped = still;
+  v.muted = true; v.controls = still;
+  function play(){ var p = v.play(); if (p) p.catch(function(){}); }
+  if (!still) v.addEventListener('click', function(){ stopped = !v.paused; if (stopped) v.pause(); else play(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){
+    if (!es[0].isIntersecting) v.pause(); else if (!stopped) play();
+  }, {threshold: .3}).observe(v);
+
+  // Del papel al móvil: la línea va y viene sola; si la arrastras, la llevas tú
+  var ba = $('#ba'), bar = $('#bar'), hold = still, inBa = false, bt = 0, bl = 0;
+  function split(x){ x = Math.max(0, Math.min(100, x)); ba.style.setProperty('--x', x + '%'); bar.value = x; }
+  function sway(now){
+    if (!inBa || hold) return;
+    bt += Math.min(50, now - (bl || now)); bl = now;
+    split(50 + 62 * Math.cos(bt / 7000 * 2 * Math.PI));
+    requestAnimationFrame(sway);
+  }
+  function drag(e){ var r = ba.getBoundingClientRect(); split((e.clientX - r.left) / r.width * 100); }
+  var x0 = 0;
+  ba.addEventListener('pointerdown', function(e){ x0 = e.clientX; if (e.pointerType === 'mouse') { hold = true; ba.setPointerCapture(e.pointerId); drag(e); } });
+  ba.addEventListener('pointermove', function(e){ if (e.buttons && (hold || Math.abs(e.clientX - x0) > 8)) { hold = true; drag(e); } });
+  bar.addEventListener('input', function(){ hold = true; split(+bar.value); });
+  split(still ? 50 : 100);
+  if ('IntersectionObserver' in window && !still) new IntersectionObserver(function(es){
+    var on = es[0].isIntersecting; if (on && !inBa) { inBa = true; bl = 0; requestAnimationFrame(sway); } inBa = on;
+  }, {threshold: .35}).observe(ba);
+
+  // Precio al mes o al año
+  $$('.period button').forEach(function(b){
+    b.addEventListener('click', function(){
+      $('#precios').classList.toggle('year', b.dataset.p === 'y');
+      $$('.period button').forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+    });
+  });
 
   document.getElementById('y').textContent = new Date().getFullYear();
 })();
